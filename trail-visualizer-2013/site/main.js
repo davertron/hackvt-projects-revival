@@ -211,7 +211,6 @@ var renderTrail = function(container, vertices){
     }
 
     function render() {
-
         // Try Animate Camera Along Spline
         var time = Date.now();
         var looptime = 20 * 1000;
@@ -320,7 +319,17 @@ var trailApp = angular.module('trailApp', ['trailServices'])
     });
 
 trailApp.controller('TrailsController', function TrailsController($scope, trailService){
-    $scope.trails = trailService.query();
+    $scope.trails = [];
     $scope.currentTrailId = null;
+    $scope.currentLocation = null;
+    $scope.searchRadius = null;
+
+    navigator.geolocation.getCurrentPosition(function(result){
+        setTimeout(function(){
+            $scope.currentLocation = result.coords;
+            $scope.searchRadius = 25.0;
+            $scope.trails = trailService.query({long: $scope.currentLocation.longitude, lat: $scope.currentLocation.latitude, radius: $scope.searchRadius});
+        }, 1000);
+    });
 });
 
