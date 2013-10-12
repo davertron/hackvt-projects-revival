@@ -14,6 +14,8 @@
             body, html {
                 margin: 0;
                 padding: 0;
+                font-size: 20px;
+                overflow: hidden;
             }
 
             #trails {
@@ -27,6 +29,7 @@
             }
 
             .trail-description {
+                background-color: #fff;
                 padding: 20px;
                 position: absolute;
                 left: 20px;
@@ -49,10 +52,10 @@
 
             .trail-data {
                 height: 500px;
-                width: 1200px;
+                width: 1100px;
                 position: absolute;
                 right: 0;
-                left: 0;
+                left: 300px;
                 top: 0;
                 bottom: 0;
             }
@@ -60,6 +63,10 @@
             #map {
                 width: 100%;
                 height: 300px;
+            }
+
+            #map.loaded {
+                border-bottom: 1px solid #cacaca;
             }
 
             #help {
@@ -100,13 +107,14 @@
                 position: absolute;
                 right: 10px;
                 top: 0;
+                z-index: 2;
             }
 
             .stat {
                 float: right;
-                line-height: 12px;
-                height: 12px;
-                font-size: 12px;
+                line-height: 14px;
+                height: 14px;
+                font-size: 14px;
                 padding: 10px;
                 color: white;
                 font-weight: bold;
@@ -116,12 +124,54 @@
             .length {
                 background-color: rgb(35, 110, 124);
             }
+
+            .climb {
+                background-color: #2AB6F8;
+            }
+
+            .checkins_30d {
+                background-color: rgb(120, 35, 124);
+            }
+
+            .checkins_lifetime {
+                background-color: rgb(44, 158, 94);
+            }
+
+            .duration {
+                background-color: rgb(255, 133, 0);
+            }
+
+            #loading-location {
+                width: 400px;
+                margin: auto;
+                text-align: center;
+                font-size: 18px;
+                top: -200px;
+                position: relative;
+            }
+
+            #loading-location svg {
+                width: 400px;
+                height: 400px;
+            }
         </style>
     </head>
     <body ng-app="trailApp">
         <div class="container" ng-controller="TrailsController">
             <div id="map" map></div>
-            <div id="help" ng-show="!currentTrailId">
+            <div id="loading-location" ng-show="!currentTrailId && trails.length <= 0">
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1" x="0px" y="0px" width="100.0px" height="100px" viewBox="0 0 140 140" enable-background="new 0 0 140 140" xml:space="preserve">
+                <polygon points="125.424,84.605 122.785,64.463 99.018,39.83 88.055,61.689 79.425,40.013 63.959,26.84 45.269,64.111   32.078,46.977 3.464,104.064 6.146,105.41 33.087,51.688 33.041,67.502 41.384,79.018 33.451,89.368 56.942,112.084 47.181,83.151   51.875,72.681 47.302,66.748 64.331,32.791 61.289,51.872 67.87,62.471 65.556,80.579 78.953,66.461 89.54,65.419 99.993,44.576   103.716,74.605 89.86,81.181 83.751,112.084 109.362,91.281 134.522,102.367 "/>
+                <line fill="#000000" stroke="#000000" stroke-width="3" stroke-linecap="square" stroke-miterlimit="10" x1="181.764" y1="48.322" x2="154.145" y2="103.396"/>
+                <line fill="#000000" stroke="#000000" stroke-width="3" stroke-linecap="square" stroke-miterlimit="10" x1="213.765" y1="27.916" x2="194.952" y2="65.43"/>
+                <line fill="#000000" stroke="#000000" stroke-width="3" stroke-linecap="square" stroke-miterlimit="10" x1="248.353" y1="41.843" x2="237.539" y2="63.406"/>
+                <polyline points="248.323,41.868 248.321,41.843 248.333,41.854 248.336,41.843 271.452,64.463 274.091,84.605 283.189,102.367   258.029,91.281 232.418,112.084 238.527,81.181 252.383,74.605 248.321,41.843 "/>
+                <polyline points="213.767,27.97 213.775,27.916 213.788,27.931 213.797,27.916 228.092,40.013 238.356,65.43 227.62,66.461   214.223,80.579 216.537,62.471 209.955,51.872 213.767,27.97 "/>
+                <polygon points="205.609,112.084 195.848,83.151 200.543,72.681 181.764,48.322 181.707,67.502 190.051,79.018 182.118,89.368 "/>
+                </svg><br/>
+                Loading Your Current Location...
+            </div>
+            <div id="help" ng-show="!currentTrailId && trails.length > 0">
                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1" x="0px" y="0px" width="100px" height="100px" viewBox="0 0 100 100" enable-background="new 0 0 100 100" xml:space="preserve">
                 <ellipse cx="197.327" cy="15.819" rx="19.364" ry="19.577"/>
                 <polyline points="187.566,50.479 197.148,40.792 207.458,50.327 197.986,79.801 187.566,50.479 "/>
@@ -209,6 +259,18 @@
                         <div class="difficulty stat" ng-class="{difficult: trail.difficulty == 'Difficult', moderate: trail.difficulty == 'Moderate', easy: trail.difficulty == 'Easy'}">{{trail.difficulty}}</div>
                         <div class="length stat">
                             {{trail.trail_length}} miles
+                        </div>
+                        <div class="climb stat">
+                            {{trail.height}} meters
+                        </div>
+                        <div class="duration stat">
+                            {{trail.avg_duration}} Est. time
+                        </div>
+                        <div class="checkins_30d stat">
+                            {{trail.checkins_30d}} Check-Ins (30d)
+                        </div>
+                        <div class="checkins_lifetime stat">
+                            {{trail.checkins_lifetime}} Check-Ins (Total)
                         </div>
                     </div>
                     <div class="trail-data" trail="trail.path"></div>
