@@ -21,13 +21,25 @@
             }
 
             .trail-info {
-                position: relative;
+                padding: 20px;
+                position: absolute;
+                left: 9999px;
+            }
+
+            .trail-info.current {
+                position: absolute;
+                width: 100%;
+                left: 0;
+                transition: left 1s;
+                -webkit-transition: left 1s;
             }
 
             .trail-data {
-                float: right;
                 height: 300px;
                 width: 600px;
+                position: absolute;
+                right: 0;
+                top: 0;
             }
 
             #map {
@@ -40,7 +52,7 @@
         <div class="container" ng-controller="TrailsController">
             <div id="map" map></div>
             <ul id="trails">
-                <li ng-repeat="trail in trails" class="trail-info clearfix">
+                <li ng-repeat="trail in trails" class="trail-info" ng-class="{current: trail.id == currentTrailId}">
                     <h3>{{trail.name}}</h3>
                     <span>{{trail.difficulty}}</span>
                     <p>{{trail.description}}</p>

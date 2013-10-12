@@ -293,11 +293,20 @@ var trailApp = angular.module('trailApp', ['trailServices'])
                         mapOptions);
 
                     _.each(trails, function(t){
-                        return new google.maps.Marker({
+                        var m = new google.maps.Marker({
                             map: map,
                             position: new google.maps.LatLng(t.lat, t.long),
                             title: t.name
                         });
+
+                        google.maps.event.addListener(m, 'click', function(){
+                            scope.$apply(function(){
+                                scope.currentTrailId = t.id;
+                                console.log(scope.currentTrailId);
+                            });
+                        });
+
+                        return m;
                     });
                 }
             }, true);
@@ -306,5 +315,6 @@ var trailApp = angular.module('trailApp', ['trailServices'])
 
 trailApp.controller('TrailsController', function TrailsController($scope, trailService){
     $scope.trails = trailService.query();
+    $scope.currentTrailId = null;
 });
 
