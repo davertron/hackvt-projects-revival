@@ -82,7 +82,7 @@ def find_locations(radius, lat, long):
 	                       trail_length=3500,
 	                       difficulty="medium-rare"))
 
-	return normalize_trail(locations)
+	return locations
 
 
 def normalize_trail(trail_path):
@@ -125,7 +125,7 @@ def trail_path(trail_id):
 			for row in reader:
 				path.append([float(point) for point in row])
 
-	return path
+	return normalize_trail(path)
 
 
 class trails:
