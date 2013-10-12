@@ -82,7 +82,7 @@ def find_locations(radius, lat, long):
 	                       trail_length=3500,
 	                       difficulty="medium-rare"))
 
-	return normalize_trail(locations)
+	return locations
 
 
 def normalize_trail(trail_path):
@@ -101,11 +101,11 @@ def normalize_trail(trail_path):
 	#delta = max(delta_x, delta_y, delta_z)
 	scale = 1 #2/delta
 
-	x_offset = 0 - (delta_x*scale)/2
-	y_offset = 0 - (delta_y*scale)/2
-	z_offset = 0 - (delta_z*scale)/2
+	x_offset = min_x + (delta_x/2)
+	y_offset = min_y + (delta_y/2)
+	z_offset = min_z + (delta_z/2)
 
-	return [(point[0]*scale+x_offset, point[1]*scale+y_offset, point[2]*scale+z_offset)  for point in trail_path]
+	return [(point[0]-x_offset, point[1]-y_offset, point[2]-z_offset)  for point in trail_path]
 
 
 def trail_path(trail_id):
@@ -125,7 +125,7 @@ def trail_path(trail_id):
 			for row in reader:
 				path.append([float(point) for point in row])
 
-	return path
+	return normalize_trail(path)
 
 
 class trails:
