@@ -5,8 +5,6 @@
         <script type="text/javascript" charset="utf-8" src="bower_components/angular/angular.min.js"></script>
         <script type="text/javascript" charset="utf-8" src="bower_components/angular-resource/angular-resource.min.js"></script>
         <script type="text/javascript" charset="utf-8" src="bower_components/threejs/build/three.min.js"></script>
-        <script type="text/javascript" charset="utf-8" src="voodoo-0.8.7/build/voodoo-0.8.7.min.js"></script>
-        <script type="text/javascript" src="Trail.js"></script>
         <script type="text/javascript" src="bower_components/underscore/underscore-min.js"></script>
         <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=REMOVED_GOOGLE_MAPS_KEY&sensor=false"></script>
         <script type="text/javascript" charset="utf-8" src="main.js"></script>
@@ -21,6 +19,7 @@
             #trails {
                 list-style: none;
                 overflow-x: hidden;
+                margin: 0;
             }
 
             .trail-info {
@@ -36,6 +35,7 @@
                 top: 0;
                 max-width: 300px;
                 z-index: 2;
+                opacity: 0.8;
             }
 
             .trail-description h3 {
@@ -105,7 +105,7 @@
 
             .trail-stats {
                 position: absolute;
-                right: 10px;
+                right: 0;
                 top: 0;
                 z-index: 2;
             }
@@ -154,6 +154,16 @@
                 width: 400px;
                 height: 400px;
             }
+
+            .background {
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 0;
+                bottom: 0;
+                display: block;
+                opacity: 0.1;
+            }
         </style>
     </head>
     <body ng-app="trailApp">
@@ -169,7 +179,7 @@
                 <polyline points="213.767,27.97 213.775,27.916 213.788,27.931 213.797,27.916 228.092,40.013 238.356,65.43 227.62,66.461   214.223,80.579 216.537,62.471 209.955,51.872 213.767,27.97 "/>
                 <polygon points="205.609,112.084 195.848,83.151 200.543,72.681 181.764,48.322 181.707,67.502 190.051,79.018 182.118,89.368 "/>
                 </svg><br/>
-                Loading Your Current Location...
+                Finding Tall Things Near You
             </div>
             <div id="help" ng-show="!currentTrailId && trails.length > 0">
                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1" x="0px" y="0px" width="100px" height="100px" viewBox="0 0 100 100" enable-background="new 0 0 100 100" xml:space="preserve">
@@ -255,6 +265,7 @@
                         <h3>{{trail.name}}</h3>
                         <p>{{trail.description}}</p>
                     </div>
+                    <img class="background" ng-src="{{trail.image_url}}" />
                     <div class="trail-stats">
                         <div class="difficulty stat" ng-class="{difficult: trail.difficulty == 'Difficult', moderate: trail.difficulty == 'Moderate', easy: trail.difficulty == 'Easy'}">{{trail.difficulty}}</div>
                         <div class="length stat">
