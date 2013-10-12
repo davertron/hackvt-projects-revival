@@ -11,6 +11,11 @@
         <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=REMOVED_GOOGLE_MAPS_KEY&sensor=false"></script>
         <script type="text/javascript" charset="utf-8" src="main.js"></script>
         <style>
+            body, html {
+                margin: 0;
+                padding: 0;
+            }
+
             #trails {
                 list-style: none;
             }
@@ -33,7 +38,7 @@
     </head>
     <body ng-app="trailApp">
         <div class="container" ng-controller="TrailsController">
-            <div id="map" map="trails"></div>
+            <div id="map" map></div>
             <ul id="trails">
                 <li ng-repeat="trail in trails" class="trail-info clearfix">
                     <h3>{{trail.name}}</h3>

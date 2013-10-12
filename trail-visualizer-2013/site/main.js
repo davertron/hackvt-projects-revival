@@ -280,12 +280,13 @@ var trailApp = angular.module('trailApp', ['trailServices'])
     })
     .directive('map', function(){
         return function(scope, element, attrs){
-            scope.$watch(attrs.map, function(trails){
+            scope.$watch('trails', function(trails){
                 if(trails.length > 0){
                     var mapOptions = {
                       center: new google.maps.LatLng(trails[0].lat, trails[0].long),
                       zoom: 8,
-                      mapTypeId: google.maps.MapTypeId.ROADMAP
+                      mapTypeId: google.maps.MapTypeId.ROADMAP,
+                      disableDefaultUI: true
                     };
 
                     var map = new google.maps.Map(element[0],
@@ -299,7 +300,7 @@ var trailApp = angular.module('trailApp', ['trailServices'])
                         });
                     });
                 }
-            });
+            }, true);
         };
     });
 
