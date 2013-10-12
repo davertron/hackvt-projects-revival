@@ -30,7 +30,7 @@ class QrCheckPoints:
 
 class trails:
 	def GET(self):
-		inputs = web.input(radius=10, lat=44.548798, long=-72.794587)
+		inputs = web.input(radius=1000, lat=44.548798, long=-72.794587)
 
 		radius = float(inputs.radius)
 		lat = float(inputs.lat)
