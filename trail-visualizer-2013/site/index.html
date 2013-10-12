@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <script type="text/javascript" charset="utf-8" src="bower_components/jquery/jquery.min.js"></script>
+        <script type="text/javascript" charset="utf-8" src="bower_components/angular/angular.min.js"></script>
+        <script type="text/javascript" charset="utf-8" src="bower_components/angular-resource/angular-resource.min.js"></script>
+        <script type="text/javascript" charset="utf-8" src="bower_components/threejs/build/three.min.js"></script>
+        <script type="text/javascript" charset="utf-8" src="voodoo-0.8.7/build/voodoo-0.8.7.min.js"></script>
+        <script type="text/javascript" src="Trail.js"></script>
+        <script type="text/javascript" src="bower_components/underscore/underscore-min.js"></script>
+        <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=REMOVED_GOOGLE_MAPS_KEY&sensor=false"></script>
+        <script type="text/javascript" charset="utf-8" src="main.js"></script>
+        <style>
+            #trails {
+                list-style: none;
+            }
+
+            .trail-info {
+                position: relative;
+            }
+
+            .trail-data {
+                float: right;
+                height: 300px;
+                width: 600px;
+            }
+
+            #map {
+                width: 100%;
+                height: 300px;
+            }
+        </style>
+    </head>
+    <body ng-app="trailApp">
+        <div class="container" ng-controller="TrailsController">
+            <div id="map" map="trails"></div>
+            <ul id="trails">
+                <li ng-repeat="trail in trails" class="trail-info clearfix">
+                    <h3>{{trail.name}}</h3>
+                    <span>{{trail.difficulty}}</span>
+                    <p>{{trail.description}}</p>
+                    <div class="trail-data" trail="trail.path"></div>
+                </li>
+            </ul>
+        </div>
+    </body>
+</html>
