@@ -99,7 +99,7 @@ def normalize_trail(trail_path):
 	delta_z = max_z - min_z
 
 	#delta = max(delta_x, delta_y, delta_z)
-	#scale = 2/delta
+	scale = 1 #2/delta
 
 	x_offset = 0 - (delta_x*scale)/2
 	y_offset = 0 - (delta_y*scale)/2
