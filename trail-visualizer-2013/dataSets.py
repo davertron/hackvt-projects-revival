@@ -150,7 +150,8 @@ def find_locations(radius, lat, long):
 	                       trail_length=4.72,
 	                       difficulty="Moderate",
 	                       checkins_30d=7,
-	                       checkins_lifetime=54))
+	                       checkins_lifetime=54,
+	                       image_url="http://farm9.staticflickr.com/8306/7937074492_a43df4e7b6_h.jpg"))
 
 	locations.append(Trail(id="camelshump",
 	                       name="Camel's Hump",
@@ -163,7 +164,8 @@ def find_locations(radius, lat, long):
 	                       trail_length=4.96,
 	                       difficulty="Easy",
 	                       checkins_30d=32,
-	                       checkins_lifetime=271))
+	                       checkins_lifetime=271,
+	                       image_url="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/CamelsHumpVT2012.jpg/800px-CamelsHumpVT2012.jpg"))
 
 
 	locations.append(Trail(id="boltonvalley",
@@ -178,7 +180,8 @@ def find_locations(radius, lat, long):
 	                       trail_length=3.21,
 	                       difficulty="Moderate",
 	                       checkins_30d=8,
-	                       checkins_lifetime=63))
+	                       checkins_lifetime=63,
+	                       image_url="http://www.bikerag.com/images/PICTURES/vt_bolton_valley_pics/boltoncautiondrop.JPG"))
 
 	#TODO: update descriptions difficulty and tail_len
 	locations.append(Trail(id="chesterfield",
