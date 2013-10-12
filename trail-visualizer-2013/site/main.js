@@ -292,6 +292,8 @@ var trailApp = angular.module('trailApp', ['trailServices'])
                     var map = new google.maps.Map(element[0],
                         mapOptions);
 
+                    var currentMarker = null
+
                     _.each(trails, function(t){
                         var m = new google.maps.Marker({
                             map: map,
@@ -302,8 +304,12 @@ var trailApp = angular.module('trailApp', ['trailServices'])
                         google.maps.event.addListener(m, 'click', function(){
                             scope.$apply(function(){
                                 scope.currentTrailId = t.id;
-                                console.log(scope.currentTrailId);
                             });
+                            if(currentMarker){
+                                currentMarker.setAnimation(null);
+                            }
+                            currentMarker = m;
+                            m.setAnimation(google.maps.Animation.BOUNCE);
                         });
 
                         return m;
