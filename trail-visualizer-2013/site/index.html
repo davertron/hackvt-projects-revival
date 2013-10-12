@@ -83,6 +83,29 @@
                 position: relative;
                 -webkit-animation: bounce 2s infinite;
             }
+
+            .difficulty {
+                height: 12px;
+                font-size: 12px;
+                padding: 10px;
+                color: white;
+                font-weight: bold;
+                text-align: center;
+                line-height: 12px;
+                float: right;
+            }
+
+            .difficulty.easy {
+                background-color: green;
+            }
+
+            .difficulty.moderate {
+                background-color: orange;
+            }
+
+            .difficulty.difficult {
+                background-color: red;
+            }
         </style>
     </head>
     <body ng-app="trailApp">
@@ -169,8 +192,8 @@
             <ul id="trails">
                 <li ng-repeat="trail in trails" class="trail-info" ng-class="{current: trail.id == currentTrailId}">
                     <div class="trail-description">
+                        <div class="difficulty" ng-class="{difficult: trail.difficulty == 'Difficult', moderate: trail.difficulty == 'Moderate', easy: trail.difficulty == 'Easy'}">{{trail.difficulty}}</div>
                         <h3>{{trail.name}}</h3>
-                        <span>{{trail.difficulty}}</span>
                         <p>{{trail.description}}</p>
                     </div>
                     <div class="trail-data" trail="trail.path"></div>
