@@ -223,8 +223,7 @@ def find_locations(radius, lat, long):
 	                       difficulty="Moderate"))
 
 	#TODO: update descriptions difficulty and tail_len
-	locations2 = []
-	locations2.append(Trail(id="vernon",
+	locations.append(Trail(id="vernon",
 	                       name="Vernon",
 	                       description="""From the CCC road, follow the Sunset Ridge Trail
 											0.7m to a spur bearing left 0.2m to Cantilever
