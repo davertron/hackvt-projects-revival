@@ -56,29 +56,29 @@ def find_locations(radius, lat, long):
 
 	locations.append(Trail(id="hellbrook",
 	                       name="Hell Brook",
-	                       description="A trail. Duh.",
+	                       description="The hills are alive with the sound of music",
 	                       lat=44.548798, long=-72.794587, elevation=542.3023681640625,
 	                       trail_length=1500,
 	                       difficulty="medium"))
 
 	locations.append(Trail(id="stowepinnacle",
 	                       name="Stowe Pinnacle",
-	                       description="Best trail in Vermont.  Boom!",
+	                       description="Corey once wore the same underwear for a whole month.  This trail rocks!",
 	                       lat=44.429751, long=-72.650441, elevation=542.3023681640625,
 	                       trail_length=3500,
 	                       difficulty="medium-rare"))
 
 	locations.append(Trail(id="camelshump",
 	                       name="Camels Hump",
-	                       description="A trail ",
-	                       lat=44.548798, long=-75.794587, elevation=542.3023681640625,
+	                       description="A Trail shaped like the hump of a camel",
+	                       lat=44.36958, long=-72.87931, elevation=542.3023681640625,
 	                       trail_length=3500,
 	                       difficulty="medium-rare"))
 
 	locations.append(Trail(id="boltonvalleyout",
 	                       name="Bolton Valley",
 	                       description="David Davis Likes to sing Back Street Boys in the shower",
-	                       lat=44.548798, long=-75.794587, elevation=542.3023681640625,
+	                       lat=44.429751, long=-72.650441, elevation=542.3023681640625,
 	                       trail_length=3500,
 	                       difficulty="medium-rare"))
 
