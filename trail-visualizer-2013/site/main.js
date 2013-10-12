@@ -329,6 +329,9 @@ trailApp.controller('TrailsController', function TrailsController($scope, trailS
             $scope.currentLocation = result.coords;
             $scope.searchRadius = 25.0;
             $scope.trails = trailService.query({long: $scope.currentLocation.longitude, lat: $scope.currentLocation.latitude, radius: $scope.searchRadius});
+            setTimeout(function(){
+                $('#map').addClass('loaded');
+            }, 1000);
         }, 1000);
     });
 });
