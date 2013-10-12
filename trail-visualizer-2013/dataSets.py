@@ -196,7 +196,8 @@ def find_locations(radius, lat, long):
 	                       trail_length=3.21,
 	                       difficulty="Moderate",
 	                       checkins_30d=2,
-	                       checkins_lifetime=19))
+	                       checkins_lifetime=19,
+	                       image_url="http://www.hdwallpapersinn.com/wp-content/uploads/2013/03/Mountain-Valley.jpg"))
 
 	#TODO: update descriptions difficulty and tail_len
 	locations.append(Trail(id="hinsdale",
@@ -211,7 +212,8 @@ def find_locations(radius, lat, long):
 	                       trail_length=3.21,
 	                       difficulty="Moderate",
 	                       checkins_30d=16,
-	                       checkins_lifetime=120))
+	                       checkins_lifetime=120,
+	                       image_url="http://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/View_of_Mount_Wachusett_and_Wachusett_Lake_from_the_Westminster_side%2C_MA.jpg/1280px-View_of_Mount_Wachusett_and_Wachusett_Lake_from_the_Westminster_side%2C_MA.jpg"))
 
 	#TODO: update descriptions difficulty and tail_len
 	locations.append(Trail(id="madamesherry",
@@ -226,11 +228,12 @@ def find_locations(radius, lat, long):
 	                       trail_length=3.21,
 	                       difficulty="Moderate",
 	                       checkins_30d=16,
-	                       checkins_lifetime=120))
+	                       checkins_lifetime=120,
+	                       image_url="http://thedreamyidealist.files.wordpress.com/2013/07/dscn4577.jpg"))
 
 	#TODO: update descriptions difficulty and tail_len
 	locations.append(Trail(id="pokeomoonshine",
-	                       name="Poke O Moonshine",
+	                       name="Poke-O-Moonshine",
 	                       description="""From the CCC road, follow the Sunset Ridge Trail
 											0.7m to a spur bearing left 0.2m to Cantilever
 											Rock.  Wedged between two boulders, this natural
@@ -241,7 +244,8 @@ def find_locations(radius, lat, long):
 	                       trail_length=3.21,
 	                       difficulty="Moderate",
 	                       checkins_30d=16,
-	                       checkins_lifetime=120))
+	                       checkins_lifetime=120,
+	                       image_url="http://upload.wikimedia.org/wikipedia/commons/0/0d/Poke-O-Moonshine_cliffs_panorama.jpg"))
 
 	#TODO: update descriptions difficulty and tail_len
 	locations.append(Trail(id="vernon",
@@ -256,7 +260,8 @@ def find_locations(radius, lat, long):
 	                       trail_length=3.21,
 	                       difficulty="Moderate",
 	                       checkins_30d=16,
-	                       checkins_lifetime=120))
+	                       checkins_lifetime=120,
+	                       image_url="http://upload.wikimedia.org/wikipedia/commons/e/e2/Mount_mansfield_20040926.jpg"))
 
 	locations = filter_by_locations(locations, radius, lat, long)
 
