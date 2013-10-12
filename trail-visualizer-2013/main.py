@@ -98,7 +98,7 @@ def find_locations(radius, lat, long):
 											stone obelisk projects horizontally over 30 feet into
 											space, some 60 feet above your vantage point at the
 											base of a 100 foot cliff.""",
-	                       lat=44.429751, long=-72.650441, elevation=542.3023681640625,
+	                       lat=44.42016460428325, long=-72.85195112228394, elevation=542.3023681640625,
 	                       trail_length=3.21,
 	                       difficulty="Moderate"))
 
