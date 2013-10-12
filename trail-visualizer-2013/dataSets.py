@@ -84,7 +84,7 @@ def normalize_trail_and_get_vertical_height(trail_path):
 	y_offset = min_y + (delta_y/2)
 	z_offset = min_z + (delta_z/2)
 
-	return delta_z, [(point[0]-x_offset, point[1]-y_offset, point[2]-z_offset)  for point in trail_path]
+	return int(delta_z), [(point[0]-x_offset, point[1]-y_offset, point[2]-z_offset)  for point in trail_path]
 
 
 
