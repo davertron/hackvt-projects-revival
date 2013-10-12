@@ -40,7 +40,7 @@ def distance_between_coordiantes(lat1, long1, lat2, long2):
 	return arc * 3960
 
 
-def trail_path(trail_id):
+def trail_path_and_hegith(trail_id):
 
 	path = []
 
@@ -62,11 +62,11 @@ def trail_path(trail_id):
 			for row in reader:
 				path.append([float(point) for point in row])
 
-	return normalize_trail(path)
+	return normalize_trail_and_get_vertical_height(path)
 
 
 
-def normalize_trail(trail_path):
+def normalize_trail_and_get_vertical_height(trail_path):
 
 	min_x = min((point[0] for point in trail_path))
 	max_x = max((point[0] for point in trail_path))
@@ -80,20 +80,17 @@ def normalize_trail(trail_path):
 	max_z = max((point[2] for point in trail_path))
 	delta_z = max_z - min_z
 
-	#delta = max(delta_x, delta_y, delta_z)
-	scale = 1 #2/delta
-
 	x_offset = min_x + (delta_x/2)
 	y_offset = min_y + (delta_y/2)
 	z_offset = min_z + (delta_z/2)
 
-	return [(point[0]-x_offset, point[1]-y_offset, point[2]-z_offset)  for point in trail_path]
+	return delta_z, [(point[0]-x_offset, point[1]-y_offset, point[2]-z_offset)  for point in trail_path]
 
 
 
 
 class Trail:
-	def __init__(self, id, name, description, lat, long, elevation, trail_length, difficulty):
+	def __init__(self, id, name, description, lat, long, elevation, trail_length, difficulty, checkins_30d, checkins_lifetime):
 		self.name = name
 		self.description = description
 		self.lat = lat
@@ -102,6 +99,9 @@ class Trail:
 		self.difficulty = difficulty
 		self.elevation = elevation
 		self.id = id
+		self.checkins_30d = checkins_30d
+		self.checkins_lifetime = checkins_lifetime
+
 
 def filter_by_locations(locations, radius, lat, long):
 	"""
@@ -133,7 +133,9 @@ def find_locations(radius, lat, long):
 											the Long Trail 0.2m to the Chin.""",
 	                       lat=44.548798, long=-72.794587, elevation=542.3023681640625,
 	                       trail_length=4.89,
-	                       difficulty="Difficult"))
+	                       difficulty="Difficult",
+	                       checkins_30d=16,
+	                       checkins_lifetime=120))
 
 	locations.append(Trail(id="stowepinnacle",
 	                       name="Stowe Pinnacle",
@@ -144,7 +146,9 @@ def find_locations(radius, lat, long):
 											Long Trail for 0.2m to the Summit Station.""",
 	                       lat=44.429751, long=-72.650441, elevation=542.3023681640625,
 	                       trail_length=4.72,
-	                       difficulty="Moderate"))
+	                       difficulty="Moderate",
+	                       checkins_30d=16,
+	                       checkins_lifetime=120))
 
 	locations.append(Trail(id="camelshump",
 	                       name="Camel's Hump",
@@ -155,7 +159,9 @@ def find_locations(radius, lat, long):
 											marked with blue blazes""",
 	                       lat=44.36958, long=-72.87931, elevation=542.3023681640625,
 	                       trail_length=4.96,
-	                       difficulty="Easy"))
+	                       difficulty="Easy",
+	                       checkins_30d=16,
+	                       checkins_lifetime=120))
 
 
 	locations.append(Trail(id="boltonvalley",
@@ -168,7 +174,9 @@ def find_locations(radius, lat, long):
 											base of a 100 foot cliff.""",
 	                       lat=44.42016460428325, long=-72.85195112228394, elevation=542.3023681640625,
 	                       trail_length=3.21,
-	                       difficulty="Moderate"))
+	                       difficulty="Moderate",
+	                       checkins_30d=16,
+	                       checkins_lifetime=120))
 
 	#TODO: update descriptions difficulty and tail_len
 	locations.append(Trail(id="chesterfield",
@@ -181,7 +189,9 @@ def find_locations(radius, lat, long):
 											base of a 100 foot cliff.""",
 	                       lat=42.864804, long=-72.518212, elevation=542.3023681640625,
 	                       trail_length=3.21,
-	                       difficulty="Moderate"))
+	                       difficulty="Moderate",
+	                       checkins_30d=16,
+	                       checkins_lifetime=120))
 
 	#TODO: update descriptions difficulty and tail_len
 	locations.append(Trail(id="hinsdale",
@@ -194,7 +204,9 @@ def find_locations(radius, lat, long):
 											base of a 100 foot cliff.""",
 	                       lat=42.852963, long=-72.549099, elevation=542.3023681640625,
 	                       trail_length=3.21,
-	                       difficulty="Moderate"))
+	                       difficulty="Moderate",
+	                       checkins_30d=16,
+	                       checkins_lifetime=120))
 
 	#TODO: update descriptions difficulty and tail_len
 	locations.append(Trail(id="madamesherry",
@@ -207,7 +219,9 @@ def find_locations(radius, lat, long):
 											base of a 100 foot cliff.""",
 	                       lat=42.864662, long=-72.51831, elevation=542.3023681640625,
 	                       trail_length=3.21,
-	                       difficulty="Moderate"))
+	                       difficulty="Moderate",
+	                       checkins_30d=16,
+	                       checkins_lifetime=120))
 
 	#TODO: update descriptions difficulty and tail_len
 	locations.append(Trail(id="pokeomoonshine",
@@ -220,7 +234,9 @@ def find_locations(radius, lat, long):
 											base of a 100 foot cliff.""",
 	                       lat=44.401525, long=-73.502856, elevation=542.3023681640625,
 	                       trail_length=3.21,
-	                       difficulty="Moderate"))
+	                       difficulty="Moderate",
+	                       checkins_30d=16,
+	                       checkins_lifetime=120))
 
 	#TODO: update descriptions difficulty and tail_len
 	locations.append(Trail(id="vernon",
@@ -233,7 +249,9 @@ def find_locations(radius, lat, long):
 											base of a 100 foot cliff.""",
 	                       lat=42.850739, long=-72.556667, elevation=542.3023681640625,
 	                       trail_length=3.21,
-	                       difficulty="Moderate"))
+	                       difficulty="Moderate",
+	                       checkins_30d=16,
+	                       checkins_lifetime=120))
 
 	locations = filter_by_locations(locations, radius, lat, long)
 

@@ -28,6 +28,19 @@ class QrCheckPoints:
 		web.seeother("/trails/"+trail)
 
 
+def hiking_time(length, difficulty):
+
+	miles_per_hour = 5.0;
+	if difficulty == "Moderate":  miles_per_hour = 4.2
+	if difficulty == "Difficult": miles_per_hour = 2.9
+
+	total_mins = int(length/miles_per_hour * 60)
+	mins = total_mins % 60
+	hours = int(total_mins / 60)
+
+	return "%02d:%02d"%(hours, mins)
+
+
 class trails:
 	def GET(self):
 		inputs = web.input(radius=1000, lat=44.548798, long=-72.794587)
@@ -47,7 +60,10 @@ class trails:
 				trail_detail[k] = v
 
 			#get the actual points for the trail
-			trail_detail["path"] = trail_path(trail.id)
+			height, path = trail_path_and_hegith(trail.id)
+			trail_detail["path"] = path
+			trail_detail["height"] = height
+			trail_detail["avg_duration"] = hiking_time(trail.trail_length, trail.difficulty)
 
 			all_info.append(trail_detail)
 
