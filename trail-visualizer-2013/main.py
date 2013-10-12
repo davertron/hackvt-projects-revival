@@ -68,6 +68,20 @@ def find_locations(radius, lat, long):
 	                       trail_length=3500,
 	                       difficulty="medium-rare"))
 
+	locations.append(Trail(id="stowepinnacle2",
+	                       name="Stowe Pinnacle the sequal",
+	                       description="Its not a real trail!",
+	                       lat=44.548798, long=-75.794587, elevation=542.3023681640625,
+	                       trail_length=3500,
+	                       difficulty="medium-rare"))
+
+	locations.append(Trail(id="stowepinnacle3",
+	                       name="Tree Sap Hill",
+	                       description="David Davis Likes long walks on the beach",
+	                       lat=44.548798, long=-75.794587, elevation=542.3023681640625,
+	                       trail_length=3500,
+	                       difficulty="medium-rare"))
+
 	return locations
 
 
@@ -99,7 +113,10 @@ def trail_path(trail_id):
 	path = []
 
 	trail_files = {"hellbrook" : "hell-brook-out.csv",
-	               "stowepinnacle" : "stowe-pinnacle-out.csv"}
+	               "stowepinnacle"  : "stowe-pinnacle-out.csv",
+	               "stowepinnacle2" : "stowe-pinnacle-out.csv",
+	               "stowepinnacle3" : "stowe-pinnacle-out.csv"
+	               }
 
 	file = trail_files.get(trail_id)
 	if file:
