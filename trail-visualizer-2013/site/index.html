@@ -164,8 +164,19 @@
                 display: block;
                 opacity: 0.1;
             }
+
+            #take-a-hike {
+                width: 80px;
+                position: absolute;
+                left: 10px;
+                top: 10px;
+                z-index: 5;
+                background-color: #fff;
+                border: 1px solid #cacaca;
+            }
         </style>
     </head>
+    <img id="take-a-hike" src="/take-a-hike.png" />
     <body ng-app="trailApp">
         <div class="container" ng-controller="TrailsController">
             <div id="map" map></div>
