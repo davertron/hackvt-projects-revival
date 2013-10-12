@@ -137,7 +137,7 @@ def find_locations(radius, lat, long):
 	                       difficulty="Difficult",
 	                       checkins_30d=5,
 	                       checkins_lifetime=57,
-	                       image_url="/static/hellbrook.jpg"))
+	                       image_url="http://2.bp.blogspot.com/_Rmav50MtQoU/TDc3_AgYXZI/AAAAAAAADGk/oBskAxOMoqI/s1600/Mount+Mansfield+-+chin3.JPG"))
 
 	locations.append(Trail(id="stowepinnacle",
 	                       name="Stowe Pinnacle",
