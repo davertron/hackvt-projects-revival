@@ -105,7 +105,7 @@ def normalize_trail(trail_path):
 	y_offset = min_y + (delta_y/2)
 	z_offset = min_z + (delta_z/2)
 
-	return [(point[0]+x_offset, point[1]+y_offset, point[2]+z_offset)  for point in trail_path]
+	return [(point[0]-x_offset, point[1]-y_offset, point[2]-z_offset)  for point in trail_path]
 
 
 def trail_path(trail_id):
