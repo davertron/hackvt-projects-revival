@@ -82,7 +82,7 @@ def find_locations(radius, lat, long):
 	                       trail_length=3500,
 	                       difficulty="medium-rare"))
 
-	return locations
+	return normalize_trail(locations)
 
 
 def normalize_trail(trail_path):
@@ -98,8 +98,8 @@ def normalize_trail(trail_path):
 	max_z = max((point[2] for point in trail_path))
 	delta_z = max_z - min_z
 
-	delta = max(delta_x, delta_y, delta_z)
-	scale = 2/delta
+	#delta = max(delta_x, delta_y, delta_z)
+	#scale = 2/delta
 
 	x_offset = 0 - (delta_x*scale)/2
 	y_offset = 0 - (delta_y*scale)/2
