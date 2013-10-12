@@ -18,12 +18,26 @@
 
             #trails {
                 list-style: none;
+                overflow-x: hidden;
             }
 
             .trail-info {
-                padding: 20px;
                 position: absolute;
                 left: 9999px;
+            }
+
+            .trail-description {
+                padding: 20px;
+                background-color: #ffffff;
+                position: absolute;
+                left: 20px;
+                top: -50px;
+                /*border: 1px solid #cfcfcf;*/
+                z-index: 2;
+            }
+
+            .trail-description h3 {
+                margin-top: 0;
             }
 
             .trail-info.current {
@@ -35,11 +49,13 @@
             }
 
             .trail-data {
-                height: 300px;
-                width: 600px;
+                height: 500px;
+                width: 1200px;
                 position: absolute;
                 right: 0;
+                left: 0;
                 top: 0;
+                bottom: 0;
             }
 
             #map {
@@ -53,9 +69,11 @@
             <div id="map" map></div>
             <ul id="trails">
                 <li ng-repeat="trail in trails" class="trail-info" ng-class="{current: trail.id == currentTrailId}">
-                    <h3>{{trail.name}}</h3>
-                    <span>{{trail.difficulty}}</span>
-                    <p>{{trail.description}}</p>
+                    <div class="trail-description">
+                        <h3>{{trail.name}}</h3>
+                        <span>{{trail.difficulty}}</span>
+                        <p>{{trail.description}}</p>
+                    </div>
                     <div class="trail-data" trail="trail.path"></div>
                 </li>
             </ul>

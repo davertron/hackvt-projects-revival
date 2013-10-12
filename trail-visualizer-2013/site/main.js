@@ -31,7 +31,7 @@ var renderTrail = function(container, vertices){
 
         tube = new THREE.TubeGeometry(trailSpline, segments, 10, radiusSegments, closed2, debug);
 
-        addGeometry(tube, 0xff00ff);
+        addGeometry(tube, 0x69D267);
         setScale();
     }
 
@@ -104,7 +104,7 @@ var renderTrail = function(container, vertices){
 
         addTube();
 
-        cameraEye = new THREE.Mesh( new THREE.SphereGeometry( 5 ), new THREE.MeshBasicMaterial( { color: 0xdddddd } ) );
+        cameraEye = new THREE.Mesh( new THREE.SphereGeometry( 5 ), new THREE.MeshBasicMaterial( { color: 0xff0000} ) );
         parent.add( cameraEye );
 
         //cameraHelper.visible = showCameraHelper;
