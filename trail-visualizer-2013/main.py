@@ -7,7 +7,6 @@ import web
 import json
 import csv
 from collections import namedtuple
-import pyproj
 import os
 
 
@@ -60,7 +59,14 @@ def find_locations(radius, lat, long):
 	                       description="A trail. Duh.",
 	                       lat=44.548798, long=-72.794587, elevation=542.3023681640625,
 	                       trail_length=1500,
-	                       difficulty="easy"))
+	                       difficulty="medium"))
+
+	locations.append(Trail(id="stowepinnacle",
+	                       name="Stowe Pinnacle",
+	                       description="Best trail in Vermont.  Boom!",
+	                       lat=44.548798, long=-75.794587, elevation=542.3023681640625,
+	                       trail_length=3500,
+	                       difficulty="medium-rare"))
 
 	return locations
 
@@ -92,9 +98,12 @@ def trail_path(trail_id):
 
 	path = []
 
-	if trail_id == "hellbrook":
-		test = os.path.abspath("hell-brook-out.csv")
-		with open("hell-brook-out.csv", 'rb') as csvfile:
+	trail_files = {"hellbrook" : "hell-brook-out.csv",
+	               "stowepinnacle" : "stowe-pinnacle-out.csv"}
+
+	file = trail_files.get(trail_id)
+	if file:
+		with open(file, 'rb') as csvfile:
 			reader = csv.reader(csvfile)
 			for row in reader:
 				path.append([float(point) for point in row])
