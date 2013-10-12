@@ -12,7 +12,9 @@ urls = (
         "/trails/(.*)/", "TrailInfo",
         "/trails/", "trails",
         "/qr/(.*)/(.*)/", "QrCheckPoints",
+        "/", "main",
         "/.*", "hello",
+
         )
 
 app = web.application(urls, globals())
@@ -21,6 +23,12 @@ app = web.application(urls, globals())
 class hello:
 	def GET(self):
 		return 'default'
+
+class main:
+	def GET(self):
+
+		return open("static/index.html").read()
+
 
 class QrCheckPoints:
 	def GET(self, trail, checkpoint):

@@ -90,7 +90,7 @@ def normalize_trail_and_get_vertical_height(trail_path):
 
 
 class Trail:
-	def __init__(self, id, name, description, lat, long, elevation, trail_length, difficulty, checkins_30d, checkins_lifetime):
+	def __init__(self, id, name, description, lat, long, elevation, trail_length, difficulty, checkins_30d, checkins_lifetime, image_url=""):
 		self.name = name
 		self.description = description
 		self.lat = lat
@@ -101,6 +101,7 @@ class Trail:
 		self.id = id
 		self.checkins_30d = checkins_30d
 		self.checkins_lifetime = checkins_lifetime
+		self.image_url = image_url
 
 
 def filter_by_locations(locations, radius, lat, long):
@@ -134,8 +135,9 @@ def find_locations(radius, lat, long):
 	                       lat=44.548798, long=-72.794587, elevation=542.3023681640625,
 	                       trail_length=4.89,
 	                       difficulty="Difficult",
-	                       checkins_30d=16,
-	                       checkins_lifetime=120))
+	                       checkins_30d=5,
+	                       checkins_lifetime=57,
+	                       image_url="/static/hellbrook.jpg"))
 
 	locations.append(Trail(id="stowepinnacle",
 	                       name="Stowe Pinnacle",
@@ -147,8 +149,8 @@ def find_locations(radius, lat, long):
 	                       lat=44.429751, long=-72.650441, elevation=542.3023681640625,
 	                       trail_length=4.72,
 	                       difficulty="Moderate",
-	                       checkins_30d=16,
-	                       checkins_lifetime=120))
+	                       checkins_30d=7,
+	                       checkins_lifetime=54))
 
 	locations.append(Trail(id="camelshump",
 	                       name="Camel's Hump",
@@ -160,8 +162,8 @@ def find_locations(radius, lat, long):
 	                       lat=44.36958, long=-72.87931, elevation=542.3023681640625,
 	                       trail_length=4.96,
 	                       difficulty="Easy",
-	                       checkins_30d=16,
-	                       checkins_lifetime=120))
+	                       checkins_30d=32,
+	                       checkins_lifetime=271))
 
 
 	locations.append(Trail(id="boltonvalley",
@@ -175,8 +177,8 @@ def find_locations(radius, lat, long):
 	                       lat=44.42016460428325, long=-72.85195112228394, elevation=542.3023681640625,
 	                       trail_length=3.21,
 	                       difficulty="Moderate",
-	                       checkins_30d=16,
-	                       checkins_lifetime=120))
+	                       checkins_30d=8,
+	                       checkins_lifetime=63))
 
 	#TODO: update descriptions difficulty and tail_len
 	locations.append(Trail(id="chesterfield",
@@ -190,8 +192,8 @@ def find_locations(radius, lat, long):
 	                       lat=42.864804, long=-72.518212, elevation=542.3023681640625,
 	                       trail_length=3.21,
 	                       difficulty="Moderate",
-	                       checkins_30d=16,
-	                       checkins_lifetime=120))
+	                       checkins_30d=2,
+	                       checkins_lifetime=19))
 
 	#TODO: update descriptions difficulty and tail_len
 	locations.append(Trail(id="hinsdale",
