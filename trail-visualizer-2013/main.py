@@ -10,7 +10,7 @@ from dataSets import *
 
 urls = (
         "/trails/(.*)/", "TrailInfo",
-        "/trails/", "trails",
+        "/trails", "trails",
         "/qr/(.*)/(.*)/", "QrCheckPoints",
         "/", "main",
         "/.*", "hello",
