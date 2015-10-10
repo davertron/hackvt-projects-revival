@@ -6,6 +6,7 @@ var TILE_WIDTH = 66;
 var TILE_HEIGHT = 66;
 var CANVAS_WIDTH = 1200;
 var GRID_SIZE = 25;
+var MIDDLE = Math.floor(GRID_SIZE / 2);
 
 function tileCoordToPixelCoord(x, y) {
     var xShift = (y * -TILE_WIDTH) + CANVAS_WIDTH / 2;
@@ -25,7 +26,7 @@ function drawBoardTiles() {
         for (var x = 0; x < GRID_SIZE; x++) {
             var div = document.createElement('div');
             var pixelCoords = tileCoordToPixelCoord(x, y);
-            if (x == 5 && y == 5) {
+            if (x == MIDDLE && y == MIDDLE) {
                 div.className = 'tile road';
             } else {
                 div.className = 'tile grass';
@@ -38,7 +39,7 @@ function drawBoardTiles() {
 
 function drawItems() {
     var carDiv = document.createElement('div');
-    var carPixelCoords = centeredOnTile(tileCoordToPixelCoord(5, 5));
+    var carPixelCoords = centeredOnTile(tileCoordToPixelCoord(MIDDLE, MIDDLE));
     carDiv.className = 'tile ambulance-ne';
     carDiv.setAttribute('style', 'left: ' + carPixelCoords[0] + 'px; top: ' + carPixelCoords[1] + 'px');
     board.appendChild(carDiv);
