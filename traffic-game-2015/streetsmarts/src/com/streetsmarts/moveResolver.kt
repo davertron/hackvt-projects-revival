@@ -3,11 +3,11 @@ package com.streetsmarts
 /**
  * Created by ddcbenc on 10/10/15.
  */
-class moveResolver {
+class MoveResolver {
 
     fun pointBlocked(cars : List<Car>, pt : Point) : Boolean {
 
-        return pointBlockedByCar(cars, pt) && pointBlockedByTrafficlight(cars, pt) && pointBlockByStopSign(cars, pt);
+        return pointBlockedByCar(cars, pt);// && pointBlockedByTrafficlight(cars, pt) && pointBlockByStopSign(cars, pt);
     }
 
     fun pointBlockedByCar(cars : List<Car>, pt : Point) : Boolean {
@@ -21,7 +21,22 @@ class moveResolver {
         return false;
     }
 
-    private fun pointBlockedByTrafficlight(cars: List<Car>, pt: Point): Boolean {
+    fun pointBlockedByTrafficlight(car : Car, lights : Map<Point, TrafficLight>, pt: Point): Boolean {
+
+        var light = lights[pt];
+        if(light == null){
+            return false;
+        }
+
+        if(light.lights == Lights.EW && pt.y == car.point.y){
+            return true;
+        }
+
+
+        if(light.lights == Lights.NS && pt.x == car.point.x){
+            return true;
+        }
+
         return false;
     }
 

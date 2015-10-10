@@ -82,7 +82,7 @@ class GameEngine {
 
     fun pointBlocked(cars : List<Car>, pt : Point) : Boolean {
 
-        var resolver = moveResolver()
+        var resolver = MoveResolver()
         return resolver.pointBlockedByCar(cars, pt)
     }
 
