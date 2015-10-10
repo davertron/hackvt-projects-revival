@@ -6,4 +6,4 @@ data class Grid(var cells : Array<Array<GridCell>>);
 
 data class GridCell(var type : String);
 
-data class Source(var point : Point, var count : Int);
+data class Source(var point : Point, var cars : List<Car>);

@@ -48,4 +48,43 @@ class GameEngine {
 
         return gameStates;
     }
+
+    fun initilize(level : Level) {
+
+        var graph = Graph(level.grid);
+
+
+        var carToPath = HashMap<Car, List<Point>>()
+
+        for( source in level.sources){
+
+            var shortestpathAllNodes = graph.dijkstra(source.point)
+
+            for(car in source.cars){
+
+                var path = createCarRoute(source.point, car.destination, shortestpathAllNodes)
+                carToPath[car] = path
+            }
+        }
+
+        return carToPath
+    }
+
+    fun createCarRoute(source : Point, destination : Point, span : Map<Point, Point>){
+
+        var path = ArrayList<Point>()
+
+        if(span.containsKey(destination)){
+            var currentPoint = destination
+            while(!currentPoint.equals(source)){
+                var nextPoint = span[currentPoint]
+                path.add(nextPoint)
+                currentPoint = nextPoint;
+            }
+            path.reverse()
+        }
+
+        return path
+    }
+
 }
