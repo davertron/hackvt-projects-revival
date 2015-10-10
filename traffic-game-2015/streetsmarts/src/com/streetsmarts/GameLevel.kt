@@ -40,4 +40,9 @@ open class GameLevel(n : Int) {
         val g = Array<Array<GridCell>>(vg.size(), {i -> vg.get(i)})
         return g;
     }
+
+    fun cars(vararg vc : Car) : Array<Car> {
+        val c = Array<Car>(vc.size(), {i -> vc.get(i)})
+        return c;
+    }
 }
