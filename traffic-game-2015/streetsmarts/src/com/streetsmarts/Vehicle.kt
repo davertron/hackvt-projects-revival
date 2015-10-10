@@ -1,4 +1,4 @@
 package com.streetsmarts
 
-class GridCell {
+class Vehicle {
 }
