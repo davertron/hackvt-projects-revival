@@ -1,25 +1,34 @@
 var ge = new Kotlin.modules.streetsmarts.com.streetsmarts.GameEngine();
-var level = ge.getLevel(2);
-var cells = level.grid.cells;
+var level;
+var cells;
 
 var board = document.querySelector('.board');
 var TILE_WIDTH = 66;
 var TILE_HEIGHT = 66;
 var CANVAS_WIDTH = 1200;
-var GRID_SIZE = cells.length;
-var MIDDLE = Math.floor(GRID_SIZE / 2);
+var GRID_SIZE;
+var MIDDLE;
 
 var $board = $('.board');
 var $tileMask = $('.tile-hover-mask');
 var $playButton = $('.play-button');
 var $retryButton = $('.retry-button');
 var $editorTiles = $('.editor-tiles');
+var $levelSelect = $('#level-select');
 
 var currentEditorTile;
 
 var MODE;
 
 var gameStates;
+
+function loadLevel(l) {
+    level = ge.getLevel(l);
+    cells = level.grid.cells;
+    GRID_SIZE = cells.length;
+    MIDDLE = Math.floor(GRID_SIZE / 2);
+    draw();
+}
 
 function tileCoordToPixelCoord(x, y) {
     var xShift = (y * -TILE_WIDTH) + CANVAS_WIDTH / 2;
@@ -133,7 +142,6 @@ var runStart;
 function run() {
     if (!runStart) {
         gameStates = ge.runGame(level).array;
-        console.log(gameStates);
         runStart = (new Date()).getTime();
     }
     var now = (new Date()).getTime();
@@ -155,10 +163,12 @@ function setMode(mode) {
 
     if (MODE === 'editing') {
         $playButton.show();
+        $levelSelect.show();
         $retryButton.hide();
         $editorTiles.show();
     } else if (MODE === 'running') {
         $playButton.hide();
+        $levelSelect.hide();
         $retryButton.hide();
         $editorTiles.hide();
     } else {
@@ -168,11 +178,11 @@ function setMode(mode) {
 }
 
 setMode('editing');
-draw();
+loadLevel(1);
+//draw();
 
 $(document).on('click', '.click-target', function(e) {
     var coords = $(e.target).parent().attr('id').split('-');
-    console.log(parseInt(coords[0], 10), parseInt(coords[1], 10));
 
     if (currentEditorTile) {
         cells[coords[1]][coords[0]].type = currentEditorTile;
@@ -195,4 +205,9 @@ $playButton.click(function() {
 $retryButton.click(function() {
     draw();
     setMode('editing');
+});
+
+$levelSelect.on('change', function() {
+    var level = parseInt($(this).val(), 10);
+    loadLevel(level);
 });
