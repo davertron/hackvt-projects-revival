@@ -34,6 +34,7 @@ function drawBoardTiles() {
     for (var y = 0; y < GRID_SIZE; y++) {
         for (var x = 0; x < GRID_SIZE; x++) {
             var div = document.createElement('div');
+            div.id = x + '-' + y;
             var pixelCoords = tileCoordToPixelCoord(x, y);
             div.className = 'tile ' + cells[y][x].type;
             div.setAttribute('style', 'left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px');
