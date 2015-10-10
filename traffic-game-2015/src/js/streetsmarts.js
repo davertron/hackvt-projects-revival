@@ -63,9 +63,9 @@
             }
             return carToPath;
           },
-          pointBlocked_jczvwl$: function (cars, pt) {
-            var resolver = new _.com.streetsmarts.moveResolver();
-            return resolver.pointBlockedByCar_jczvwl$(cars, pt);
+          pointBlocked_avjge1$: function (car, cars, pt) {
+            var resolver = new _.com.streetsmarts.MoveResolver();
+            return resolver.pointBlocked_jczvwl$(cars, pt) || resolver.pointBlockedByTrafficlight_coqjfq$(car, this.lightsOnGrid, pt) || resolver.pointBlockByStopSign_jczvwl$(cars, pt);
           },
           getCarDirection_ayrkyr$: function (curDirection, prevPoint, curPoint, nextPoint) {
             if (curPoint.x > prevPoint.x) {
@@ -150,7 +150,7 @@
                 var car_0 = tmp$2.next();
                 if (((tmp$3 = carToPath.get_za3rmp$(car_0.id)) != null ? tmp$3 : Kotlin.throwNPE()).size() > 0) {
                   var pt = (tmp$5 = (tmp$4 = carToPath.get_za3rmp$(car_0.id)) != null ? tmp$4.get_za3lpa$(0) : null) != null ? tmp$5 : Kotlin.throwNPE();
-                  if (!this.pointBlocked_jczvwl$(Kotlin.modules['stdlib'].kotlin.toArrayList_4m3c68$(this.carsOnGrid.values()), pt)) {
+                  if (!this.pointBlocked_avjge1$(car_0, Kotlin.modules['stdlib'].kotlin.toArrayList_4m3c68$(this.carsOnGrid.values()), pt)) {
                     var prevPt = car_0.point.copy();
                     car_0.point = pt.copy();
                     moved = true;
@@ -177,7 +177,7 @@
             tmp$13 = level.sources, tmp$14 = tmp$13.length;
             for (var tmp$15 = 0; tmp$15 !== tmp$14; ++tmp$15) {
               var source = tmp$13[tmp$15];
-              if (!this.pointBlocked_jczvwl$(Kotlin.modules['stdlib'].kotlin.toArrayList_4m3c68$(this.carsOnGrid.values()), source.point) && source.cars.size() > 0) {
+              if (!this.pointBlocked_avjge1$(null, Kotlin.modules['stdlib'].kotlin.toArrayList_4m3c68$(this.carsOnGrid.values()), source.point) && source.cars.size() > 0) {
                 var car_1 = source.cars.remove_za3lpa$(0);
                 if (carToPath.containsKey_za3rmp$(car_1.id) && ((tmp$16 = carToPath.get_za3rmp$(car_1.id)) != null ? tmp$16 : Kotlin.throwNPE()).size() > 0) {
                   car_1.point = source.point.copy();
@@ -785,7 +785,7 @@
         }, /** @lends _.com.streetsmarts.Level1.prototype */ {
           get: function () {
             var tmp$0;
-            var cells = this.grid_lvzpc2$([this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')])]);
+            var cells = this.grid_lvzpc2$([this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')])]);
             var grid = new _.com.streetsmarts.Grid(cells);
             var cars = new Kotlin.ArrayList();
             tmp$0 = 5;
@@ -824,9 +824,9 @@
             return level;
           }
         }),
-        moveResolver: Kotlin.createClass(null, null, /** @lends _.com.streetsmarts.moveResolver.prototype */ {
+        MoveResolver: Kotlin.createClass(null, null, /** @lends _.com.streetsmarts.MoveResolver.prototype */ {
           pointBlocked_jczvwl$: function (cars, pt) {
-            return this.pointBlockedByCar_jczvwl$(cars, pt) && this.pointBlockedByTrafficlight(cars, pt) && this.pointBlockByStopSign(cars, pt);
+            return this.pointBlockedByCar_jczvwl$(cars, pt);
           },
           pointBlockedByCar_jczvwl$: function (cars, pt) {
             var tmp$0;
@@ -839,10 +839,23 @@
             }
             return false;
           },
-          pointBlockedByTrafficlight: function (cars, pt) {
+          pointBlockedByTrafficlight_coqjfq$: function (car, lights, pt) {
+            if (car == null) {
+              return false;
+            }
+            var light = lights.get_za3rmp$(pt);
+            if (light == null) {
+              return false;
+            }
+            if (light.lights === _.com.streetsmarts.Lights.object.EW && pt.y === car.point.y) {
+              return true;
+            }
+            if (light.lights === _.com.streetsmarts.Lights.object.NS && pt.x === car.point.x) {
+              return true;
+            }
             return false;
           },
-          pointBlockByStopSign: function (cars, pt) {
+          pointBlockByStopSign_jczvwl$: function (cars, pt) {
             return false;
           }
         }),
@@ -879,21 +892,6 @@
             result = result * 31 + Kotlin.hashCode(this.x) | 0;
             result = result * 31 + Kotlin.hashCode(this.y) | 0;
             return result;
-          }
-        }),
-        Test: Kotlin.createClass(null, null, /** @lends _.com.streetsmarts.Test.prototype */ {
-          test: function () {
-            var tmp$0;
-            var engine = new _.com.streetsmarts.GameEngine();
-            var level = engine.getLevel(2);
-            tmp$0 = engine.runGame(level).iterator();
-            while (tmp$0.hasNext()) {
-              var state = tmp$0.next();
-              console.log(state);
-            }
-          },
-          main_kand9s$: function (args) {
-            Kotlin.println('Hello World!');
           }
         })
       })
