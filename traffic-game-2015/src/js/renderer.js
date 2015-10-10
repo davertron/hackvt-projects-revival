@@ -33,11 +33,74 @@ var MODE;
 
 var gameStates;
 
+var levelTreeCoords;
+
 function loadLevel(l) {
+    console.log(level);
     level = ge.getLevel(l);
     cells = level.grid.cells;
     GRID_SIZE = cells.length;
     MIDDLE = Math.floor(GRID_SIZE / 2);
+
+    if (l === 1) {
+        levelTreeCoords = [
+            [0, 3],
+            [0, 4],
+            [1, 3],
+            [1, 4],
+            [2, 3],
+            [2, 4],
+            [3, 3],
+            [3, 4],
+            [4, 3],
+            [4, 4],
+            [5, 3],
+            [5, 4],
+            [6, 3],
+            [6, 4],
+            [7, 3],
+            [7, 4],
+            [8, 3],
+            [8, 4],
+            [9, 3],
+            [9, 4],
+        ];
+    } else if (l === 2) {
+        levelTreeCoords = [
+            [0, 1],
+            [0, 2],
+            [0, 3],
+            [2, 2],
+            [2, 3],
+            [6, 6],
+            [7, 7],
+            [8, 7],
+            [8, 9],
+            [9, 9]
+        ];
+    } else if (l === 3) {
+        levelTreeCoords = [
+            [0, 1],
+            [0, 2],
+            [0, 3],
+            [2, 2],
+            [2, 3],
+            [3, 6],
+            [17, 5],
+            [7, 7],
+            [8, 7],
+            [8, 9],
+            [9, 9],
+            [5, 12],
+            [10, 12],
+            [15, 15],
+            [8, 18],
+            [9, 19]
+        ];
+    } else {
+        levelTreeCoords = null;
+    }
+
     draw();
 }
 
@@ -73,6 +136,13 @@ function drawBoardTiles() {
 
             $board.append('<div id="' + x + '-' + y + '" class="tile ' + cells[y][x].type + '" style="left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px"><div class="click-target" style="position: relative; left: 40px; top: 16px; height: 40px; width: 50px"></div></div>');
         }
+    }
+
+    if (levelTreeCoords) {
+        R.forEach(function(coord) {
+            var pixelCoords = centeredOnTile(tileCoordToPixelCoord(coord[0], coord[1]));
+            $board.append('<div class="tile tall-tree" style="left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px"></div>');
+        }, levelTreeCoords);
     }
 
     var $clickTargets = $('.click-target');
