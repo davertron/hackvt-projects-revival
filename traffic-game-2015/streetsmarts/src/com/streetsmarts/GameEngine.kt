@@ -4,6 +4,7 @@ import java.util.*
 
 class GameEngine {
 
+    @native
     fun getLevel(n : Int) : Level {
         var cells = HashMap<Point, GridCell>();
         cells.put(Point(0, 0), GridCell("A"));
