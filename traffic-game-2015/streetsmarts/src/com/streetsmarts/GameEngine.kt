@@ -5,9 +5,11 @@ import java.util.*
 class GameEngine {
 
     var carsOnGrid : HashMap<String, Car> = HashMap<String, Car>();
+    var lightsOnGrid : Map<Point, TrafficLight> = HashMap();
 
     @native
     fun getLevel(n : Int) : Level {
+        carsOnGrid.clear();
         if(n == 1) {
             return Level1().get();
         } else {
@@ -28,6 +30,9 @@ class GameEngine {
         var gameStates = ArrayList<GameState>();
 
         var carToPath = initialize(level);
+
+        lightsOnGrid = initializeLights(level);
+
         while(carCount(level) > 0) {
             //println("before tick");
             gameStates.add(tick(level, carToPath));
@@ -35,6 +40,10 @@ class GameEngine {
         }
 
         return gameStates;
+    }
+
+    private fun initializeLights(level: Level): Map<Point, TrafficLight> {
+        return level.lights;
     }
 
     fun initialize(level : Level) : Map<String, MutableList<Point>> {
@@ -61,14 +70,9 @@ class GameEngine {
 
 
     fun pointBlocked(cars : List<Car>, pt : Point) : Boolean {
-        for(car in cars) {
-            if(pt.equals(car.point)) {
-                //println("Point (" + pt.x + "," + pt.y + ") is blocked!");
-                return true;
-            }
-        }
-        //println("Point (" + pt.x + "," + pt.y + ") is clear!");
-        return false;
+
+        var resolver = moveResolver()
+        return resolver.pointBlocked(cars, pt)
     }
 
     fun getCarDirection(curDirection : Direction, prevPoint : Point, curPoint : Point, nextPoint : Point) : Direction {
@@ -141,7 +145,14 @@ class GameEngine {
         }
     }
 
+
+
     fun tick(level : Level, carToPath : Map<String, MutableList<Point>>) : GameState {
+
+        //update traffic lights
+        for(light in lightsOnGrid.values()){
+            light.tick()
+        }
 
         // first move cras on grid
         var carsCopy = ArrayList<Car>(carsOnGrid.values());
@@ -215,13 +226,12 @@ class GameEngine {
         //println("Return state");
 
         var gameStateCars = ArrayList<Car>();
-        var gameStateLights = ArrayList<TrafficLight>();
         for(car in carsOnGrid.values()) {
             var copyCar = Car(car.id, car.type, car.direction, car.destination, Point(car.point.x, car.point.y));
             gameStateCars.add(copyCar);
         }
 
-        var gameState = GameState(gameStateCars.toTypedArray(), gameStateLights.toTypedArray());
+        var gameState = GameState(gameStateCars.toTypedArray(), lightsOnGrid);
 
         //println("GameState is " + gameState);
         return gameState;
