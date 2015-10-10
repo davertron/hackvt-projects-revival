@@ -34,6 +34,17 @@
                 <li><div class="road_intersection_SEW"></div><div class="editor-tile-label">South/East/West Intersection</div></li>
             </ul>
         </div>
+        <div id="light-modal">
+            <h2>Update Light Durations</h2>
+            <input id="light-modal-coords" type="hidden" />
+            <label>North/South Duration</label>
+            <input id="light-modal-ns" type="number" /><br/><br/>
+            <label>East/West Duration</label>
+            <input id="light-modal-ew" type="number" /><br/><br/>
+
+            <button id="light-modal-update">Update</button>
+            <button id="light-modal-cancel">Cancel</button>
+        </div>
         <script src="js/lib/jquery.min.js"></script>
         <script src="js/lib/ramda.min.js"></script>
         <script src="js/lib/TweenMax.min.js"></script>
