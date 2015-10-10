@@ -1,9 +1,9 @@
 package com.streetsmarts
 
-data class Level(n : Int, grid : Grid);
+data class Level(var n : Int, var grid : Grid);
 
-data class Point(x : Int, y : Int);
+data class Point(var x : Int, var y : Int);
 
-data class Grid(cells : Map<Point, GridCell>);
+data class Grid(var cells : Map<Point, GridCell>);
 
-data class GridCell(type : String);
+data class GridCell(var type : String);
