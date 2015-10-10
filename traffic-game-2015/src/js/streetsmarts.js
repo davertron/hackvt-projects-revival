@@ -4,27 +4,48 @@
     com: Kotlin.definePackage(null, /** @lends _.com */ {
       streetsmarts: Kotlin.definePackage(null, /** @lends _.com.streetsmarts */ {
         GameEngine: Kotlin.createClass(null, null, /** @lends _.com.streetsmarts.GameEngine.prototype */ {
-          getLevel: function (n) {
-            var tmp$0, tmp$1;
-            var cells = new Kotlin.ComplexHashMap();
-            tmp$0 = 9;
-            for (var x = 0; x <= tmp$0; x++) {
-              tmp$1 = 9;
-              for (var y = 0; y <= tmp$1; y++) {
-                if (x === 4) {
-                  cells.put_wn2jw4$(new _.com.streetsmarts.Point(x, y), new _.com.streetsmarts.GridCell('road_straight_ew'));
-                }
-                 else {
-                  cells.put_wn2jw4$(new _.com.streetsmarts.Point(x, y), new _.com.streetsmarts.GridCell('grass'));
-                }
-              }
+          cell_61zpoe$: function (s) {
+            return new _.com.streetsmarts.GridCell(s);
+          },
+          row_5b9632$: function (vr) {
+            var tmp$0;
+            var result = Kotlin.nullArray(vr.length);
+            tmp$0 = vr.length - 1;
+            for (var i = 0; i <= tmp$0; i++) {
+              result[i] = _.com.streetsmarts.GameEngine.row_5b9632$f(vr)(i);
             }
+            var r = result;
+            return r;
+          },
+          grid_lvzpc2$: function (vg) {
+            var tmp$0;
+            var result = Kotlin.nullArray(vg.length);
+            tmp$0 = vg.length - 1;
+            for (var i = 0; i <= tmp$0; i++) {
+              result[i] = _.com.streetsmarts.GameEngine.grid_lvzpc2$f(vg)(i);
+            }
+            var g = result;
+            return g;
+          },
+          getLevel: function (n) {
+            var cells = this.grid_lvzpc2$([this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('road_straight_ew'), this.cell_61zpoe$('road_straight_ew'), this.cell_61zpoe$('road_straight_ew'), this.cell_61zpoe$('road_straight_ew'), this.cell_61zpoe$('road_straight_ew'), this.cell_61zpoe$('road_straight_ew'), this.cell_61zpoe$('road_straight_ew'), this.cell_61zpoe$('road_straight_ew'), this.cell_61zpoe$('road_straight_ew'), this.cell_61zpoe$('road_straight_ew')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')])]);
             var grid = new _.com.streetsmarts.Grid(cells);
             var level = new _.com.streetsmarts.Level(n, grid);
             return level;
           },
           runGame: function (level) {
             return new Kotlin.ArrayList();
+          }
+        }, /** @lends _.com.streetsmarts.GameEngine */ {
+          row_5b9632$f: function (vr) {
+            return function (i) {
+              return vr[i];
+            };
+          },
+          grid_lvzpc2$f: function (vg) {
+            return function (i) {
+              return vg[i];
+            };
           }
         }),
         GameState: Kotlin.createClass(null, null),
@@ -86,7 +107,7 @@
           component1: function () {
             return this.cells;
           },
-          copy_hvop9d$: function (cells) {
+          copy_lvzpc2$: function (cells) {
             return new _.com.streetsmarts.Grid(cells === void 0 ? this.cells : cells);
           },
           toString: function () {
