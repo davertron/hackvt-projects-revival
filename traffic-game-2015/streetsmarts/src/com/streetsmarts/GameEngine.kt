@@ -20,7 +20,7 @@ class GameEngine {
         return g;
     }
 
-//    @native
+    @native
     fun getLevel(n : Int) : Level {
         var cells = grid(
                 row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
@@ -57,7 +57,7 @@ class GameEngine {
         return count;
     }
 
-//    @native
+    @native
     fun runGame(level : Level) : List<GameState> {
         var gameStates = ArrayList<GameState>();
 
