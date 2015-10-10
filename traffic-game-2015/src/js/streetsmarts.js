@@ -9,12 +9,15 @@
         }, /** @lends _.com.streetsmarts.GameEngine.prototype */ {
           getLevel: function (n) {
             this.carsOnGrid.clear();
+            var level;
             if (n === 1) {
-              return (new _.com.streetsmarts.Level1()).get();
+              level = (new _.com.streetsmarts.Level1()).get();
             }
              else {
-              return (new _.com.streetsmarts.Level2()).get();
+              level = (new _.com.streetsmarts.Level2()).get();
             }
+            level.backup();
+            return level;
           },
           carCount_s88cs0$: function (level) {
             var tmp$0, tmp$1, tmp$2;
@@ -27,6 +30,7 @@
             return count;
           },
           runGame: function (level) {
+            level.reset();
             var gameStates = new Kotlin.ArrayList();
             var carToPath = this.initialize_s88cs0$(level);
             this.lightsOnGrid = this.initializeLights(level);
@@ -742,7 +746,6 @@
             }
             var sources = [new _.com.streetsmarts.Source(new _.com.streetsmarts.Point(0, 4), cars)];
             var level = new _.com.streetsmarts.Level(1, grid, sources, new Kotlin.ComplexHashMap());
-            level.backup();
             return level;
           }
         }),

@@ -1,5 +1,5 @@
 var ge = new Kotlin.modules.streetsmarts.com.streetsmarts.GameEngine();
-var level = ge.getLevel(1);
+var level = ge.getLevel(2);
 var cells = level.grid.cells;
 
 var board = document.querySelector('.board');
