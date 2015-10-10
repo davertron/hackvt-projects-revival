@@ -15,7 +15,7 @@ class GameEngine {
         if(n == 1) {
             level = Level1().get();
         } else {
-            level = Level2().get();
+            level = Level3().get();
         }
         level.backup();
         return level;
