@@ -38,7 +38,7 @@ class Level2 : GameLevel(2) {
 
         var sources = arrayOf(sourceA, sourceB);
 
-        var light1 = TrafficLight("", Lights.EW, 10, 10)
+        var light1 = TrafficLight("", LightRightOfWay.EW, 10, 10)
         var lights =  HashMap<Point, TrafficLight>()
         lights[Point(5,5)] = light1;
         var level = Level(2, grid, sources, lights);

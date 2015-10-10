@@ -258,7 +258,12 @@ class GameEngine {
             gameStateCars.add(copyCar);
         }
 
-        var gameState = GameState(score.copy(), gameStateCars.toTypedArray(), lightsOnGrid);
+        var lights = ArrayList<TrafficLightState>()
+        for(entry in lightsOnGrid.entrySet()){
+            lights.add(TrafficLightState(entry.key, entry.value.rightOfWay))
+        }
+
+        var gameState = GameState(score.copy(), gameStateCars.toTypedArray(), lights.toTypedArray());
 
         //println("GameState is " + gameState);
         return gameState;

@@ -33,12 +33,12 @@ class MoveResolver {
             return false;
         }
 
-        if(light.lights == Lights.EW && pt.y == car.point.y){
+        if(light.rightOfWay == LightRightOfWay.EW && pt.y == car.point.y){
             return true;
         }
 
 
-        if(light.lights == Lights.NS && pt.x == car.point.x){
+        if(light.rightOfWay == LightRightOfWay.NS && pt.x == car.point.x){
             return true;
         }
 
