@@ -3448,8 +3448,8 @@ body {
 }
 
 #level-select {
-    position: relative;
-    top: 70px;
+    position: fixed;
+    top: 80px;
 }
 
 .traffic-light-EW {
