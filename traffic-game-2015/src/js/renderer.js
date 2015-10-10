@@ -75,11 +75,11 @@ function drawItems() {
 
 function draw() {
     clearBoard();
-    updateCarCoords();
     drawBoardTiles();
     drawItems();
+    updateCarCoords();
 
-    setTimeout(draw, 500);
+    //setTimeout(draw, 500);
 }
 
 draw();
