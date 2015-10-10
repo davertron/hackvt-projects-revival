@@ -14,6 +14,8 @@ class GameEngine {
         var level : Level;
         if(n == 1) {
             level = Level1().get();
+        } else if(n == 2) {
+            level = Level2().get();
         } else {
             level = Level3().get();
         }

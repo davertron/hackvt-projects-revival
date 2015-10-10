@@ -13,6 +13,9 @@
             if (n === 1) {
               level = (new _.com.streetsmarts.Level1()).get();
             }
+             else if (n === 2) {
+              level = (new _.com.streetsmarts.Level2()).get();
+            }
              else {
               level = (new _.com.streetsmarts.Level3()).get();
             }
