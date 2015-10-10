@@ -9,4 +9,12 @@ data class Point(var x : Int, var y : Int) {
             return false;
         }
     }
+
+    override fun toString() : String {
+        return "(" + x + "," + y + ")";
+    }
+
+    fun copy() : Point {
+        return Point(x, y);
+    }
 }

@@ -10,6 +10,6 @@ enum class Lights {
     NS, EW
 }
 
-data class Car(var type : String, var direction : Direction, var destination : Point, var point : Point);
+data class Car(var id : String, var type : String, var direction : Direction, var destination : Point, var point : Point);
 
 data class TrafficLight(var type : String, var lights : Lights);

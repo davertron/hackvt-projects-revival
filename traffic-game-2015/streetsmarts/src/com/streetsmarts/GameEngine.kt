@@ -4,6 +4,8 @@ import java.util.*
 
 class GameEngine {
 
+    var carsOnGrid : HashMap<String, Car> = HashMap<String, Car>();
+
     fun cell(s : String) : GridCell {
         return GridCell(s);
     }
@@ -18,7 +20,7 @@ class GameEngine {
         return g;
     }
 
-    @native
+//    @native
     fun getLevel(n : Int) : Level {
         var cells = grid(
                 row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
@@ -40,7 +42,7 @@ class GameEngine {
 
         var cars = ArrayList<Car>();
         for(i in 1..5) {
-            cars.add(Car("red", Direction.E, Point(9, 4), Point(-1, -1)));
+            cars.add(Car("red" + i, "red", Direction.E, Point(9, 4), Point(-1, -1)));
         }
         var sources = arrayOf(Source(Point(0, 4), cars));
         var level = Level(n, grid, sources);
@@ -48,31 +50,33 @@ class GameEngine {
     }
 
     fun carCount(level : Level) : Int {
-        var count = 0;
+        var count = carsOnGrid.size();
         for( source in level.sources){
             count += source.cars.size();
         }
         return count;
     }
 
-    @native
+//    @native
     fun runGame(level : Level) : List<GameState> {
         var gameStates = ArrayList<GameState>();
 
         var carToPath = initialize(level);
         while(carCount(level) > 0) {
+            println("before tick");
             gameStates.add(tick(level, carToPath));
+            println("after tick");
         }
 
         return gameStates;
     }
 
-    fun initialize(level : Level) : Map<Car, MutableList<Point>> {
+    fun initialize(level : Level) : Map<String, MutableList<Point>> {
 
         var graph = Graph(level.grid);
 
 
-        var carToPath = HashMap<Car, MutableList<Point>>()
+        var carToPath = HashMap<String, MutableList<Point>>()
 
         for( source in level.sources){
 
@@ -80,8 +84,9 @@ class GameEngine {
 
             for(car in source.cars){
 
-                var path = createCarRoute(source.point, car.destination, shortestpathAllNodes)
-                carToPath[car] = ArrayList<Point>(path)
+                var path = ArrayList<Point>(createCarRoute(source.point, car.destination, shortestpathAllNodes));
+                println("Assigning path of size " + path.size() + " to car " + car.type);
+                carToPath[car.id] = path;
             }
         }
 
@@ -89,64 +94,101 @@ class GameEngine {
     }
 
 
-
-    var carsOnGrid : ArrayList<Car> = ArrayList<Car>();
-
     fun pointBlocked(cars : List<Car>, pt : Point) : Boolean {
         for(car in cars) {
             if(pt.equals(car.point)) {
+                println("Point (" + pt.x + "," + pt.y + ") is blocked!");
                 return true;
             }
         }
+        println("Point (" + pt.x + "," + pt.y + ") is clear!");
         return false;
     }
 
-    fun tick(level : Level, carToPath : Map<Car, MutableList<Point>>) : GameState {
+    fun tick(level : Level, carToPath : Map<String, MutableList<Point>>) : GameState {
 
         // first move cras on grid
-        var carsCopy = ArrayList<Car>(carsOnGrid);
+        var carsCopy = ArrayList<Car>(carsOnGrid.values());
         var moved = true;
 
         // loop through cars until all moved or none can move
+        println("Move");
         while(carsCopy.size() > 0 && moved) {
             moved = false;
 
             for(car in ArrayList<Car>(carsCopy)) {
+
+                //println(carToPath.get(car.id));
+
                 // try to move this car to its next point
-                var pt = carToPath[car]?.get(0);
-                if(!pointBlocked(carsOnGrid, pt as Point)) {
-                    car.point = pt;
-                    moved = true;
-                    carsCopy.remove(car);
+                if((carToPath[car.id] as List<Point>).size() > 0) {
+                    var pt = carToPath[car.id]?.get(0) as Point;
+
+                    println("Me again! I'm " + car.type + " at " + car.point + " and I'm trying to get to " + pt);
+                    println("My final destination is " + car.destination);
+
+                    // shouldn't be here, but check just in case
+                    if (car.destination.equals(car.point)) {
+                        println("Wha???");
+                        carsOnGrid.remove(car.id);
+                    }
+
+                    if (pt.equals(car.point)) {
+                        println("I'm already here??");
+                        carToPath[car.id]?.remove(0);
+                    }
+
+                    if (!pointBlocked(carsOnGrid.values().toArrayList(), pt)) {
+                        println("I'm in!");
+                        car.point = pt.copy();
+                        moved = true;
+                        carsCopy.remove(car);
+                        carToPath[car.id]?.remove(0);
+                    }
+                } else {
+                    println("Uh oh.. am I lost?");
                 }
 
+                println("Did I win? " + car.point);
+
                 // check that you made it to your goal??
-                if(car.destination.equals(pt)) {
-                    carsOnGrid.remove(car);
+                if(car.destination.equals(car.point)) {
+                    carsOnGrid.remove(car.id);
                 }
             }
         }
 
         // now enter new cars from sources
         for(source in level.sources) {
-            if(!pointBlocked(carsOnGrid, source.point) && source.cars.size() > 0) {
+            if(!pointBlocked(carsOnGrid.values().toArrayList(), source.point) && source.cars.size() > 0) {
                 var car = source.cars.remove(0);
-                if(carToPath.containsKey(car.destination)) {
-                    car.point = source.point;
-                    carsOnGrid.add(car);
+
+                println("Hi! I'm " + car.type + " at (" + source.point.x + "," + source.point.y +
+                        ") and trying to get to (" + car.destination.x + "," + car.destination.y + ")");
+
+                if(carToPath.containsKey(car.id)) {
+                    println("copy point");
+                    car.point = source.point.copy();
+                    println("add car");
+                    carsOnGrid.put(car.id, car);
+                } else {
+                    println("No path!  Get out of here!");
                 }
             }
         }
 
+        println("Return state");
 
         var gameStateCars = ArrayList<Car>();
         var gameStateLights = ArrayList<TrafficLight>();
-        for(car in carsOnGrid) {
-            var copyCar = Car(car.type, car.direction, car.destination, Point(car.point.x, car.point.y));
+        for(car in carsOnGrid.values()) {
+            var copyCar = Car(car.id, car.type, car.direction, car.destination, Point(car.point.x, car.point.y));
             gameStateCars.add(copyCar);
         }
 
         var gameState = GameState(gameStateCars.toTypedArray(), gameStateLights.toTypedArray());
+
+        println("GameState is " + gameState);
         return gameState;
     }
 
@@ -154,16 +196,24 @@ class GameEngine {
 
         var path = ArrayList<Point>()
 
+        println("Look for path from " + source + " to " + destination);
         if(span.containsKey(destination)){
+            path.add(destination);
+            
             var currentPoint = destination
             while(!currentPoint.equals(source)){
+                println("Is " + currentPoint + " equal to " + source + "?");
                 var nextPoint = span[currentPoint] as Point
                 path.add(nextPoint)
                 currentPoint = nextPoint
             }
+        } else {
+            println("No way to get from " + source + " to " + destination);
         }
 
-        return path.reversed()
+        var reversePath = path.reversed();
+        println("Returning path of size " + reversePath.size());
+        return reversePath;
     }
 
 }
