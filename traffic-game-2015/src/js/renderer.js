@@ -15,6 +15,10 @@ var $playButton = $('.play-button');
 var $retryButton = $('.retry-button');
 var $editorTiles = $('.editor-tiles');
 var $levelSelect = $('#level-select');
+var $scores = $('#scores');
+var $emissionScore = $('#emission-score');
+var $successCars = $('#success-cars');
+var $totalCars = $('#total-cars');
 
 var currentEditorTile;
 
@@ -128,14 +132,28 @@ function drawCars(lastGameState, nextGameState, percentOfNextFrame) {
     }
 }
 
+function drawLights(gameState) {
+    R.forEach(function(light) {
+        var pixelCoords = centeredOnTile(tileCoordToPixelCoord(light.point.x, light.point.y));
+        $board.append('<div class="item traffic-light-' + light.rightOfWay.name$ + '" style="left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px"></div>');
+    }, gameState.trafficLights);
+}
+
 function draw(lastGameState, nextGameState, percentOfNextFrame) {
     if (lastGameState && nextGameState) {
         clearItems();
         drawCars(lastGameState, nextGameState, percentOfNextFrame);
+        drawLights(lastGameState);
     } else {
         clearBoard();
         drawBoardTiles();
     }
+}
+
+function updateScores(gameState) {
+    $emissionScore.html(gameState.score.emissions);
+    $successCars.html(gameState.score.successCars);
+    $totalCars.html(gameState.score.totalCars);
 }
 
 var runStart;
@@ -151,6 +169,7 @@ function run() {
     if (lastFrameIndex < gameStates.length - 1) {
         var lastGameState = gameStates[lastFrameIndex];
         var nextGameState = gameStates[lastFrameIndex + 1];
+        updateScores(lastGameState);
         draw(lastGameState, nextGameState, secondsIn - lastFrameIndex);
         requestAnimationFrame(run);
     } else {
@@ -162,11 +181,13 @@ function setMode(mode) {
     MODE = mode;
 
     if (MODE === 'editing') {
+        $scores.hide();
         $playButton.show();
         $levelSelect.show();
         $retryButton.hide();
         $editorTiles.show();
     } else if (MODE === 'running') {
+        $scores.show();
         $playButton.hide();
         $levelSelect.hide();
         $retryButton.hide();
@@ -179,7 +200,6 @@ function setMode(mode) {
 
 setMode('editing');
 loadLevel(1);
-//draw();
 
 $(document).on('click', '.click-target', function(e) {
     var coords = $(e.target).parent().attr('id').split('-');

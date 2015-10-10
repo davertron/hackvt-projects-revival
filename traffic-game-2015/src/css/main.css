@@ -3428,6 +3428,16 @@ body {
     border-radius: 8px;
 }
 
+#scores {
+    position: absolute;
+    right: 0;
+    width: 300px;
+    top: 0;
+    font-family: 'Sigmar One', cursive;
+    color: white;
+    font-size: 24px;
+}
+
 .play-button {
     background-color: #70DB70;
 }
@@ -3439,4 +3449,16 @@ body {
 #level-select {
     position: relative;
     top: 70px;
+}
+
+.traffic-light-EW {
+    background: url(../assets/traffic_light.png) no-repeat left 0px top 0px;
+    width: 32px;
+    height: 48px;
+}
+
+.traffic-light-NS {
+    background: url(../assets/traffic_light.png) no-repeat left -32px top 0px;
+    width: 32px;
+    height: 48px;
 }
