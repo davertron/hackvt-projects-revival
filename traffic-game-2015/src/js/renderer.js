@@ -1,11 +1,12 @@
 var ge = new Kotlin.modules.streetsmarts.com.streetsmarts.GameEngine();
 var level = ge.getLevel(1);
+var cells = level.grid.cells;
 
 var board = document.querySelector('.board');
 var TILE_WIDTH = 66;
 var TILE_HEIGHT = 66;
 var CANVAS_WIDTH = 1200;
-var GRID_SIZE = 25;
+var GRID_SIZE = cells.length;
 var MIDDLE = Math.floor(GRID_SIZE / 2);
 
 function tileCoordToPixelCoord(x, y) {
@@ -21,16 +22,16 @@ function centeredOnTile(coords) {
     return [coords[0] + 45, coords[1] + 10];
 }
 
+function clearBoard() {
+    document.querySelector('.board').innerHTML = '';
+}
+
 function drawBoardTiles() {
     for (var y = 0; y < GRID_SIZE; y++) {
         for (var x = 0; x < GRID_SIZE; x++) {
             var div = document.createElement('div');
             var pixelCoords = tileCoordToPixelCoord(x, y);
-            if (x == MIDDLE && y == MIDDLE) {
-                div.className = 'tile road';
-            } else {
-                div.className = 'tile grass';
-            }
+            div.className = 'tile ' + cells[y][x].type;
             div.setAttribute('style', 'left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px');
             board.appendChild(div);
         }
@@ -45,6 +46,12 @@ function drawItems() {
     board.appendChild(carDiv);
 }
 
-drawBoardTiles();
-drawItems();
+function draw() {
+    clearBoard();
+    drawBoardTiles();
+    drawItems();
 
+    setTimeout(draw, 500);
+}
+
+draw();

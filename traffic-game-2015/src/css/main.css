@@ -38,8 +38,8 @@ body {
     height: 99px;
 }
 
-.road {
-    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -662px top -99px;
+.road_straight_ew {
+    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -397px top -1646px;
     width: 132px;
     height: 99px;
 }
