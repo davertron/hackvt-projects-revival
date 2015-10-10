@@ -9,6 +9,8 @@ var CANVAS_WIDTH = 1200;
 var GRID_SIZE = cells.length;
 var MIDDLE = Math.floor(GRID_SIZE / 2);
 
+var $board = $('.board');
+
 function tileCoordToPixelCoord(x, y) {
     var xShift = (y * -TILE_WIDTH) + CANVAS_WIDTH / 2;
     var yShift = ((TILE_HEIGHT / 2) * x) + (y * -33);
@@ -33,17 +35,15 @@ function clearBoard() {
 function drawBoardTiles() {
     for (var y = 0; y < GRID_SIZE; y++) {
         for (var x = 0; x < GRID_SIZE; x++) {
-            var div = document.createElement('div');
-            div.id = x + '-' + y;
             var pixelCoords = tileCoordToPixelCoord(x, y);
-            div.className = 'tile ' + cells[y][x].type;
-            div.setAttribute('style', 'left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px');
-            board.appendChild(div);
+
+            $board.append('<div id="' + x + '-' + y + '" class="tile ' + cells[y][x].type + '" style="left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px"><div class="click-target" style="position: relative; left: 40px; top: 16px; height: 40px; width: 50px"></div></div>');
         }
     }
 }
 
 var items = [
+    {type: 'ambulance-se', coords: [0, 4]},
     {type: 'tall-tree', coords: [5, 5]},
     {type: 'tall-tree', coords: [6, 5]}
 ];
@@ -57,21 +57,17 @@ function updateCarCoords() {
 }
 
 function drawItems() {
-    var carDiv = document.createElement('div');
-    var carPixelCoords = centeredOnTile(tileCoordToPixelCoord(carCoords[0], carCoords[1]));
-    carDiv.className = 'tile ambulance-se';
-    carDiv.setAttribute('style', 'left: ' + carPixelCoords[0] + 'px; top: ' + carPixelCoords[1] + 'px');
-    board.appendChild(carDiv);
-
     for (var i = 0; i < items.length; i++) {
         var item = items[i];
-        var d = document.createElement('div');
         var pixelCoords = centeredOnTile(tileCoordToPixelCoord(item.coords[0], item.coords[1]));
-        d.className = 'tile ' + item.type;
-        d.setAttribute('style', 'left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px');
-        board.appendChild(d);
+        $board.append('<div class="tile ' + item.type + '" style="left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px"></div>');
     }
 }
+
+$('.board').on('click', '.click-target', function(e) {
+    var coords = $(e.target).parent().attr('id').split('-');
+    console.log(parseInt(coords[0], 10), parseInt(coords[1], 10));
+});
 
 function draw() {
     clearBoard();

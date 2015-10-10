@@ -3322,3 +3322,7 @@ body {
     width: 20px;
     height: 48px;
 }
+
+.click-target {
+    z-index: 999;
+}
