@@ -20,6 +20,13 @@ var $emissionScore = $('#emission-score');
 var $successCars = $('#success-cars');
 var $totalCars = $('#total-cars');
 
+var $lightModal = $('#light-modal');
+var $lightModalNS = $('#light-modal-ns');
+var $lightModalEW = $('#light-modal-ew');
+var $lightModalUpdate = $('#light-modal-update');
+var $lightModalCancel = $('#light-modal-cancel');
+var currentModalLight;
+
 var currentEditorTile;
 
 var MODE;
@@ -205,9 +212,20 @@ loadLevel(1);
 $(document).on('click', '.click-target', function(e) {
     var coords = $(e.target).parent().attr('id').split('-');
 
-    if (currentEditorTile) {
-        cells[coords[1]][coords[0]].type = currentEditorTile;
-        draw();
+    var lightAtCoordinate = R.find(function(light) {
+        return light.point.x === parseInt(coords[0], 10) && light.point.y === parseInt(coords[1], 10);
+    }, level.lights);
+
+    if (lightAtCoordinate) {
+        currentModalLight = lightAtCoordinate;
+        $lightModalNS.val(lightAtCoordinate.nsDurationTicks);
+        $lightModalEW.val(lightAtCoordinate.ewDurationTicks);
+        $lightModal.toggleClass('show');
+    } else {
+        if (currentEditorTile) {
+            cells[coords[1]][coords[0]].type = currentEditorTile;
+            draw();
+        }
     }
 });
 
@@ -251,3 +269,22 @@ function cloudSpawner() {
 }
 
 setInterval(cloudSpawner, 30);
+
+$lightModalUpdate.click(function(e) {
+    e.preventDefault();
+
+    currentModalLight.nsDurationTicks = parseInt($lightModalNS.val(), 10);
+    currentModalLight.ewDurationTicks = parseInt($lightModalEW.val(), 10);
+
+    console.log(currentModalLight);
+
+    currentModalLight = null;
+
+    $lightModal.toggleClass('show');
+});
+
+$lightModalCancel.click(function(e) {
+    e.preventDefault();
+    $lightModal.toggleClass('show');
+});
+
