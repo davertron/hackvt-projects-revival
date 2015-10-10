@@ -2,12 +2,13 @@ var ge = new Kotlin.modules.streetsmarts.com.streetsmarts.GameEngine();
 var level = ge.getLevel(1);
 
 var board = document.querySelector('.board');
-var TILE_WIDTH = 65;
+var TILE_WIDTH = 66;
 var TILE_HEIGHT = 66;
-var BOARD_WIDTH = 1200;
+var CANVAS_WIDTH = 1200;
+var GRID_SIZE = 25;
 
 function tileCoordToPixelCoord(x, y) {
-    var xShift = (y * -TILE_WIDTH) + BOARD_WIDTH / 2;
+    var xShift = (y * -TILE_WIDTH) + CANVAS_WIDTH / 2;
     var yShift = ((TILE_HEIGHT / 2) * x) + (y * -33);
     var pixelX = ((x * TILE_WIDTH) + xShift);
     var pixelY = ((y * TILE_HEIGHT) + yShift);
@@ -20,8 +21,8 @@ function centeredOnTile(coords) {
 }
 
 function drawBoardTiles() {
-    for (var y = 0; y < 10; y++) {
-        for (var x = 0; x < 10; x++) {
+    for (var y = 0; y < GRID_SIZE; y++) {
+        for (var x = 0; x < GRID_SIZE; x++) {
             var div = document.createElement('div');
             var pixelCoords = tileCoordToPixelCoord(x, y);
             if (x == 5 && y == 5) {

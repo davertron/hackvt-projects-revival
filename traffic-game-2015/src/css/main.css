@@ -1,7 +1,12 @@
+body {
+    background-color: #A7E7FF;
+}
+
 .board {
     width: 1200px;
     margin: auto;
     position: relative;
+    transform: scale(0.5);
 }
 
 .tile {
@@ -26,7 +31,6 @@
     height: 27;
 	/*<SubTexture name="ambulance_N.png" x="812" y="481" width="19" height="27"/>*/
 }
-
 
 .grass {
     background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -398px top -265px;
