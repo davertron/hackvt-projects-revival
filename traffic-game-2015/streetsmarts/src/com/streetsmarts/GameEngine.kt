@@ -52,10 +52,20 @@ class GameEngine {
             //println("after tick");
         }
 
-        gameStates.add(GameState(score, ArrayList<Car>().toTypedArray(), lightsOnGrid.toTypedArray()));
+        gameStates.add(GameState(score, ArrayList<Car>().toTypedArray(), copyLights(lightsOnGrid)));
 
         return gameStates;
     }
+
+    private fun copyLights(lightsOnGrid: ArrayList<TrafficLight>): Array<TrafficLight> {
+
+        var copy = ArrayList<TrafficLight>();
+        for(light in lightsOnGrid){
+            copy.add(light.copy())
+        }
+        return copy.toTypedArray();
+    }
+
 
     private fun initializeLights(level: Level): ArrayList<TrafficLight> {
 
@@ -271,7 +281,7 @@ class GameEngine {
             gameStateCars.add(copyCar);
         }
 
-        var gameState = GameState(score.copy(), gameStateCars.toTypedArray(), lightsOnGrid.toTypedArray());
+        var gameState = GameState(score.copy(), gameStateCars.toTypedArray(), copyLights(lightsOnGrid));
 
         //println("GameState is " + gameState);
         return gameState;

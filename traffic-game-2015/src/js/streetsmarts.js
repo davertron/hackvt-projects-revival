@@ -44,8 +44,18 @@
             while (this.carCount_s88cs0$(level) > 0) {
               gameStates.add_za3rmp$(this.tick_conqti$(level, carToPath));
             }
-            gameStates.add_za3rmp$(new _.com.streetsmarts.GameState(this.score, Kotlin.copyToArray(new Kotlin.ArrayList()), Kotlin.copyToArray(this.lightsOnGrid)));
+            gameStates.add_za3rmp$(new _.com.streetsmarts.GameState(this.score, Kotlin.copyToArray(new Kotlin.ArrayList()), this.copyLights(this.lightsOnGrid)));
             return gameStates;
+          },
+          copyLights: function (lightsOnGrid) {
+            var tmp$0;
+            var copy = new Kotlin.ArrayList();
+            tmp$0 = lightsOnGrid.iterator();
+            while (tmp$0.hasNext()) {
+              var light = tmp$0.next();
+              copy.add_za3rmp$(light.copy());
+            }
+            return Kotlin.copyToArray(copy);
           },
           initializeLights: function (level) {
             var lights = Kotlin.modules['stdlib'].java.util.ArrayList_4fm7v2$(Kotlin.modules['stdlib'].kotlin.asList_eg9ybj$(level.lights));
@@ -216,7 +226,7 @@
               var copyCar_0 = new _.com.streetsmarts.Car(car_4.id, car_4.type, car_4.direction, car_4.destination, new _.com.streetsmarts.Point(car_4.point.x, car_4.point.y), car_4.delay);
               gameStateCars.add_za3rmp$(copyCar_0);
             }
-            var gameState = new _.com.streetsmarts.GameState(this.score.copy_qt1dr2$(), Kotlin.copyToArray(gameStateCars), Kotlin.copyToArray(this.lightsOnGrid));
+            var gameState = new _.com.streetsmarts.GameState(this.score.copy_qt1dr2$(), Kotlin.copyToArray(gameStateCars), this.copyLights(this.lightsOnGrid));
             return gameState;
           },
           createCarRoute_91swgr$: function (source, destination, span) {
@@ -490,6 +500,13 @@
                 this.currentTick = 0;
               }
             }
+          },
+          copy: function () {
+            var lightState = _.com.streetsmarts.LightRightOfWay.object.EW;
+            if (this.rightOfWay === _.com.streetsmarts.LightRightOfWay.object.NS) {
+              lightState = _.com.streetsmarts.LightRightOfWay.object.NS;
+            }
+            return new _.com.streetsmarts.TrafficLight(this.type, lightState, new _.com.streetsmarts.Point(this.point.x, this.point.y), this.nsDurationTicks, this.ewDurationTicks);
           },
           component1: function () {
             return this.type;
@@ -967,21 +984,6 @@
             result = result * 31 + Kotlin.hashCode(this.x) | 0;
             result = result * 31 + Kotlin.hashCode(this.y) | 0;
             return result;
-          }
-        }),
-        Test: Kotlin.createClass(null, null, /** @lends _.com.streetsmarts.Test.prototype */ {
-          test: function () {
-            var tmp$0;
-            var engine = new _.com.streetsmarts.GameEngine();
-            var level = engine.getLevel(2);
-            tmp$0 = engine.runGame(level).iterator();
-            while (tmp$0.hasNext()) {
-              var state = tmp$0.next();
-              console.log(state);
-            }
-          },
-          main_kand9s$: function (args) {
-            Kotlin.println('Hello World!');
           }
         })
       })

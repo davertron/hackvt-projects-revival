@@ -42,4 +42,14 @@ data class TrafficLight(var type : String, var rightOfWay: LightRightOfWay, var 
             }
         }
     }
+
+    fun copy(): TrafficLight {
+
+        var lightState = LightRightOfWay.EW;
+        if (this.rightOfWay == LightRightOfWay.NS) {
+            lightState = LightRightOfWay.NS;
+        }
+
+        return TrafficLight(this.type, lightState, Point(this.point.x, this.point.y), nsDurationTicks, ewDurationTicks)
+    }
 }
