@@ -42,19 +42,32 @@ class GameEngine {
         return level;
     }
 
+    fun carCount(level : Level) : Int {
+        var count = 0;
+        for( source in level.sources){
+            count += source.cars.size();
+        }
+        return count;
+    }
+
     @native
     fun runGame(level : Level) : List<GameState> {
         var gameStates = ArrayList<GameState>();
 
+        var carToPath = initialize(level);
+        while(carCount(level) > 0) {
+            gameStates.add(tick(level, carToPath));
+        }
+
         return gameStates;
     }
 
-    fun initilize(level : Level) : Map<Car, List<Point>> {
+    fun initialize(level : Level) : Map<Car, MutableList<Point>> {
 
         var graph = Graph(level.grid);
 
 
-        var carToPath = HashMap<Car, List<Point>>()
+        var carToPath = HashMap<Car, MutableList<Point>>()
 
         for( source in level.sources){
 
@@ -63,11 +76,15 @@ class GameEngine {
             for(car in source.cars){
 
                 var path = createCarRoute(source.point, car.destination, shortestpathAllNodes)
-                carToPath[car] = path
+                carToPath[car] = ArrayList<Point>(path)
             }
         }
 
         return carToPath
+    }
+
+    fun tick(level : Level, carToPath : Map<Car, MutableList<Point>>) : GameState {
+        throw NotImplementedError();
     }
 
     fun createCarRoute(source : Point, destination : Point, span : Map<Point, Point>) : List<Point> {
