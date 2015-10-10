@@ -20,8 +20,20 @@ open class GameLevel(n : Int) {
     fun eb_se() : GridCell {
         return cell("road_elbow_SE");
     }
+    fun eb_sw() : GridCell {
+        return cell("road_elbow_SW");
+    }
+    fun i_sew() : GridCell {
+        return cell("road_intersection_SEW");
+    }
     fun i_nsw() : GridCell {
         return cell("road_intersection_NSW");
+    }
+    fun i_new() : GridCell {
+        return cell("road_intersection_NEW");
+    }
+    fun i_nse() : GridCell {
+        return cell("road_intersection_NSE");
     }
     fun i_all() : GridCell {
         return cell("road_intersection_NSEW");
