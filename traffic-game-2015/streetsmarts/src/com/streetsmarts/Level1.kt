@@ -2,9 +2,7 @@ package com.streetsmarts
 
 import java.util.*
 
-class Level1 : GameLevel {
-    constructor() : super() {
-    }
+class Level1 : GameLevel(1) {
 
     fun get() : Level {
         var cells = grid(

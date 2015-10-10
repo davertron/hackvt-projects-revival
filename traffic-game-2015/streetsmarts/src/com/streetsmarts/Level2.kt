@@ -2,9 +2,7 @@ package com.streetsmarts
 
 import java.util.*
 
-class Level2 : GameLevel {
-    constructor() : super() {
-    }
+class Level2 : GameLevel(2) {
 
     fun get() : Level {
         var cells = grid(
@@ -15,8 +13,10 @@ class Level2 : GameLevel {
                 row(grass(), grass(), grass(), grass(), grass(), rd_ns(), grass(), grass(), eb_se(), rd_ew()),
                 row(grass(), grass(), grass(), grass(), eb_se(), i_all(), rd_ew(), rd_ew(), eb_nw(), grass()),
                 row(rd_ew(), rd_ew(), rd_ew(), rd_ew(), eb_ne(), rd_ns(), grass(), grass(), grass(), grass()),
-                row(rd_ew(), rd_ew(), rd_ew(), rd_ew(), eb_ne(), rd_ns(), grass(), grass(), grass(), grass())
-                );
+                row(grass(), grass(), grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass()),
+                row(grass(), grass(), grass(), eb_se(), rd_ew(), eb_nw(), grass(), grass(), grass(), grass()),
+                row(grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass())
+        );
 
         var grid = Grid(cells);
 

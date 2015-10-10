@@ -1,6 +1,7 @@
 package com.streetsmarts
 
-open class GameLevel {
+open class GameLevel(n : Int) {
+
     fun grass() : GridCell {
         return cell("grass");
     }
