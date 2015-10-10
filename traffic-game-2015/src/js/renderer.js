@@ -243,7 +243,7 @@ function run() {
         }
         var now = (new Date()).getTime();
 
-        var secondsIn = (now - runStart) / 1000;
+        var secondsIn = (now - runStart) / 250;
         var lastFrameIndex = Math.floor(secondsIn);
         if (lastFrameIndex < gameStates.length - 1) {
             var lastGameState = gameStates[lastFrameIndex];

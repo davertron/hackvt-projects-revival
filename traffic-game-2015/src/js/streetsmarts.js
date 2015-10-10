@@ -888,19 +888,39 @@
             var cells = this.grid_lvzpc2$([this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.eb_se(), this.rd_ew(), this.eb_nw(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.grass(), this.eb_ne(), this.i_nsw(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.eb_ne(), this.eb_sw(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.eb_se(), this.rd_ew(), this.rd_ew(), this.i_sew(), this.i_new(), this.i_all(), this.rd_ew(), this.rd_ew(), this.rd_ew(), this.rd_ew(), this.rd_ew(), this.rd_ew()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.grass(), this.eb_se(), this.i_all(), this.rd_ew(), this.rd_ew(), this.eb_nw(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.rd_ew(), this.rd_ew(), this.rd_ew(), this.rd_ew(), this.eb_nw(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.eb_ne(), this.rd_ew(), this.i_nsw(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.eb_se(), this.rd_ew(), this.eb_nw(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.eb_se(), this.rd_ew(), this.rd_ew(), this.rd_ew(), this.rd_ew(), this.i_all(), this.rd_ew(), this.rd_ew(), this.rd_ew(), this.rd_ew(), this.rd_ew(), this.rd_ew()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.i_nse(), this.rd_ew(), this.rd_ew(), this.rd_ew(), this.rd_ew(), this.eb_nw(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()]), this.row_5b9632$([this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.rd_ns(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass(), this.grass()])]);
             var grid = new _.com.streetsmarts.Grid(cells);
             var cars = new Kotlin.ArrayList();
-            var carA1 = new _.com.streetsmarts.Car('carA1', 'red', _.com.streetsmarts.Direction.object.E, new _.com.streetsmarts.Point(7, 0), new _.com.streetsmarts.Point(-1, -1), 1);
-            var carA2 = new _.com.streetsmarts.Car('carA2', 'red', _.com.streetsmarts.Direction.object.E, new _.com.streetsmarts.Point(4, 0), new _.com.streetsmarts.Point(-1, -1), 4);
-            var carA3 = new _.com.streetsmarts.Car('carA3', 'red', _.com.streetsmarts.Direction.object.E, new _.com.streetsmarts.Point(7, 0), new _.com.streetsmarts.Point(-1, -1), 7);
-            var carB1 = new _.com.streetsmarts.Car('carB1', 'red', _.com.streetsmarts.Direction.object.N, new _.com.streetsmarts.Point(7, 0), new _.com.streetsmarts.Point(-1, -1), 2);
-            var carB2 = new _.com.streetsmarts.Car('carB2', 'red', _.com.streetsmarts.Direction.object.N, new _.com.streetsmarts.Point(4, 0), new _.com.streetsmarts.Point(-1, -1), 4);
-            var carB3 = new _.com.streetsmarts.Car('carB3', 'red', _.com.streetsmarts.Direction.object.N, new _.com.streetsmarts.Point(7, 0), new _.com.streetsmarts.Point(-1, -1), 6);
-            var carB4 = new _.com.streetsmarts.Car('carB4', 'red', _.com.streetsmarts.Direction.object.N, new _.com.streetsmarts.Point(4, 0), new _.com.streetsmarts.Point(-1, -1), 9);
-            var carB5 = new _.com.streetsmarts.Car('carB5', 'red', _.com.streetsmarts.Direction.object.N, new _.com.streetsmarts.Point(4, 0), new _.com.streetsmarts.Point(-1, -1), 10);
-            var sourceA = new _.com.streetsmarts.Source(new _.com.streetsmarts.Point(0, 6), Kotlin.modules['stdlib'].kotlin.toArrayList_eg9ybj$([carA1, carA2, carA3]));
-            var sourceB = new _.com.streetsmarts.Source(new _.com.streetsmarts.Point(3, 19), Kotlin.modules['stdlib'].kotlin.toArrayList_eg9ybj$([carB1, carB2, carB3, carB4, carB5]));
+            var dest1 = new _.com.streetsmarts.Point(7, 0);
+            var dest2 = new _.com.streetsmarts.Point(4, 0);
+            var dest3 = new _.com.streetsmarts.Point(11, 0);
+            var dest4 = new _.com.streetsmarts.Point(13, 0);
+            var dest5 = new _.com.streetsmarts.Point(19, 4);
+            var dest6 = new _.com.streetsmarts.Point(19, 10);
+            var carA1 = new _.com.streetsmarts.Car('carA1', 'red', _.com.streetsmarts.Direction.object.E, dest2.copy(), new _.com.streetsmarts.Point(-1, -1), 1);
+            var carA2 = new _.com.streetsmarts.Car('carA2', 'red', _.com.streetsmarts.Direction.object.E, dest4.copy(), new _.com.streetsmarts.Point(-1, -1), 4);
+            var carA3 = new _.com.streetsmarts.Car('carA3', 'red', _.com.streetsmarts.Direction.object.E, dest1.copy(), new _.com.streetsmarts.Point(-1, -1), 7);
+            var carA4 = new _.com.streetsmarts.Car('carA4', 'red', _.com.streetsmarts.Direction.object.E, dest1.copy(), new _.com.streetsmarts.Point(-1, -1), 10);
+            var carA5 = new _.com.streetsmarts.Car('carA5', 'red', _.com.streetsmarts.Direction.object.E, dest2.copy(), new _.com.streetsmarts.Point(-1, -1), 13);
+            var carA6 = new _.com.streetsmarts.Car('carA6', 'red', _.com.streetsmarts.Direction.object.E, dest5.copy(), new _.com.streetsmarts.Point(-1, -1), 17);
+            var carB1 = new _.com.streetsmarts.Car('carB1', 'red', _.com.streetsmarts.Direction.object.N, dest5.copy(), new _.com.streetsmarts.Point(-1, -1), 2);
+            var carB2 = new _.com.streetsmarts.Car('carB2', 'red', _.com.streetsmarts.Direction.object.N, dest1.copy(), new _.com.streetsmarts.Point(-1, -1), 4);
+            var carB3 = new _.com.streetsmarts.Car('carB3', 'red', _.com.streetsmarts.Direction.object.N, dest2.copy(), new _.com.streetsmarts.Point(-1, -1), 6);
+            var carB4 = new _.com.streetsmarts.Car('carB4', 'red', _.com.streetsmarts.Direction.object.N, dest6.copy(), new _.com.streetsmarts.Point(-1, -1), 9);
+            var carB5 = new _.com.streetsmarts.Car('carB5', 'red', _.com.streetsmarts.Direction.object.N, dest4.copy(), new _.com.streetsmarts.Point(-1, -1), 12);
+            var carB6 = new _.com.streetsmarts.Car('carB6', 'red', _.com.streetsmarts.Direction.object.N, dest5.copy(), new _.com.streetsmarts.Point(-1, -1), 16);
+            var carB7 = new _.com.streetsmarts.Car('carB7', 'red', _.com.streetsmarts.Direction.object.N, dest4.copy(), new _.com.streetsmarts.Point(-1, -1), 20);
+            var carB8 = new _.com.streetsmarts.Car('carB8', 'red', _.com.streetsmarts.Direction.object.N, dest3.copy(), new _.com.streetsmarts.Point(-1, -1), 21);
+            var carB9 = new _.com.streetsmarts.Car('carB9', 'red', _.com.streetsmarts.Direction.object.N, dest6.copy(), new _.com.streetsmarts.Point(-1, -1), 25);
+            var carC1 = new _.com.streetsmarts.Car('carC1', 'red', _.com.streetsmarts.Direction.object.N, dest1.copy(), new _.com.streetsmarts.Point(-1, -1), 10);
+            var carC2 = new _.com.streetsmarts.Car('carC2', 'red', _.com.streetsmarts.Direction.object.N, dest1.copy(), new _.com.streetsmarts.Point(-1, -1), 15);
+            var carC3 = new _.com.streetsmarts.Car('carC3', 'red', _.com.streetsmarts.Direction.object.N, dest1.copy(), new _.com.streetsmarts.Point(-1, -1), 17);
+            var carC4 = new _.com.streetsmarts.Car('carC4', 'red', _.com.streetsmarts.Direction.object.N, dest1.copy(), new _.com.streetsmarts.Point(-1, -1), 23);
+            var sourceA = new _.com.streetsmarts.Source(new _.com.streetsmarts.Point(0, 6), Kotlin.modules['stdlib'].kotlin.toArrayList_eg9ybj$([carA1, carA2, carA3, carA4, carA5, carA6]));
+            var sourceB = new _.com.streetsmarts.Source(new _.com.streetsmarts.Point(3, 19), Kotlin.modules['stdlib'].kotlin.toArrayList_eg9ybj$([carB1, carB2, carB3, carB4, carB5, carB6, carB7, carB8, carB9]));
             var sources = [sourceA, sourceB];
             var light1 = new _.com.streetsmarts.TrafficLight('', _.com.streetsmarts.LightRightOfWay.object.EW, new _.com.streetsmarts.Point(5, 5), 10, 10);
-            var lights = [light1];
+            var light2 = new _.com.streetsmarts.TrafficLight('', _.com.streetsmarts.LightRightOfWay.object.EW, new _.com.streetsmarts.Point(13, 10), 10, 10);
+            var light3 = new _.com.streetsmarts.TrafficLight('', _.com.streetsmarts.LightRightOfWay.object.EW, new _.com.streetsmarts.Point(13, 4), 10, 10);
+            var light4 = new _.com.streetsmarts.TrafficLight('', _.com.streetsmarts.LightRightOfWay.object.NS, new _.com.streetsmarts.Point(3, 12), 10, 10);
+            var lights = [light1, light2, light3, light4];
             var level = new _.com.streetsmarts.Level(2, grid, sources, lights);
             return level;
           }
@@ -984,6 +1004,21 @@
             result = result * 31 + Kotlin.hashCode(this.x) | 0;
             result = result * 31 + Kotlin.hashCode(this.y) | 0;
             return result;
+          }
+        }),
+        Test: Kotlin.createClass(null, null, /** @lends _.com.streetsmarts.Test.prototype */ {
+          test: function () {
+            var tmp$0;
+            var engine = new _.com.streetsmarts.GameEngine();
+            var level = engine.getLevel(2);
+            tmp$0 = engine.runGame(level).iterator();
+            while (tmp$0.hasNext()) {
+              var state = tmp$0.next();
+              console.log(state);
+            }
+          },
+          main_kand9s$: function (args) {
+            Kotlin.println('Hello World!');
           }
         })
       })
