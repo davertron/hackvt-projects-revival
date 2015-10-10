@@ -156,6 +156,7 @@ class GameEngine {
 
         // first move cras on grid
         var carsCopy = ArrayList<Car>(carsOnGrid.values());
+        var goalCars = ArrayList<Car>();
         var moved = true;
 
         // loop through cars until all moved or none can move
@@ -200,6 +201,7 @@ class GameEngine {
                 // check that you made it to your goal??
                 if(car.destination.equals(car.point)) {
                     carsOnGrid.remove(car.id);
+                    goalCars.add(car);
                 }
             }
         }
@@ -226,6 +228,12 @@ class GameEngine {
         //println("Return state");
 
         var gameStateCars = ArrayList<Car>();
+        var gameStateLights = ArrayList<TrafficLight>();
+
+        for(car in goalCars) {
+            var copyCar = Car(car.id, car.type, car.direction, car.destination, Point(car.point.x, car.point.y));
+            gameStateCars.add(copyCar);
+        }
         for(car in carsOnGrid.values()) {
             var copyCar = Car(car.id, car.type, car.direction, car.destination, Point(car.point.x, car.point.y));
             gameStateCars.add(copyCar);
