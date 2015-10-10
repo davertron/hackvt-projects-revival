@@ -143,10 +143,11 @@ function draw(lastGameState, nextGameState, percentOfNextFrame) {
     if (lastGameState && nextGameState) {
         clearItems();
         drawCars(lastGameState, nextGameState, percentOfNextFrame);
-        drawLights(lastGameState);
+        drawLights(lastGameState.trafficLights);
     } else {
         clearBoard();
         drawBoardTiles();
+        //drawLights(level);
     }
 }
 
@@ -231,3 +232,21 @@ $levelSelect.on('change', function() {
     var level = parseInt($(this).val(), 10);
     loadLevel(level);
 });
+
+var clouds = [];
+function cloudSpawner() {
+    if (Math.floor(Math.random() * 100) === 50 && clouds.length < 3) {
+        var cloudId = (new Date()).getTime();
+        var top = Math.random() * window.innerHeight;
+        var scale = Math.random();
+        $('body').append('<div id="' + cloudId + '" class="cloud" style="position: absolute; top: ' + top + 'px; transform: scale(' + scale + ')"></div>');
+        var cloud = document.getElementById(cloudId);
+        TweenLite.fromTo(cloud, (Math.random() * 120) + 60, {left: '-200px'}, {left: window.innerWidth + 200 + 'px', onComplete: function() {
+            $('#' + cloudId).remove();
+            clouds = R.reject(function(cId) { return cId === cloudId}, clouds);
+        }});
+        clouds.push(cloudId);
+    }
+}
+
+setInterval(cloudSpawner, 30);
