@@ -13,6 +13,7 @@ body {
     position: absolute;
 }
 
+/*
 .ambulance-e {
     width: 33px;
     height: 29px;
@@ -29,8 +30,3273 @@ body {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -481px;
     width: 19;
     height: 27;
-	/*<SubTexture name="ambulance_N.png" x="812" y="481" width="19" height="27"/>*/
 }
+*/
+
+.ambulance-e {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -139px top -94px;
+    width: 33;
+    height: 29;
+}
+
+.ambulance-n {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -481px;
+    width: 19;
+    height: 27;
+}
+
+.ambulance-ne {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -296px;
+    width: 35;
+    height: 31;
+}
+
+.ambulance-ned {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -378px;
+    width: 35;
+    height: 28;
+}
+
+.ambulance-neu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -87px;
+    width: 38;
+    height: 32;
+}
+
+.ambulance-nw {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -35px top -296px;
+    width: 35;
+    height: 31;
+}
+
+.ambulance-nwd {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -70px top -302px;
+    width: 34;
+    height: 28;
+}
+
+.ambulance-nwu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -0px;
+    width: 38;
+    height: 31;
+}
+
+.ambulance-s {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -813px top -0px;
+    width: 19;
+    height: 33;
+}
+
+.ambulance-se {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -37px top -151px;
+    width: 35;
+    height: 35;
+}
+
+.ambulance-sed {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -70px top -399px;
+    width: 34;
+    height: 40;
+}
+
+.ambulance-seu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -31px;
+    width: 38;
+    height: 28;
+}
+
+.ambulance-sw {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -38px top -0px;
+    width: 35;
+    height: 36;
+}
+
+.ambulance-swd {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -35px top -384px;
+    width: 35;
+    height: 40;
+}
+
+.ambulance-swu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -59px;
+    width: 38;
+    height: 28;
+}
+
+.ambulance-w {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -104px top -430px;
+    width: 33;
+    height: 29;
+}
+
+.carblack1-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -298px;
+    width: 32;
+    height: 26;
+}
+
+.carblack1-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -813px top -114px;
+    width: 18;
+    height: 24;
+}
+
+.carblack1-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -560px top -49px;
+    width: 32;
+    height: 27;
+}
+
+.carblack1-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -270px top -160px;
+    width: 33;
+    height: 30;
+}
+
+.carblack1-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -55px;
+    width: 32;
+    height: 22;
+}
+
+.carblack1-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -435px;
+    width: 31;
+    height: 23;
+}
+
+.carblack1-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -314px;
+    width: 32;
+    height: 25;
+}
+
+.carblack1-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -105px top -189px;
+    width: 33;
+    height: 26;
+}
+
+.carblack1-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -358px;
+    width: 31;
+    height: 23;
+}
+
+.carblack1-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -592px top -43px;
+    width: 32;
+    height: 31;
+}
+
+.carblack1-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -306px;
+    width: 32;
+    height: 23;
+}
+
+.carblack1-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -843px top -275px;
+    width: 17;
+    height: 24;
+}
+
+.carblack1-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -302px top -277px;
+    width: 33;
+    height: 22;
+}
+
+.carblack1-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -329px;
+    width: 32;
+    height: 31;
+}
+
+.carblack1-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -201px;
+    width: 32;
+    height: 22;
+}
+
+.carblack1-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -302px top -321px;
+    width: 33;
+    height: 30;
+}
+
+.carblack2-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -276px;
+    width: 32;
+    height: 22;
+}
+
+.carblack2-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -400px;
+    width: 32;
+    height: 29;
+}
+
+.carblack2-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -302px top -373px;
+    width: 33;
+    height: 25;
+}
+
+.carblack2-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -860px top -184px;
+    width: 17;
+    height: 22;
+}
+
+.carblack2-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -64px;
+    width: 32;
+    height: 25;
+}
+
+.carblack2-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -412px;
+    width: 32;
+    height: 29;
+}
+
+.carblack2-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -782px top -24px;
+    width: 31;
+    height: 22;
+}
+
+.carblack2-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -782px top -0px;
+    width: 31;
+    height: 24;
+}
+
+.carblack2-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -229px;
+    width: 32;
+    height: 26;
+}
+
+.carblack2-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -77px;
+    width: 32;
+    height: 25;
+}
+
+.carblack2-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -781px top -440px;
+    width: 31;
+    height: 23;
+}
+
+.carblack2-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -781px top -410px;
+    width: 31;
+    height: 30;
+}
+
+.carblack2-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -302px top -398px;
+    width: 33;
+    height: 22;
+}
+
+.carblack2-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -865px top -451px;
+    width: 17;
+    height: 22;
+}
+
+.carblack2-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -172px top -68px;
+    width: 33;
+    height: 22;
+}
+
+.carblack2-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -781px top -310px;
+    width: 31;
+    height: 30;
+}
+
+.carblack3-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -656px top -0px;
+    width: 32;
+    height: 30;
+}
+
+.carblack3-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -656px top -30px;
+    width: 32;
+    height: 25;
+}
+
+.carblack3-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -866px top -83px;
+    width: 17;
+    height: 23;
+}
+
+.carblack3-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -454px;
+    width: 32;
+    height: 25;
+}
+
+.carblack3-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -121px;
+    width: 32;
+    height: 29;
+}
+
+.carblack3-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -624px top -22px;
+    width: 32;
+    height: 23;
+}
+
+.carblack3-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -751px top -136px;
+    width: 31;
+    height: 23;
+}
+
+.carblack3-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -172px top -90px;
+    width: 33;
+    height: 26;
+}
+
+.carblack3-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -123px;
+    width: 32;
+    height: 27;
+}
+
+.carblack3-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -751px top -68px;
+    width: 31;
+    height: 23;
+}
+
+.carblack3-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -479px;
+    width: 32;
+    height: 30;
+}
+
+.carblack3-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -150px;
+    width: 32;
+    height: 22;
+}
+
+.carblack3-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -832px top -22px;
+    width: 17;
+    height: 24;
+}
+
+.carblack3-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -397px;
+    width: 32;
+    height: 22;
+}
+
+.carblack3-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -419px;
+    width: 32;
+    height: 30;
+}
+
+.carblack3-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -624px top -0px;
+    width: 32;
+    height: 22;
+}
+
+.carblack4-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -203px top -485px;
+    width: 33;
+    height: 21;
+}
+
+.carblack4-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -138px top -161px;
+    width: 33;
+    height: 31;
+}
+
+.carblack4-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -386px;
+    width: 32;
+    height: 26;
+}
+
+.carblack4-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -877px top -357px;
+    width: 17;
+    height: 24;
+}
+
+.carblack4-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -419px;
+    width: 32;
+    height: 26;
+}
+
+.carblack4-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -137px top -377px;
+    width: 33;
+    height: 32;
+}
+
+.carblack4-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -137px top -236px;
+    width: 33;
+    height: 22;
+}
+
+.carblack4-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -234px;
+    width: 31;
+    height: 22;
+}
+
+.carblack4-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -106px top -29px;
+    width: 33;
+    height: 27;
+}
+
+.carblack4-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -172px;
+    width: 32;
+    height: 26;
+}
+
+.carblack4-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -720px top -0px;
+    width: 31;
+    height: 22;
+}
+
+.carblack4-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -271px top -32px;
+    width: 33;
+    height: 31;
+}
+
+.carblack4-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -269px top -322px;
+    width: 33;
+    height: 21;
+}
+
+.carblack4-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -860px top -427px;
+    width: 17;
+    height: 24;
+}
+
+.carblack4-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -102px;
+    width: 32;
+    height: 21;
+}
+
+.carblack4-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -688px top -0px;
+    width: 32;
+    height: 32;
+}
+
+.carblack5-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -236px top -390px;
+    width: 33;
+    height: 30;
+}
+
+.carblack5-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -255px;
+    width: 32;
+    height: 25;
+}
+
+.carblack5-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -860px top -312px;
+    width: 17;
+    height: 23;
+}
+
+.carblack5-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -89px;
+    width: 32;
+    height: 24;
+}
+
+.carblack5-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -238px top -0px;
+    width: 33;
+    height: 29;
+}
+
+.carblack5-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -166px;
+    width: 32;
+    height: 22;
+}
+
+.carblack5-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -218px;
+    width: 31;
+    height: 24;
+}
+
+.carblack5-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -113px;
+    width: 32;
+    height: 27;
+}
+
+.carblack5-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -140px;
+    width: 32;
+    height: 26;
+}
+
+.carblack5-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -289px;
+    width: 31;
+    height: 23;
+}
+
+.carblack5-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -32px;
+    width: 32;
+    height: 32;
+}
+
+.carblack5-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -471px;
+    width: 32;
+    height: 22;
+}
+
+.carblack5-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -860px top -288px;
+    width: 17;
+    height: 24;
+}
+
+.carblack5-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -269px top -409px;
+    width: 33;
+    height: 22;
+}
+
+.carblack5-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -198px;
+    width: 32;
+    height: 31;
+}
+
+.carblack5-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -378px;
+    width: 32;
+    height: 22;
+}
+
+.carblack6-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -70px top -467px;
+    width: 34;
+    height: 32;
+}
+
+.carblack6-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -205px top -108px;
+    width: 33;
+    height: 31;
+}
+
+.carblack6-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -843px top -323px;
+    width: 17;
+    height: 28;
+}
+
+.carblack6-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -441px;
+    width: 32;
+    height: 30;
+}
+
+.carblack6-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -35px top -264px;
+    width: 35;
+    height: 32;
+}
+
+.carblack6-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -236px top -312px;
+    width: 33;
+    height: 26;
+}
+
+.carblack6-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -360px;
+    width: 32;
+    height: 26;
+}
+
+.carblack6-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -236px top -420px;
+    width: 33;
+    height: 32;
+}
+
+.carblack6-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -204px top -148px;
+    width: 33;
+    height: 32;
+}
+
+.carblack6-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -687px top -280px;
+    width: 32;
+    height: 26;
+}
+
+.carblack6-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -362px;
+    width: 32;
+    height: 35;
+}
+
+.carblack6-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -35px top -238px;
+    width: 35;
+    height: 26;
+}
+
+.carblack6-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -832px top -46px;
+    width: 17;
+    height: 30;
+}
+
+.carblack6-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -353px;
+    width: 35;
+    height: 25;
+}
+
+.carblack6-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -304px top -0px;
+    width: 33;
+    height: 36;
+}
+
+.carblack6-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -448px;
+    width: 32;
+    height: 25;
+}
+
+.carblue1-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -303px top -124px;
+    width: 33;
+    height: 30;
+}
+
+.carblue1-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -288px;
+    width: 32;
+    height: 26;
+}
+
+.carblue1-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -813px top -90px;
+    width: 18;
+    height: 24;
+}
+
+.carblue1-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -125px;
+    width: 32;
+    height: 27;
+}
+
+.carblue1-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -170px top -412px;
+    width: 33;
+    height: 30;
+}
+
+.carblue1-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -471px;
+    width: 32;
+    height: 22;
+}
+
+.carblue1-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -188px;
+    width: 31;
+    height: 23;
+}
+
+.carblue1-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -429px;
+    width: 32;
+    height: 25;
+}
+
+.carblue1-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -170px top -309px;
+    width: 33;
+    height: 26;
+}
+
+.carblue1-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -381px;
+    width: 31;
+    height: 23;
+}
+
+.carblue1-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -347px;
+    width: 32;
+    height: 31;
+}
+
+.carblue1-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -324px;
+    width: 32;
+    height: 23;
+}
+
+.carblue1-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -843px top -351px;
+    width: 17;
+    height: 24;
+}
+
+.carblue1-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -170px top -287px;
+    width: 33;
+    height: 22;
+}
+
+.carblue1-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -245px;
+    width: 32;
+    height: 31;
+}
+
+.carblue1-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -223px;
+    width: 32;
+    height: 22;
+}
+
+.carblue2-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -449px;
+    width: 31;
+    height: 30;
+}
+
+.carblue2-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -179px;
+    width: 32;
+    height: 22;
+}
+
+.carblue2-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -150px;
+    width: 32;
+    height: 29;
+}
+
+.carblue2-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -170px top -387px;
+    width: 33;
+    height: 25;
+}
+
+.carblue2-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -843px top -160px;
+    width: 17;
+    height: 22;
+}
+
+.carblue2-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -74px;
+    width: 32;
+    height: 25;
+}
+
+.carblue2-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -624px top -45px;
+    width: 32;
+    height: 29;
+}
+
+.carblue2-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -624px top -74px;
+    width: 31;
+    height: 22;
+}
+
+.carblue2-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -374px;
+    width: 31;
+    height: 24;
+}
+
+.carblue2-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -474px;
+    width: 32;
+    height: 26;
+}
+
+.carblue2-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -449px;
+    width: 32;
+    height: 25;
+}
+
+.carblue2-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -398px;
+    width: 31;
+    height: 23;
+}
+
+.carblue2-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -421px;
+    width: 31;
+    height: 30;
+}
+
+.carblue2-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -170px top -365px;
+    width: 33;
+    height: 22;
+}
+
+.carblue2-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -831px top -138px;
+    width: 17;
+    height: 22;
+}
+
+.carblue2-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -172px top -0px;
+    width: 33;
+    height: 22;
+}
+
+.carblue3-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -284px;
+    width: 32;
+    height: 22;
+}
+
+.carblue3-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -254px;
+    width: 32;
+    height: 30;
+}
+
+.carblue3-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -232px;
+    width: 32;
+    height: 22;
+}
+
+.carblue3-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -202px;
+    width: 32;
+    height: 30;
+}
+
+.carblue3-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -177px;
+    width: 32;
+    height: 25;
+}
+
+.carblue3-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -877px top -240px;
+    width: 17;
+    height: 23;
+}
+
+.carblue3-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -126px;
+    width: 32;
+    height: 25;
+}
+
+.carblue3-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -97px;
+    width: 32;
+    height: 29;
+}
+
+.carblue3-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -592px top -74px;
+    width: 32;
+    height: 23;
+}
+
+.carblue3-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -688px top -32px;
+    width: 31;
+    height: 23;
+}
+
+.carblue3-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -139px top -123px;
+    width: 33;
+    height: 26;
+}
+
+.carblue3-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -473px;
+    width: 32;
+    height: 27;
+}
+
+.carblue3-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -335px;
+    width: 31;
+    height: 23;
+}
+
+.carblue3-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -418px;
+    width: 32;
+    height: 30;
+}
+
+.carblue3-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -396px;
+    width: 32;
+    height: 22;
+}
+
+.carblue3-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -848px top -470px;
+    width: 17;
+    height: 24;
+}
+
+.carblue4-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -561px top -0px;
+    width: 32;
+    height: 21;
+}
+
+.carblue4-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -339px;
+    width: 32;
+    height: 32;
+}
+
+.carblue4-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -172px top -22px;
+    width: 33;
+    height: 21;
+}
+
+.carblue4-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -139px top -0px;
+    width: 33;
+    height: 31;
+}
+
+.carblue4-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -262px;
+    width: 32;
+    height: 26;
+}
+
+.carblue4-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -843px top -228px;
+    width: 17;
+    height: 24;
+}
+
+.carblue4-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -211px;
+    width: 32;
+    height: 26;
+}
+
+.carblue4-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -303px top -154px;
+    width: 33;
+    height: 32;
+}
+
+.carblue4-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -137px top -409px;
+    width: 33;
+    height: 22;
+}
+
+.carblue4-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -592px top -97px;
+    width: 31;
+    height: 22;
+}
+
+.carblue4-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -302px top -220px;
+    width: 33;
+    height: 27;
+}
+
+.carblue4-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -560px top -76px;
+    width: 32;
+    height: 26;
+}
+
+.carblue4-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -404px;
+    width: 31;
+    height: 22;
+}
+
+.carblue4-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -106px top -86px;
+    width: 33;
+    height: 31;
+}
+
+.carblue4-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -137px top -215px;
+    width: 33;
+    height: 21;
+}
+
+.carblue4-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -849px top -94px;
+    width: 17;
+    height: 24;
+}
+
+.carblue5-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -302px top -472px;
+    width: 33;
+    height: 30;
+}
+
+.carblue5-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -394px;
+    width: 32;
+    height: 25;
+}
+
+.carblue5-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -882px top -463px;
+    width: 17;
+    height: 23;
+}
+
+.carblue5-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -341px;
+    width: 32;
+    height: 24;
+}
+
+.carblue5-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -271px top -95px;
+    width: 33;
+    height: 29;
+}
+
+.carblue5-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -293px;
+    width: 32;
+    height: 22;
+}
+
+.carblue5-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -326px;
+    width: 31;
+    height: 24;
+}
+
+.carblue5-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -241px;
+    width: 32;
+    height: 27;
+}
+
+.carblue5-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -215px;
+    width: 32;
+    height: 26;
+}
+
+.carblue5-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -426px;
+    width: 31;
+    height: 23;
+}
+
+.carblue5-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -156px;
+    width: 32;
+    height: 32;
+}
+
+.carblue5-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -134px;
+    width: 32;
+    height: 22;
+}
+
+.carblue5-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -849px top -23px;
+    width: 17;
+    height: 24;
+}
+
+.carblue5-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -106px top -117px;
+    width: 33;
+    height: 22;
+}
+
+.carblue5-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -528px top -73px;
+    width: 32;
+    height: 31;
+}
+
+.carblue5-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -528px top -51px;
+    width: 32;
+    height: 22;
+}
+
+.carblue6-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -431px;
+    width: 35;
+    height: 25;
+}
+
+.carblue6-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -137px top -289px;
+    width: 33;
+    height: 36;
+}
+
+.carblue6-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -461px;
+    width: 32;
+    height: 25;
+}
+
+.carblue6-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -72px top -102px;
+    width: 34;
+    height: 32;
+}
+
+.carblue6-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -137px top -258px;
+    width: 33;
+    height: 31;
+}
+
+.carblue6-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -877px top -212px;
+    width: 17;
+    height: 28;
+}
+
+.carblue6-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -345px;
+    width: 32;
+    height: 30;
+}
+
+.carblue6-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -238px;
+    width: 35;
+    height: 32;
+}
+
+.carblue6-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -137px top -351px;
+    width: 33;
+    height: 26;
+}
+
+.carblue6-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -268px;
+    width: 32;
+    height: 26;
+}
+
+.carblue6-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -137px top -431px;
+    width: 33;
+    height: 32;
+}
+
+.carblue6-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -271px top -63px;
+    width: 33;
+    height: 32;
+}
+
+.carblue6-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -220px;
+    width: 32;
+    height: 26;
+}
+
+.carblue6-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -185px;
+    width: 32;
+    height: 35;
+}
+
+.carblue6-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -270px;
+    width: 35;
+    height: 26;
+}
+
+.carblue6-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -866px top -30px;
+    width: 17;
+    height: 30;
+}
+
+.cargreen1-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -302px top -190px;
+    width: 33;
+    height: 30;
+}
+
+.cargreen1-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -496px top -78px;
+    width: 32;
+    height: 26;
+}
+
+.cargreen1-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -831px top -114px;
+    width: 18;
+    height: 24;
+}
+
+.cargreen1-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -496px top -22px;
+    width: 32;
+    height: 27;
+}
+
+.cargreen1-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -302px top -420px;
+    width: 33;
+    height: 30;
+}
+
+.cargreen1-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -448px;
+    width: 32;
+    height: 22;
+}
+
+.cargreen1-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -751px top -45px;
+    width: 31;
+    height: 23;
+}
+
+.cargreen1-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -400px;
+    width: 32;
+    height: 25;
+}
+
+.cargreen1-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -139px top -31px;
+    width: 33;
+    height: 26;
+}
+
+.cargreen1-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -751px top -22px;
+    width: 31;
+    height: 23;
+}
+
+.cargreen1-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -318px;
+    width: 32;
+    height: 31;
+}
+
+.cargreen1-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -295px;
+    width: 32;
+    height: 23;
+}
+
+.cargreen1-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -843px top -299px;
+    width: 17;
+    height: 24;
+}
+
+.cargreen1-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -170px top -214px;
+    width: 33;
+    height: 22;
+}
+
+.cargreen1-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -211px;
+    width: 32;
+    height: 31;
+}
+
+.cargreen1-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -465px top -0px;
+    width: 32;
+    height: 22;
+}
+
+.cargreen2-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -365px;
+    width: 32;
+    height: 29;
+}
+
+.cargreen2-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -170px top -262px;
+    width: 33;
+    height: 25;
+}
+
+.cargreen2-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -832px top -0px;
+    width: 17;
+    height: 22;
+}
+
+.cargreen2-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -464px top -102px;
+    width: 32;
+    height: 25;
+}
+
+.cargreen2-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -464px top -73px;
+    width: 32;
+    height: 29;
+}
+
+.cargreen2-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -451px;
+    width: 31;
+    height: 22;
+}
+
+.cargreen2-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -242px;
+    width: 31;
+    height: 24;
+}
+
+.cargreen2-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -463px top -476px;
+    width: 32;
+    height: 26;
+}
+
+.cargreen2-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -463px top -451px;
+    width: 32;
+    height: 25;
+}
+
+.cargreen2-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -211px;
+    width: 31;
+    height: 23;
+}
+
+.cargreen2-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -479px;
+    width: 31;
+    height: 30;
+}
+
+.cargreen2-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -171px top -149px;
+    width: 33;
+    height: 22;
+}
+
+.cargreen2-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -848px top -138px;
+    width: 17;
+    height: 22;
+}
+
+.cargreen2-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -170px top -472px;
+    width: 33;
+    height: 22;
+}
+
+.cargreen2-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -188px;
+    width: 31;
+    height: 30;
+}
+
+.cargreen2-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -463px top -272px;
+    width: 32;
+    height: 22;
+}
+
+.cargreen3-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -463px top -242px;
+    width: 32;
+    height: 30;
+}
+
+.cargreen3-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -463px top -217px;
+    width: 32;
+    height: 25;
+}
+
+.cargreen3-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -843px top -423px;
+    width: 17;
+    height: 23;
+}
+
+.cargreen3-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -433px top -0px;
+    width: 32;
+    height: 25;
+}
+
+.cargreen3-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -463px top -162px;
+    width: 32;
+    height: 29;
+}
+
+.cargreen3-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -432px top -139px;
+    width: 32;
+    height: 23;
+}
+
+.cargreen3-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -358px;
+    width: 31;
+    height: 23;
+}
+
+.cargreen3-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -205px top -31px;
+    width: 33;
+    height: 26;
+}
+
+.cargreen3-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -432px top -56px;
+    width: 32;
+    height: 27;
+}
+
+.cargreen3-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -312px;
+    width: 31;
+    height: 23;
+}
+
+.cargreen3-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -432px top -26px;
+    width: 32;
+    height: 30;
+}
+
+.cargreen3-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -431px top -462px;
+    width: 32;
+    height: 22;
+}
+
+.cargreen3-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -843px top -446px;
+    width: 17;
+    height: 24;
+}
+
+.cargreen3-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -431px top -415px;
+    width: 32;
+    height: 22;
+}
+
+.cargreen3-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -431px top -385px;
+    width: 32;
+    height: 30;
+}
+
+.cargreen3-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -431px top -363px;
+    width: 32;
+    height: 22;
+}
+
+.cargreen4-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -431px top -342px;
+    width: 32;
+    height: 21;
+}
+
+.cargreen4-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -431px top -310px;
+    width: 32;
+    height: 32;
+}
+
+.cargreen4-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -203px top -239px;
+    width: 33;
+    height: 21;
+}
+
+.cargreen4-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -203px top -286px;
+    width: 33;
+    height: 31;
+}
+
+.cargreen4-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -431px top -223px;
+    width: 32;
+    height: 26;
+}
+
+.cargreen4-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -860px top -264px;
+    width: 17;
+    height: 24;
+}
+
+.cargreen4-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -431px top -168px;
+    width: 32;
+    height: 26;
+}
+
+.cargreen4-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -203px top -317px;
+    width: 33;
+    height: 32;
+}
+
+.cargreen4-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -203px top -433px;
+    width: 33;
+    height: 22;
+}
+
+.cargreen4-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -473px;
+    width: 31;
+    height: 22;
+}
+
+.cargreen4-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -236px top -256px;
+    width: 33;
+    height: 27;
+}
+
+.cargreen4-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -401px top -0px;
+    width: 32;
+    height: 26;
+}
+
+.cargreen4-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -751px top -0px;
+    width: 31;
+    height: 22;
+}
+
+.cargreen4-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -236px top -202px;
+    width: 33;
+    height: 31;
+}
+
+.cargreen4-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -205px top -57px;
+    width: 33;
+    height: 21;
+}
+
+.cargreen4-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -843px top -399px;
+    width: 17;
+    height: 24;
+}
+
+.cargreen5-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -399px top -399px;
+    width: 32;
+    height: 31;
+}
+
+.cargreen5-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -399px top -377px;
+    width: 32;
+    height: 22;
+}
+
+.cargreen5-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -269px top -261px;
+    width: 33;
+    height: 30;
+}
+
+.cargreen5-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -399px top -325px;
+    width: 32;
+    height: 25;
+}
+
+.cargreen5-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -849px top -0px;
+    width: 17;
+    height: 23;
+}
+
+.cargreen5-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -399px top -275px;
+    width: 32;
+    height: 24;
+}
+
+.cargreen5-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -269px top -202px;
+    width: 33;
+    height: 29;
+}
+
+.cargreen5-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -399px top -221px;
+    width: 32;
+    height: 22;
+}
+
+.cargreen5-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -350px;
+    width: 31;
+    height: 24;
+}
+
+.cargreen5-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -399px top -172px;
+    width: 32;
+    height: 27;
+}
+
+.cargreen5-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -369px top -0px;
+    width: 32;
+    height: 26;
+}
+
+.cargreen5-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -719px top -266px;
+    width: 31;
+    height: 23;
+}
+
+.cargreen5-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -368px top -110px;
+    width: 32;
+    height: 32;
+}
+
+.cargreen5-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -368px top -88px;
+    width: 32;
+    height: 22;
+}
+
+.cargreen5-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -860px top -403px;
+    width: 17;
+    height: 24;
+}
+
+.cargreen5-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -302px top -450px;
+    width: 33;
+    height: 22;
+}
+
+.cargreen6-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -35px top -359px;
+    width: 35;
+    height: 25;
+}
+
+.cargreen6-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -269px top -343px;
+    width: 33;
+    height: 36;
+}
+
+.cargreen6-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -367px top -437px;
+    width: 32;
+    height: 25;
+}
+
+.cargreen6-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -70px top -270px;
+    width: 34;
+    height: 32;
+}
+
+.cargreen6-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -269px top -291px;
+    width: 33;
+    height: 31;
+}
+
+.cargreen6-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -865px top -473px;
+    width: 17;
+    height: 28;
+}
+
+.cargreen6-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -367px top -329px;
+    width: 32;
+    height: 30;
+}
+
+.cargreen6-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -37px top -119px;
+    width: 35;
+    height: 32;
+}
+
+.cargreen6-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -269px top -486px;
+    width: 33;
+    height: 26;
+}
+
+.cargreen6-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -367px top -257px;
+    width: 32;
+    height: 26;
+}
+
+.cargreen6-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -269px top -431px;
+    width: 33;
+    height: 32;
+}
+
+.cargreen6-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -271px top -0px;
+    width: 33;
+    height: 32;
+}
+
+.cargreen6-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -367px top -183px;
+    width: 32;
+    height: 26;
+}
+
+.cargreen6-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -337px top -0px;
+    width: 32;
+    height: 35;
+}
+
+.cargreen6-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -37px top -186px;
+    width: 35;
+    height: 26;
+}
+
+.cargreen6-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -866px top -0px;
+    width: 17;
+    height: 30;
+}
+
+.carred1-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -336px top -114px;
+    width: 32;
+    height: 22;
+}
+
+.carred1-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -302px top -247px;
+    width: 33;
+    height: 30;
+}
+
+.carred1-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -315px;
+    width: 32;
+    height: 26;
+}
+
+.carred1-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -813px top -138px;
+    width: 18;
+    height: 24;
+}
+
+.carred1-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -188px;
+    width: 32;
+    height: 27;
+}
+
+.carred1-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -106px top -56px;
+    width: 33;
+    height: 30;
+}
+
+.carred1-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -529px top -0px;
+    width: 32;
+    height: 22;
+}
+
+.carred1-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -256px;
+    width: 31;
+    height: 23;
+}
+
+.carred1-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -294px;
+    width: 32;
+    height: 25;
+}
+
+.carred1-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -137px top -325px;
+    width: 33;
+    height: 26;
+}
+
+.carred1-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -279px;
+    width: 31;
+    height: 23;
+}
+
+.carred1-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -470px;
+    width: 32;
+    height: 31;
+}
+
+.carred1-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -425px;
+    width: 32;
+    height: 23;
+}
+
+.carred1-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -882px top -486px;
+    width: 17;
+    height: 24;
+}
+
+.carred1-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -137px top -488px;
+    width: 33;
+    height: 22;
+}
+
+.carred1-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -180px;
+    width: 32;
+    height: 31;
+}
+
+.carred2-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -463px top -422px;
+    width: 32;
+    height: 29;
+}
+
+.carred2-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -172px top -43px;
+    width: 33;
+    height: 25;
+}
+
+.carred2-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -843px top -206px;
+    width: 17;
+    height: 22;
+}
+
+.carred2-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -431px top -437px;
+    width: 32;
+    height: 25;
+}
+
+.carred2-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -431px top -194px;
+    width: 32;
+    height: 29;
+}
+
+.carred2-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -751px top -114px;
+    width: 31;
+    height: 22;
+}
+
+.carred2-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -781px top -340px;
+    width: 31;
+    height: 24;
+}
+
+.carred2-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -368px top -62px;
+    width: 32;
+    height: 26;
+}
+
+.carred2-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -335px top -210px;
+    width: 32;
+    height: 25;
+}
+
+.carred2-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -781px top -387px;
+    width: 31;
+    height: 23;
+}
+
+.carred2-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -782px top -116px;
+    width: 31;
+    height: 30;
+}
+
+.carred2-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -302px top -351px;
+    width: 33;
+    height: 22;
+}
+
+.carred2-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -860px top -381px;
+    width: 17;
+    height: 22;
+}
+
+.carred2-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -302px top -299px;
+    width: 33;
+    height: 22;
+}
+
+.carred2-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -261px;
+    width: 31;
+    height: 30;
+}
+
+.carred2-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -335px top -314px;
+    width: 32;
+    height: 22;
+}
+
+.carred3-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -335px top -336px;
+    width: 32;
+    height: 30;
+}
+
+.carred3-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -335px top -289px;
+    width: 32;
+    height: 25;
+}
+
+.carred3-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -831px top -481px;
+    width: 17;
+    height: 23;
+}
+
+.carred3-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -304px top -36px;
+    width: 32;
+    height: 25;
+}
+
+.carred3-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -335px top -260px;
+    width: 32;
+    height: 29;
+}
+
+.carred3-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -336px top -36px;
+    width: 32;
+    height: 23;
+}
+
+.carred3-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -782px top -69px;
+    width: 31;
+    height: 23;
+}
+
+.carred3-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -270px top -134px;
+    width: 33;
+    height: 26;
+}
+
+.carred3-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -304px top -61px;
+    width: 32;
+    height: 27;
+}
+
+.carred3-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -381px;
+    width: 31;
+    height: 23;
+}
+
+.carred3-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -336px top -84px;
+    width: 32;
+    height: 30;
+}
+
+.carred3-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -336px top -136px;
+    width: 32;
+    height: 22;
+}
+
+.carred3-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -877px top -333px;
+    width: 17;
+    height: 24;
+}
+
+.carred3-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -367px top -209px;
+    width: 32;
+    height: 22;
+}
+
+.carred3-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -367px top -359px;
+    width: 32;
+    height: 30;
+}
+
+.carred3-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -367px top -283px;
+    width: 32;
+    height: 22;
+}
+
+.carred4-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -304px top -88px;
+    width: 32;
+    height: 26;
+}
+
+.carred4-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -843px top -182px;
+    width: 17;
+    height: 24;
+}
+
+.carred4-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -367px top -462px;
+    width: 32;
+    height: 26;
+}
+
+.carred4-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -238px top -102px;
+    width: 33;
+    height: 32;
+}
+
+.carred4-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -238px top -80px;
+    width: 33;
+    height: 22;
+}
+
+.carred4-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -215px;
+    width: 31;
+    height: 22;
+}
+
+.carred4-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -238px top -29px;
+    width: 33;
+    height: 27;
+}
+
+.carred4-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -367px top -231px;
+    width: 32;
+    height: 26;
+}
+
+.carred4-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -193px;
+    width: 31;
+    height: 22;
+}
+
+.carred4-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -237px top -139px;
+    width: 33;
+    height: 31;
+}
+
+.carred4-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -236px top -479px;
+    width: 33;
+    height: 21;
+}
+
+.carred4-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -843px top -375px;
+    width: 17;
+    height: 24;
+}
+
+.carred4-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -335px top -428px;
+    width: 32;
+    height: 21;
+}
+
+.carred4-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -335px top -366px;
+    width: 32;
+    height: 32;
+}
+
+.carred4-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -236px top -369px;
+    width: 33;
+    height: 21;
+}
+
+.carred4-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -236px top -338px;
+    width: 33;
+    height: 31;
+}
+
+.carred5-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -335px top -186px;
+    width: 32;
+    height: 24;
+}
+
+.carred5-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -236px top -283px;
+    width: 33;
+    height: 29;
+}
+
+.carred5-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -367px top -488px;
+    width: 32;
+    height: 22;
+}
+
+.carred5-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -169px;
+    width: 31;
+    height: 24;
+}
+
+.carred5-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -399px top -350px;
+    width: 32;
+    height: 27;
+}
+
+.carred5-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -367px top -389px;
+    width: 32;
+    height: 26;
+}
+
+.carred5-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -782px top -146px;
+    width: 31;
+    height: 23;
+}
+
+.carred5-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -399px top -243px;
+    width: 32;
+    height: 32;
+}
+
+.carred5-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -400px top -89px;
+    width: 32;
+    height: 22;
+}
+
+.carred5-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -849px top -47px;
+    width: 17;
+    height: 24;
+}
+
+.carred5-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -204px top -180px;
+    width: 33;
+    height: 22;
+}
+
+.carred5-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -400px top -58px;
+    width: 32;
+    height: 31;
+}
+
+.carred5-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -399px top -481px;
+    width: 32;
+    height: 22;
+}
+
+.carred5-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -203px top -455px;
+    width: 33;
+    height: 30;
+}
+
+.carred5-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -399px top -456px;
+    width: 32;
+    height: 25;
+}
+
+.carred5-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -849px top -71px;
+    width: 17;
+    height: 23;
+}
+
+.carred6-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -203px top -378px;
+    width: 33;
+    height: 31;
+}
+
+.carred6-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -860px top -206px;
+    width: 17;
+    height: 28;
+}
+
+.carred6-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -368px top -142px;
+    width: 32;
+    height: 30;
+}
+
+.carred6-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -35px top -327px;
+    width: 35;
+    height: 32;
+}
+
+.carred6-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -203px top -260px;
+    width: 33;
+    height: 26;
+}
+
+.carred6-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -400px top -142px;
+    width: 32;
+    height: 26;
+}
+
+.carred6-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -203px top -207px;
+    width: 33;
+    height: 32;
+}
+
+.carred6-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -172px top -116px;
+    width: 33;
+    height: 32;
+}
+
+.carred6-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -431px top -249px;
+    width: 32;
+    height: 26;
+}
+
+.carred6-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -431px top -275px;
+    width: 32;
+    height: 35;
+}
+
+.carred6-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -37px top -212px;
+    width: 35;
+    height: 26;
+}
+
+.carred6-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -860px top -234px;
+    width: 17;
+    height: 30;
+}
+
+.carred6-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -35px top -487px;
+    width: 35;
+    height: 25;
+}
+
+.carred6-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -171px top -171px;
+    width: 33;
+    height: 36;
+}
+
+.carred6-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -335px top -235px;
+    width: 32;
+    height: 25;
+}
+
+.carred6-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -70px top -330px;
+    width: 34;
+    height: 32;
+}
+
+.carsilver1-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -170px top -442px;
+    width: 33;
+    height: 30;
+}
+
+.carsilver1-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -399px top -430px;
+    width: 32;
+    height: 26;
+}
+
+.carsilver1-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -831px top -90px;
+    width: 18;
+    height: 24;
+}
+
+.carsilver1-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -463px top -395px;
+    width: 32;
+    height: 27;
+}
+
+.carsilver1-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -170px top -335px;
+    width: 33;
+    height: 30;
+}
+
+.carsilver1-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -463px top -347px;
+    width: 32;
+    height: 22;
+}
+
+.carsilver1-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -781px top -181px;
+    width: 31;
+    height: 23;
+}
+
+.carsilver1-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -464px top -25px;
+    width: 32;
+    height: 25;
+}
+
+.carsilver1-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -170px top -236px;
+    width: 33;
+    height: 26;
+}
+
+.carsilver1-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -782px top -46px;
+    width: 31;
+    height: 23;
+}
+
+.carsilver1-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -149px;
+    width: 32;
+    height: 31;
+}
+
+.carsilver1-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -464px top -50px;
+    width: 32;
+    height: 23;
+}
+
+.carsilver1-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -860px top -335px;
+    width: 17;
+    height: 24;
+}
+
+.carsilver1-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -138px top -192px;
+    width: 33;
+    height: 22;
+}
+
+.carsilver1-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -242px;
+    width: 32;
+    height: 31;
+}
+
+.carsilver1-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -273px;
+    width: 32;
+    height: 22;
+}
+
+.carsilver2-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -349px;
+    width: 32;
+    height: 22;
+}
+
+.carsilver2-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -371px;
+    width: 32;
+    height: 29;
+}
+
+.carsilver2-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -137px top -463px;
+    width: 33;
+    height: 25;
+}
+
+.carsilver2-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -860px top -359px;
+    width: 17;
+    height: 22;
+}
+
+.carsilver2-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -134px;
+    width: 32;
+    height: 25;
+}
+
+.carsilver2-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -496px top -49px;
+    width: 32;
+    height: 29;
+}
+
+.carsilver2-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -781px top -487px;
+    width: 31;
+    height: 22;
+}
+
+.carsilver2-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -781px top -463px;
+    width: 31;
+    height: 24;
+}
+
+.carsilver2-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -375px;
+    width: 32;
+    height: 26;
+}
+
+.carsilver2-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -401px;
+    width: 32;
+    height: 25;
+}
+
+.carsilver2-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -781px top -364px;
+    width: 31;
+    height: 23;
+}
+
+.carsilver2-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -781px top -280px;
+    width: 31;
+    height: 30;
+}
+
+.carsilver2-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -106px top -139px;
+    width: 33;
+    height: 22;
+}
+
+.carsilver2-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -865px top -118px;
+    width: 17;
+    height: 22;
+}
+
+.carsilver2-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -104px top -490px;
+    width: 33;
+    height: 22;
+}
+
+.carsilver2-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -781px top -250px;
+    width: 31;
+    height: 30;
+}
+
+.carsilver3-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -528px top -104px;
+    width: 32;
+    height: 30;
+}
+
+.carsilver3-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -336px top -59px;
+    width: 32;
+    height: 25;
+}
+
+.carsilver3-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -866px top -60px;
+    width: 17;
+    height: 23;
+}
+
+.carsilver3-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -268px;
+    width: 32;
+    height: 25;
+}
+
+.carsilver3-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -528px top -22px;
+    width: 32;
+    height: 29;
+}
+
+.carsilver3-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -335px top -449px;
+    width: 32;
+    height: 23;
+}
+
+.carsilver3-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -781px top -227px;
+    width: 31;
+    height: 23;
+}
+
+.carsilver3-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -104px top -404px;
+    width: 33;
+    height: 26;
+}
+
+.carsilver3-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -335px top -472px;
+    width: 32;
+    height: 27;
+}
+
+.carsilver3-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -781px top -204px;
+    width: 31;
+    height: 23;
+}
+
+.carsilver3-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -335px top -398px;
+    width: 32;
+    height: 30;
+}
+
+.carsilver3-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -246px;
+    width: 32;
+    height: 22;
+}
+
+.carsilver3-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -877px top -164px;
+    width: 17;
+    height: 24;
+}
+
+.carsilver3-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -497px top -0px;
+    width: 32;
+    height: 22;
+}
+
+.carsilver3-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -496px top -104px;
+    width: 32;
+    height: 30;
+}
+
+.carsilver3-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -464px top -127px;
+    width: 32;
+    height: 22;
+}
+
+.carsilver4-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -104px top -459px;
+    width: 33;
+    height: 31;
+}
+
+.carsilver4-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -432px top -83px;
+    width: 32;
+    height: 26;
+}
+
+.carsilver4-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -877px top -188px;
+    width: 17;
+    height: 24;
+}
+
+.carsilver4-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -463px top -369px;
+    width: 32;
+    height: 26;
+}
+
+.carsilver4-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -72px top -162px;
+    width: 33;
+    height: 32;
+}
+
+.carsilver4-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -488px;
+    width: 33;
+    height: 22;
+}
+
+.carsilver4-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -336px;
+    width: 31;
+    height: 22;
+}
+
+.carsilver4-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -105px top -162px;
+    width: 33;
+    height: 27;
+}
+
+.carsilver4-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -463px top -191px;
+    width: 32;
+    height: 26;
+}
+
+.carsilver4-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -751px top -159px;
+    width: 31;
+    height: 22;
+}
+
+.carsilver4-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -72px top -194px;
+    width: 33;
+    height: 31;
+}
+
+.carsilver4-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -104px top -287px;
+    width: 33;
+    height: 21;
+}
+
+.carsilver4-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -877px top -263px;
+    width: 17;
+    height: 24;
+}
+
+.carsilver4-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -463px top -326px;
+    width: 32;
+    height: 21;
+}
+
+.carsilver4-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -463px top -294px;
+    width: 32;
+    height: 32;
+}
+
+.carsilver4-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -73px top -0px;
+    width: 33;
+    height: 21;
+}
+
+.carsilver5-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -73px top -79px;
+    width: 33;
+    height: 22;
+}
+
+.carsilver5-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -400px top -111px;
+    width: 32;
+    height: 31;
+}
+
+.carsilver5-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -399px top -199px;
+    width: 32;
+    height: 22;
+}
+
+.carsilver5-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -104px top -257px;
+    width: 33;
+    height: 30;
+}
+
+.carsilver5-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -336px top -158px;
+    width: 32;
+    height: 25;
+}
+
+.carsilver5-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -877px top -310px;
+    width: 17;
+    height: 23;
+}
+
+.carsilver5-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -367px top -305px;
+    width: 32;
+    height: 24;
+}
+
+.carsilver5-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -104px top -308px;
+    width: 33;
+    height: 29;
+}
+
+.carsilver5-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -367px top -415px;
+    width: 32;
+    height: 22;
+}
+
+.carsilver5-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -302px;
+    width: 31;
+    height: 24;
+}
+
+.carsilver5-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -368px top -35px;
+    width: 32;
+    height: 27;
+}
+
+.carsilver5-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -399px top -299px;
+    width: 32;
+    height: 26;
+}
+
+.carsilver5-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -751px top -91px;
+    width: 31;
+    height: 23;
+}
+
+.carsilver5-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -400px top -26px;
+    width: 32;
+    height: 32;
+}
+
+.carsilver5-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -431px top -484px;
+    width: 32;
+    height: 22;
+}
+
+.carsilver5-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -877px top -381px;
+    width: 17;
+    height: 24;
+}
+
+.carsilver6-000 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -70px top -238px;
+    width: 34;
+    height: 32;
+}
+
+.carsilver6-001 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -104px top -337px;
+    width: 33;
+    height: 31;
+}
+
+.carsilver6-002 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -877px top -405px;
+    width: 17;
+    height: 28;
+}
+
+.carsilver6-003 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -432px top -109px;
+    width: 32;
+    height: 30;
+}
+
+.carsilver6-004 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -456px;
+    width: 35;
+    height: 32;
+}
+
+.carsilver6-005 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -73px top -21px;
+    width: 33;
+    height: 26;
+}
+
+.carsilver6-006 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -159px;
+    width: 32;
+    height: 26;
+}
+
+.carsilver6-007 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -73px top -47px;
+    width: 33;
+    height: 32;
+}
+
+.carsilver6-008 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -104px top -225px;
+    width: 33;
+    height: 32;
+}
+
+.carsilver6-009 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -319px;
+    width: 32;
+    height: 26;
+}
+
+.carsilver6-010 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -426px;
+    width: 32;
+    height: 35;
+}
+
+.carsilver6-011 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -327px;
+    width: 35;
+    height: 26;
+}
+
+.carsilver6-012 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -882px top -433px;
+    width: 17;
+    height: 30;
+}
+
+.carsilver6-013 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -406px;
+    width: 35;
+    height: 25;
+}
+
+.carsilver6-014 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -104px top -368px;
+    width: 33;
+    height: 36;
+}
+
+.carsilver6-015 {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -486px;
+    width: 32;
+    height: 25;
+}
+
+.garbage-e {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -106px top -0px;
+    width: 33;
+    height: 29;
+}
+
+.garbage-n {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -813px top -63px;
+    width: 19;
+    height: 27;
+}
+
+.garbage-ne {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -35px top -424px;
+    width: 35;
+    height: 31;
+}
+
+.garbage-ned {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -70px top -439px;
+    width: 34;
+    height: 28;
+}
+
+.garbage-neu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -119px;
+    width: 37;
+    height: 32;
+}
+
+.garbage-nw {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -35px top -455px;
+    width: 35;
+    height: 32;
+}
+
+.garbage-nwd {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -72px top -134px;
+    width: 34;
+    height: 28;
+}
+
+.garbage-nwu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -179px;
+    width: 37;
+    height: 31;
+}
+
+.garbage-s {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -813px top -33px;
+    width: 19;
+    height: 30;
+}
+
+.garbage-se {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -38px top -36px;
+    width: 35;
+    height: 33;
+}
+
+.garbage-sed {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -139px top -57px;
+    width: 33;
+    height: 37;
+}
+
+.garbage-seu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -151px;
+    width: 37;
+    height: 28;
+}
+
+.garbage-sw {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -38px top -69px;
+    width: 35;
+    height: 33;
+}
+
+.garbage-swd {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -70px top -362px;
+    width: 34;
+    height: 37;
+}
+
+.garbage-swu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -0px top -210px;
+    width: 37;
+    height: 28;
+}
+
+.garbage-w {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -203px top -349px;
+    width: 33;
+    height: 29;
+}
+
+.police-e {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -782px top -92px;
+    width: 31;
+    height: 24;
+}
+
+.police-n {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -860px top -160px;
+    width: 17;
+    height: 24;
+}
+
+.police-ne {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -445px;
+    width: 32;
+    height: 26;
+}
+
+.police-ned {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -203px top -409px;
+    width: 33;
+    height: 24;
+}
+
+.police-neu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -205px top -0px;
+    width: 33;
+    height: 31;
+}
+
+.police-nw {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -560px top -22px;
+    width: 32;
+    height: 27;
+}
+
+.police-nwd {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -560px top -102px;
+    width: 32;
+    height: 23;
+}
+
+.police-nwu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -205px top -78px;
+    width: 33;
+    height: 30;
+}
+
+.police-s {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -877px top -140px;
+    width: 17;
+    height: 24;
+}
+
+.police-se {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -152px;
+    width: 32;
+    height: 27;
+}
+
+.police-sed {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -179px;
+    width: 32;
+    height: 32;
+}
+
+.police-seu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -236px top -233px;
+    width: 33;
+    height: 23;
+}
+
+.police-sw {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -236px top -452px;
+    width: 33;
+    height: 27;
+}
+
+.police-swd {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -237px top -170px;
+    width: 33;
+    height: 32;
+}
+
+.police-swu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -238px top -56px;
+    width: 33;
+    height: 24;
+}
+
+.police-w {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -237px;
+    width: 31;
+    height: 24;
+}
+
+.taxi-e {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -291px;
+    width: 31;
+    height: 23;
+}
+
+.taxi-n {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -843px top -252px;
+    width: 17;
+    height: 23;
+}
+
+.taxi-ne {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -237px;
+    width: 32;
+    height: 25;
+}
+
+.taxi-ned {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -314px;
+    width: 31;
+    height: 22;
+}
+
+.taxi-neu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -269px top -231px;
+    width: 33;
+    height: 30;
+}
+
+.taxi-nw {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -591px top -371px;
+    width: 32;
+    height: 25;
+}
+
+.taxi-nwd {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -592px top -21px;
+    width: 32;
+    height: 22;
+}
+
+.taxi-nwu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -269px top -379px;
+    width: 33;
+    height: 30;
+}
+
+.taxi-s {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -877px top -287px;
+    width: 17;
+    height: 23;
+}
+
+.taxi-se {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -151px;
+    width: 32;
+    height: 26;
+}
+
+.taxi-sed {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -306px;
+    width: 32;
+    height: 30;
+}
+
+.taxi-seu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -269px top -463px;
+    width: 33;
+    height: 23;
+}
+
+.taxi-sw {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -623px top -336px;
+    width: 32;
+    height: 26;
+}
+
+.taxi-swd {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -404px;
+    width: 31;
+    height: 31;
+}
+
+.taxi-swu {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -655px top -99px;
+    width: 32;
+    height: 22;
+}
+
+.taxi-w {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -458px;
+    width: 31;
+    height: 23;
+}
+
 
 .grass {
     background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -398px top -265px;
