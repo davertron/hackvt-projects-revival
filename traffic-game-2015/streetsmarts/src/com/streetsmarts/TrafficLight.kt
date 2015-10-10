@@ -1,4 +1,4 @@
 package com.streetsmarts
 
-class Grid {
+class TrafficLight {
 }
