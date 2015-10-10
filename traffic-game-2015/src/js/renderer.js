@@ -69,17 +69,29 @@ function drawBoardTiles() {
 
 function getCarDirection(carDirection) {
     switch (carDirection.name$) {
+        case 'N':
+            return 'ne';
+            break;
+        case 'NE':
+            return 'e';
+            break;
         case 'E':
             return 'se';
             break;
-        case 'N':
-            return 'ne';
+        case 'SE':
+            return 's';
             break;
         case 'S':
             return 'sw';
             break;
+        case 'SW':
+            return 'w';
+            break;
         case 'W':
             return 'nw';
+            break;
+        case 'NW':
+            return 'n';
             break;
     }
 }
