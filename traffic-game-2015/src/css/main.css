@@ -3305,14 +3305,14 @@ body {
     height: 99px;
 }
 
-.road {
-    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -662px top -99px;
+.road_straight_ew {
+    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -397px top -1646px;
     width: 132px;
     height: 99px;
 }
 
-.road_straight_ew {
-    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -397px top -1646px;
+.road_straight_ns {
+    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -662px top -99px;
     width: 132px;
     height: 99px;
 }
@@ -3328,6 +3328,7 @@ body {
 }
 
 .tile-hover-mask {
+    pointer-events: none;
     transform: scale(0.5);
     z-index: 1000;
     position: absolute;
@@ -3335,4 +3336,41 @@ body {
     background: url(../assets/tile_hover_mask.png) no-repeat left 0 top 0;
     width: 132px;
     height: 99px;
+}
+
+.editor-tiles {
+    background-color: whiteSmoke;
+    border: 1px solid #efefef;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 200px;
+}
+
+.editor-tiles ul {
+    padding: 8px;
+    list-style: none;
+}
+
+.editor-tiles li {
+    text-align: center;
+}
+
+.editor-tiles li:hover {
+    cursor: pointer;
+}
+
+.editor-tiles li.selected {
+    box-shadow: inset 0px 0px 2px black;
+}
+
+.editor-tiles li div {
+    transform: scale(0.75);
+    margin: auto;
+}
+
+.editor-tiles .editor-tile-label {
+    text-align: center;
+    font-size: 20px;
 }

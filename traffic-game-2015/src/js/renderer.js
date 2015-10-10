@@ -12,6 +12,8 @@ var MIDDLE = Math.floor(GRID_SIZE / 2);
 var $board = $('.board');
 var $tileMask = $('.tile-hover-mask');
 
+var currentEditorTile;
+
 function tileCoordToPixelCoord(x, y) {
     var xShift = (y * -TILE_WIDTH) + CANVAS_WIDTH / 2;
     var yShift = ((TILE_HEIGHT / 2) * x) + (y * -33);
@@ -62,11 +64,6 @@ function drawItems() {
     }
 }
 
-$('.board').on('click', '.click-target', function(e) {
-    var coords = $(e.target).parent().attr('id').split('-');
-    console.log(parseInt(coords[0], 10), parseInt(coords[1], 10));
-});
-
 function draw() {
     clearBoard();
     drawBoardTiles();
@@ -76,3 +73,21 @@ function draw() {
 }
 
 draw();
+
+$(document).on('click', '.click-target', function(e) {
+    var coords = $(e.target).parent().attr('id').split('-');
+    console.log(parseInt(coords[0], 10), parseInt(coords[1], 10));
+
+    if (currentEditorTile) {
+        cells[coords[1]][coords[0]].type = currentEditorTile;
+        draw();
+    }
+});
+
+$(document).on('click', '.editor-tiles li', function(e) {
+    $('.editor-tiles li').removeClass('selected');
+    var $li = $(this);
+    $li.addClass('selected');
+    currentEditorTile = $li.find('div').attr('class');
+});
+
