@@ -9,17 +9,17 @@
 .ambulance-e {
     width: 33px;
     height: 29px;
-    background: url(../../isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -139px top -94px;
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -139px top -94px;
 }
 
 .ambulance-ne {
     width: 35px;
     height: 31px;
-    background: url(../../isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left 0 top -296px;
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left 0 top -296px;
 }
 
 .grass {
-	background: url(../../isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -398px top -265px;
+	background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -398px top -265px;
     width: 132px;
     height: 99px;
 }
