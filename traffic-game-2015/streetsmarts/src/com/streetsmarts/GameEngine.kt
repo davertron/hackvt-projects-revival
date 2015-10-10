@@ -73,10 +73,13 @@ class GameEngine {
     }
 
 
-    fun pointBlocked(cars : List<Car>, pt : Point) : Boolean {
+    fun pointBlocked(car : Car?, cars : List<Car>, pt : Point) : Boolean {
 
         var resolver = MoveResolver()
-        return resolver.pointBlocked(cars, pt)
+
+        return resolver.pointBlocked(cars, pt) ||
+        resolver.pointBlockedByTrafficlight(car, lightsOnGrid, pt) ||
+        resolver.pointBlockByStopSign(cars, pt)
     }
 
     fun getCarDirection(curDirection : Direction, prevPoint : Point, curPoint : Point, nextPoint : Point) : Direction {
@@ -179,7 +182,7 @@ class GameEngine {
                     //println("Me again! I'm " + car.type + " at " + car.point + " and I'm trying to get to " + pt);
                     //println("My final destination is " + car.destination);
 
-                    if (!pointBlocked(carsOnGrid.values().toArrayList(), pt)) {
+                    if (!pointBlocked(car, carsOnGrid.values().toArrayList(), pt)) {
 
                         var prevPt = car.point.copy();
 
@@ -212,7 +215,7 @@ class GameEngine {
 
         // now enter new cars from sources
         for(source in level.sources) {
-            if(!pointBlocked(carsOnGrid.values().toArrayList(), source.point) && source.cars.size() > 0) {
+            if(!pointBlocked(null, carsOnGrid.values().toArrayList(), source.point) && source.cars.size() > 0) {
                 var car = source.cars.remove(0);
 
                 //println("Hi! I'm " + car.type + " at (" + source.point.x + "," + source.point.y +
