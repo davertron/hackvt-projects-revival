@@ -21,7 +21,12 @@ class MoveResolver {
         return false;
     }
 
-    fun pointBlockedByTrafficlight(car : Car, lights : Map<Point, TrafficLight>, pt: Point): Boolean {
+    fun pointBlockedByTrafficlight(car : Car?, lights : Map<Point, TrafficLight>, pt: Point): Boolean {
+
+        //Hack: checking for a car to enter the grid, we don't have a car yet
+        if(car == null){
+            return false;
+        }
 
         var light = lights[pt];
         if(light == null){
@@ -40,7 +45,7 @@ class MoveResolver {
         return false;
     }
 
-    private fun pointBlockByStopSign(cars: List<Car>, pt: Point): Boolean {
+    fun pointBlockByStopSign(cars: List<Car>, pt: Point): Boolean {
         return false;
     }
 

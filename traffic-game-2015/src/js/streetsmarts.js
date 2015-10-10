@@ -154,14 +154,14 @@
             var moved = true;
             while (carsCopy.size() > 0 && moved) {
               moved = false;
-              tmp$6 = Kotlin.modules['stdlib'].java.util.ArrayList_4fm7v2$(carsCopy).iterator();
-              while (tmp$6.hasNext()) {
-                var car_1 = tmp$6.next();
-                if (((tmp$7 = carToPath.get_za3rmp$(car_1.id)) != null ? tmp$7 : Kotlin.throwNPE()).size() > 0) {
-                  var pt = (tmp$9 = (tmp$8 = carToPath.get_za3rmp$(car_1.id)) != null ? tmp$8.get_za3lpa$(0) : null) != null ? tmp$9 : Kotlin.throwNPE();
-                  if (!this.pointBlocked_jczvwl$(Kotlin.modules['stdlib'].kotlin.toArrayList_4m3c68$(this.carsOnGrid.values()), pt)) {
-                    var prevPt = car_1.point.copy();
-                    car_1.point = pt.copy();
+              tmp$2 = Kotlin.modules['stdlib'].java.util.ArrayList_4fm7v2$(carsCopy).iterator();
+              while (tmp$2.hasNext()) {
+                var car_0 = tmp$2.next();
+                if (((tmp$3 = carToPath.get_za3rmp$(car_0.id)) != null ? tmp$3 : Kotlin.throwNPE()).size() > 0) {
+                  var pt = (tmp$5 = (tmp$4 = carToPath.get_za3rmp$(car_0.id)) != null ? tmp$4.get_za3lpa$(0) : null) != null ? tmp$5 : Kotlin.throwNPE();
+                  if (!this.pointBlocked_avjge1$(car_0, Kotlin.modules['stdlib'].kotlin.toArrayList_4m3c68$(this.carsOnGrid.values()), pt)) {
+                    var prevPt = car_0.point.copy();
+                    car_0.point = pt.copy();
                     moved = true;
                     carsCopy.remove_za3rmp$(car_1);
                     (tmp$10 = carToPath.get_za3rmp$(car_1.id)) != null ? tmp$10.remove_za3lpa$(0) : null;
@@ -183,14 +183,14 @@
                 }
               }
             }
-            tmp$17 = level.sources, tmp$18 = tmp$17.length;
-            for (var tmp$19 = 0; tmp$19 !== tmp$18; ++tmp$19) {
-              var source_0 = tmp$17[tmp$19];
-              if (!this.pointBlocked_jczvwl$(Kotlin.modules['stdlib'].kotlin.toArrayList_4m3c68$(this.carsOnGrid.values()), source_0.point) && source_0.cars.size() > 0 && source_0.cars.get_za3lpa$(0).delay <= 0) {
-                var car_2 = source_0.cars.remove_za3lpa$(0);
-                if (carToPath.containsKey_za3rmp$(car_2.id) && ((tmp$20 = carToPath.get_za3rmp$(car_2.id)) != null ? tmp$20 : Kotlin.throwNPE()).size() > 0) {
-                  car_2.point = source_0.point.copy();
-                  this.carsOnGrid.put_wn2jw4$(car_2.id, car_2);
+            tmp$13 = level.sources, tmp$14 = tmp$13.length;
+            for (var tmp$15 = 0; tmp$15 !== tmp$14; ++tmp$15) {
+              var source = tmp$13[tmp$15];
+              if (!this.pointBlocked_avjge1$(null, Kotlin.modules['stdlib'].kotlin.toArrayList_4m3c68$(this.carsOnGrid.values()), source.point) && source.cars.size() > 0) {
+                var car_1 = source.cars.remove_za3lpa$(0);
+                if (carToPath.containsKey_za3rmp$(car_1.id) && ((tmp$16 = carToPath.get_za3rmp$(car_1.id)) != null ? tmp$16 : Kotlin.throwNPE()).size() > 0) {
+                  car_1.point = source.point.copy();
+                  this.carsOnGrid.put_wn2jw4$(car_1.id, car_1);
                 }
                  else {
                   Kotlin.println('No path!  Get out of here!');
@@ -857,6 +857,9 @@
             return false;
           },
           pointBlockedByTrafficlight_coqjfq$: function (car, lights, pt) {
+            if (car == null) {
+              return false;
+            }
             var light = lights.get_za3rmp$(pt);
             if (light == null) {
               return false;
@@ -869,7 +872,7 @@
             }
             return false;
           },
-          pointBlockByStopSign: function (cars, pt) {
+          pointBlockByStopSign_jczvwl$: function (cars, pt) {
             return false;
           }
         }),
@@ -906,21 +909,6 @@
             result = result * 31 + Kotlin.hashCode(this.x) | 0;
             result = result * 31 + Kotlin.hashCode(this.y) | 0;
             return result;
-          }
-        }),
-        Test: Kotlin.createClass(null, null, /** @lends _.com.streetsmarts.Test.prototype */ {
-          test: function () {
-            var tmp$0;
-            var engine = new _.com.streetsmarts.GameEngine();
-            var level = engine.getLevel(2);
-            tmp$0 = engine.runGame(level).iterator();
-            while (tmp$0.hasNext()) {
-              var state = tmp$0.next();
-              console.log(state);
-            }
-          },
-          main_kand9s$: function (args) {
-            Kotlin.println('Hello World!');
           }
         })
       })
