@@ -4,20 +4,38 @@ import java.util.*
 
 class GameEngine {
 
+//    fun cell(s : String) : GridCell {
+//        return GridCell(s);
+//    }
+//
+//    fun row(vararg vr : GridCell) : Array<GridCell> {
+//        val r = Array<GridCell>(vr.size(), {i -> vr.get(i)})
+//        return r;
+//    }
+//
+//    fun grid(vararg vg : Array<GridCell>) : Array<Array<GridCell>> {
+//        val g = Array<Array<GridCell>>(vg.size(), {i -> vg.get(i)})
+//        return g;
+//    }
+
     @native
     fun getLevel(n : Int) : Level {
-        var cells = HashMap<Point, GridCell>();
-
-        // create a 10x10 grid
-        for (x in 0..9) {
-            for (y in 0..9) {
-                if(x == 4) {
-                    cells.put(Point(x, y), GridCell("road_straight_ew"));
-                } else {
-                    cells.put(Point(x, y), GridCell("grass"));
-                }
-            }
-        }
+        var cells = null;
+//        grid(
+//                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
+//                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
+//                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
+//                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
+//                row(
+//                        cell("road_straight_ew"),cell("road_straight_ew"),cell("road_straight_ew"),cell("road_straight_ew"),cell("road_straight_ew"),
+//                        cell("road_straight_ew"),cell("road_straight_ew"),cell("road_straight_ew"),cell("road_straight_ew"),cell("road_straight_ew")
+//                ),
+//                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
+//                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
+//                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
+//                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
+//                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"))
+//        );
 
         var grid = Grid(cells);
         var level = Level(n, grid);
