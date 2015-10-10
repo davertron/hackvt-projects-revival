@@ -26,8 +26,8 @@ class GameEngine {
                 row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
                 row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
                 row(
-                        cell("road_straight_ew"),cell("road_straight_ew"),cell("road_straight_ew"),cell("road_straight_ew"),cell("road_straight_ew"),
-                        cell("road_straight_ew"),cell("road_straight_ew"),cell("road_straight_ew"),cell("road_straight_ew"),cell("road_straight_ew")
+                        cell("road_straight_EW"),cell("road_straight_EW"),cell("road_straight_EW"),cell("road_straight_EW"),cell("road_straight_EW"),
+                        cell("road_straight_EW"),cell("road_straight_EW"),cell("road_straight_EW"),cell("road_straight_EW"),cell("road_straight_EW")
                 ),
                 row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
                 row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
@@ -37,12 +37,15 @@ class GameEngine {
         );
 
         var grid = Grid(cells);
-        var level = Level(n, grid);
+        var sources = emptyArray<Source>();
+        var level = Level(n, grid, sources);
         return level;
     }
 
     @native
     fun runGame(level : Level) : List<GameState> {
-        return ArrayList<GameState>();
+        var gameStates = ArrayList<GameState>();
+
+        return gameStates;
     }
 }
