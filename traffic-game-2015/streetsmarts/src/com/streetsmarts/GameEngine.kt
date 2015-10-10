@@ -37,7 +37,12 @@ class GameEngine {
         );
 
         var grid = Grid(cells);
-        var sources = emptyArray<Source>();
+
+        var cars = ArrayList<Car>();
+        for(i in 1..5) {
+            cars.add(Car("red", Direction.E, Point(9, 4), Point(-1, -1)));
+        }
+        var sources = arrayOf(Source(Point(0, 4), cars));
         var level = Level(n, grid, sources);
         return level;
     }
@@ -83,8 +88,66 @@ class GameEngine {
         return carToPath
     }
 
+
+
+    var carsOnGrid : ArrayList<Car> = ArrayList<Car>();
+
+    fun pointBlocked(cars : List<Car>, pt : Point) : Boolean {
+        for(car in cars) {
+            if(pt.equals(car.point)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     fun tick(level : Level, carToPath : Map<Car, MutableList<Point>>) : GameState {
-        throw NotImplementedError();
+
+        // first move cras on grid
+        var carsCopy = ArrayList<Car>(carsOnGrid);
+        var moved = true;
+
+        // loop through cars until all moved or none can move
+        while(carsCopy.size() > 0 && moved) {
+            moved = false;
+
+            for(car in ArrayList<Car>(carsCopy)) {
+                // try to move this car to its next point
+                var pt = carToPath[car]?.get(0);
+                if(!pointBlocked(carsOnGrid, pt as Point)) {
+                    car.point = pt;
+                    moved = true;
+                    carsCopy.remove(car);
+                }
+
+                // check that you made it to your goal??
+                if(car.destination.equals(pt)) {
+                    carsOnGrid.remove(car);
+                }
+            }
+        }
+
+        // now enter new cars from sources
+        for(source in level.sources) {
+            if(!pointBlocked(carsOnGrid, source.point) && source.cars.size() > 0) {
+                var car = source.cars.remove(0);
+                if(carToPath.containsKey(car.destination)) {
+                    car.point = source.point;
+                    carsOnGrid.add(car);
+                }
+            }
+        }
+
+
+        var gameStateCars = ArrayList<Car>();
+        var gameStateLights = ArrayList<TrafficLight>();
+        for(car in carsOnGrid) {
+            var copyCar = Car(car.type, car.direction, car.destination, Point(car.point.x, car.point.y));
+            gameStateCars.add(copyCar);
+        }
+
+        var gameState = GameState(gameStateCars.toTypedArray(), gameStateLights.toTypedArray());
+        return gameState;
     }
 
     fun createCarRoute(source : Point, destination : Point, span : Map<Point, Point>) : List<Point> {
