@@ -7,9 +7,10 @@ class GameEngine {
     var carsOnGrid : HashMap<String, Car> = HashMap<String, Car>();
     var lightsOnGrid : Map<Point, TrafficLight> = HashMap();
 
+    var score : Score = Score(0, 0, 0);;
+
     @native
     fun getLevel(n : Int) : Level {
-        carsOnGrid.clear();
         var level : Level;
         if(n == 1) {
             level = Level1().get();
@@ -31,6 +32,12 @@ class GameEngine {
     @native
     fun runGame(level : Level) : List<GameState> {
         level.reset();
+
+        carsOnGrid.clear();
+        score.emissions = 0;
+        score.totalCars = carCount(level);
+        score.successCars = 0;
+
         var gameStates = ArrayList<GameState>();
 
         var carToPath = initialize(level);
@@ -76,7 +83,7 @@ class GameEngine {
     fun pointBlocked(cars : List<Car>, pt : Point) : Boolean {
 
         var resolver = moveResolver()
-        return resolver.pointBlocked(cars, pt)
+        return resolver.pointBlockedByCar(cars, pt)
     }
 
     fun getCarDirection(curDirection : Direction, prevPoint : Point, curPoint : Point, nextPoint : Point) : Direction {
@@ -152,6 +159,9 @@ class GameEngine {
 
 
     fun tick(level : Level, carToPath : Map<String, MutableList<Point>>) : GameState {
+        for(car in carsOnGrid.keySet()){
+            score.emissions += 10;
+        }
 
         //update traffic lights
         for(light in lightsOnGrid.values()){
@@ -198,6 +208,7 @@ class GameEngine {
 
                 } else {
                     println("Uh oh.. am I lost?");
+                    throw RuntimeException("bad state");
                 }
 
                 //println("Did I win? " + car.point);
@@ -206,6 +217,7 @@ class GameEngine {
                 if(car.destination.equals(car.point)) {
                     carsOnGrid.remove(car.id);
                     goalCars.add(car);
+                    score.successCars++;
                 }
             }
         }
@@ -218,13 +230,13 @@ class GameEngine {
                 //println("Hi! I'm " + car.type + " at (" + source.point.x + "," + source.point.y +
                 //        ") and trying to get to (" + car.destination.x + "," + car.destination.y + ")");
 
-                if(carToPath.containsKey(car.id)) {
+                if(carToPath.containsKey(car.id) && (carToPath.get(car.id) as List<Point>).size() > 0) {
                     //println("copy point");
                     car.point = source.point.copy();
                     //println("add car");
                     carsOnGrid.put(car.id, car);
                 } else {
-                    //println("No path!  Get out of here!");
+                    println("No path!  Get out of here!");
                 }
             }
         }
@@ -243,7 +255,7 @@ class GameEngine {
             gameStateCars.add(copyCar);
         }
 
-        var gameState = GameState(gameStateCars.toTypedArray(), lightsOnGrid);
+        var gameState = GameState(score.copy(), gameStateCars.toTypedArray(), lightsOnGrid);
 
         //println("GameState is " + gameState);
         return gameState;
@@ -264,12 +276,12 @@ class GameEngine {
                 path.add(nextPoint)
                 currentPoint = nextPoint
             }
+
+            // remove the source point (that is where the car comes out)
+            path.remove(path.size()-1);
         } else {
             println("No way to get from " + source + " to " + destination);
         }
-
-        // remove the source point (that is where the car comes out)
-        path.remove(path.size()-1);
 
         var reversePath = path.reversed();
 
