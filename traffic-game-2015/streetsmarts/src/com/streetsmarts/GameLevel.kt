@@ -5,6 +5,15 @@ open class GameLevel(n : Int) {
     fun grass() : GridCell {
         return cell("grass");
     }
+
+    fun r() : GridCell {
+        return cell("river");
+    }
+
+    fun b() : GridCell {
+        return cell("road_bridge");
+    }
+
     fun rd_ns() : GridCell {
         return cell("road_straight_NS");
     }

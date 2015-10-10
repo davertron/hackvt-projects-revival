@@ -6,7 +6,7 @@ class Level1 : GameLevel(1) {
 
     fun get() : Level {
         var cells = grid(
-                row(cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass")),
+                row(cell("river"), cell("river"), cell("river"), cell("river"), cell("river"), cell("river"), cell("river"), cell("river"), cell("river"), cell("river")),
                 row(cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass")),
                 row(cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass")),
                 row(cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass"), cell("grass")),

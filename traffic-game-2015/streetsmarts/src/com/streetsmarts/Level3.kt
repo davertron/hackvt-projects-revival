@@ -22,7 +22,7 @@ class Level3 : GameLevel(3) {
                 row(grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass()),
                 row(grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass()),
                 row(grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass()),
-                row(grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass()),
+                row(r(), r(), r(), b(), r(), r(), r(), r(), r(), r(), r(), r(), r(), b(), r(), r(), r(), r(), r(), r()),
                 row(grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass()),
                 row(grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass()),
                 row(grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), grass(), rd_ns(), grass(), grass(), grass(), grass(), grass(), grass())

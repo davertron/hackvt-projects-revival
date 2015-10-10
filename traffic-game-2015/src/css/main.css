@@ -3382,6 +3382,20 @@ body {
     z-index: 10;
 }
 
+.road_bridge {
+    background: url(../assets/isometriclandscape/PNG/landscapeTiles_bridge.png) no-repeat left 0px top 0px;
+    width: 133px;
+    height: 99px;
+
+}
+
+.river {
+    background: url(../assets/isometriclandscape/PNG/landscapeTiles_river.png) no-repeat left 0px top 0px;
+    width: 133px;
+    height: 99px;
+
+}
+
 .click-target {
     z-index: 999;
 }
