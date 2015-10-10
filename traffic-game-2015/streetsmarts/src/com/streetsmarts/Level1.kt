@@ -29,6 +29,7 @@ class Level1 : GameLevel(1) {
         }
         var sources = arrayOf(Source(Point(0, 4), cars));
         var level = Level(1, grid, sources, HashMap<Point, TrafficLight>());
+
         return level;
     }
 }

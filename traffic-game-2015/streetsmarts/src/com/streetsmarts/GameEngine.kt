@@ -10,11 +10,14 @@ class GameEngine {
     @native
     fun getLevel(n : Int) : Level {
         carsOnGrid.clear();
+        var level : Level;
         if(n == 1) {
-            return Level1().get();
+            level = Level1().get();
         } else {
-            return Level2().get();
+            level = Level2().get();
         }
+        level.backup();
+        return level;
     }
 
     fun carCount(level : Level) : Int {
@@ -27,6 +30,7 @@ class GameEngine {
 
     @native
     fun runGame(level : Level) : List<GameState> {
+        level.reset();
         var gameStates = ArrayList<GameState>();
 
         var carToPath = initialize(level);
