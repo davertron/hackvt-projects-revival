@@ -9,7 +9,7 @@ data class Level(var n : Int, var grid : Grid, var sources : Array<Source>, var 
         for(src in sources) {
             var carsBackup = ArrayList<Car>();
             for(car in src.cars) {
-                var carBackup = Car(car.id, car.type, car.direction, car.destination, Point(car.point.x, car.point.y));
+                var carBackup = Car(car.id, car.type, car.direction, car.destination, Point(car.point.x, car.point.y), car.delay);
                 carsBackup.add(carBackup);
             }
             var srcBackup = Source(src.point.copy(), carsBackup);
@@ -22,7 +22,7 @@ data class Level(var n : Int, var grid : Grid, var sources : Array<Source>, var 
         for(src in sourcesBackup) {
             var carsReset = ArrayList<Car>();
             for(car in src.cars) {
-                var carReset = Car(car.id, car.type, car.direction, car.destination, Point(car.point.x, car.point.y));
+                var carReset = Car(car.id, car.type, car.direction, car.destination, Point(car.point.x, car.point.y), car.delay);
                 carsReset.add(carReset);
             }
             var srcReset = Source(src.point.copy(), carsReset);

@@ -21,7 +21,11 @@ enum class LightRightOfWay {
 
 data class Score(var emissions : Int, var totalCars : Int, var successCars : Int);
 
-data class Car(var id : String, var type : String, var direction : Direction, var destination : Point, var point : Point);
+data class Car(var id : String, var type : String, var direction : Direction, var destination : Point, var point : Point, var delay : Int){
+    fun tick() {
+        delay--;
+    }
+}
 
 data class TrafficLight(var type : String, var rightOfWay: LightRightOfWay, var nsDurationTicks : Int, var ewDurationTicks : Int){
 
