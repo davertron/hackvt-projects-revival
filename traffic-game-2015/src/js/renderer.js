@@ -132,11 +132,11 @@ function drawCars(lastGameState, nextGameState, percentOfNextFrame) {
     }
 }
 
-function drawLights(gameState) {
+function drawLights(lights) {
     R.forEach(function(light) {
         var pixelCoords = centeredOnTile(tileCoordToPixelCoord(light.point.x, light.point.y));
         $board.append('<div class="item traffic-light-' + light.rightOfWay.name$ + '" style="left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px"></div>');
-    }, gameState.trafficLights);
+    }, lights);
 }
 
 function draw(lastGameState, nextGameState, percentOfNextFrame) {
@@ -147,7 +147,7 @@ function draw(lastGameState, nextGameState, percentOfNextFrame) {
     } else {
         clearBoard();
         drawBoardTiles();
-        //drawLights(level);
+        drawLights(level.lights);
     }
 }
 
@@ -239,7 +239,8 @@ function cloudSpawner() {
         var cloudId = (new Date()).getTime();
         var top = Math.random() * window.innerHeight;
         var scale = Math.random();
-        $('body').append('<div id="' + cloudId + '" class="cloud" style="position: absolute; top: ' + top + 'px; transform: scale(' + scale + ')"></div>');
+        var zIndex = Math.random() > 0.5 ? 1 : -1;
+        $('body').append('<div id="' + cloudId + '" class="cloud" style="position: absolute; z-index: ' + zIndex + '; top: ' + top + 'px; transform: scale(' + scale + ')"></div>');
         var cloud = document.getElementById(cloudId);
         TweenLite.fromTo(cloud, (Math.random() * 120) + 60, {left: '-200px'}, {left: window.innerWidth + 200 + 'px', onComplete: function() {
             $('#' + cloudId).remove();
