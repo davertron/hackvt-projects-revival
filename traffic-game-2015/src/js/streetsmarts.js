@@ -30,6 +30,7 @@
             return count;
           },
           runGame: function (level) {
+            var tmp$0;
             level.reset();
             this.carsOnGrid.clear();
             this.score.emissions = 0;
@@ -41,6 +42,13 @@
             while (this.carCount_s88cs0$(level) > 0) {
               gameStates.add_za3rmp$(this.tick_conqti$(level, carToPath));
             }
+            var lights = new Kotlin.ArrayList();
+            tmp$0 = this.lightsOnGrid.entrySet().iterator();
+            while (tmp$0.hasNext()) {
+              var entry = tmp$0.next();
+              lights.add_za3rmp$(new _.com.streetsmarts.TrafficLightState(Kotlin.modules['stdlib'].kotlin.get_key_mxmdx1$(entry), Kotlin.modules['stdlib'].kotlin.get_value_mxmdx1$(entry).rightOfWay));
+            }
+            gameStates.add_za3rmp$(new _.com.streetsmarts.GameState(this.score, Kotlin.copyToArray(new Kotlin.ArrayList()), Kotlin.copyToArray(lights)));
             return gameStates;
           },
           initializeLights: function (level) {
@@ -143,7 +151,7 @@
             tmp$4 = this.carsOnGrid.keySet().iterator();
             while (tmp$4.hasNext()) {
               var car_0 = tmp$4.next();
-              this.score.emissions = this.score.emissions + 10;
+              this.score.emissions = this.score.emissions + 5;
             }
             tmp$5 = this.lightsOnGrid.iterator();
             while (tmp$5.hasNext()) {
@@ -925,6 +933,21 @@
             result = result * 31 + Kotlin.hashCode(this.x) | 0;
             result = result * 31 + Kotlin.hashCode(this.y) | 0;
             return result;
+          }
+        }),
+        Test: Kotlin.createClass(null, null, /** @lends _.com.streetsmarts.Test.prototype */ {
+          test: function () {
+            var tmp$0;
+            var engine = new _.com.streetsmarts.GameEngine();
+            var level = engine.getLevel(2);
+            tmp$0 = engine.runGame(level).iterator();
+            while (tmp$0.hasNext()) {
+              var state = tmp$0.next();
+              console.log(state);
+            }
+          },
+          main_kand9s$: function (args) {
+            Kotlin.println('Hello World!');
           }
         })
       })

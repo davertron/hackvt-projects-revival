@@ -50,6 +50,12 @@ class GameEngine {
             //println("after tick");
         }
 
+        var lights = ArrayList<TrafficLightState>()
+        for(entry in lightsOnGrid.entrySet()){
+            lights.add(TrafficLightState(entry.key, entry.value.rightOfWay))
+        }
+        gameStates.add(GameState(score, ArrayList<Car>().toTypedArray(), lights.toTypedArray()));
+
         return gameStates;
     }
 
@@ -171,7 +177,7 @@ class GameEngine {
             }
         }
         for(car in carsOnGrid.keySet()){
-            score.emissions += 10;
+            score.emissions += 5;
         }
 
         //update traffic lights
