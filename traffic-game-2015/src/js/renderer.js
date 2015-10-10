@@ -99,7 +99,7 @@ function getCarDirection(carDirection) {
 function drawCars(lastGameState, nextGameState, percentOfNextFrame) {
     for (var i = 0; i < lastGameState.cars.length; i++) {
         var carLastFrame = lastGameState.cars[i];
-        var carNextFrame = nextGameState.cars[i];
+        var carNextFrame = R.find(R.propEq('id', carLastFrame.id), nextGameState.cars);
 
         if (carNextFrame) {
             var lastPixelCoords = centeredOnTile(tileCoordToPixelCoord(carLastFrame.point.x, carLastFrame.point.y));
