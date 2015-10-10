@@ -10,6 +10,7 @@ var GRID_SIZE = cells.length;
 var MIDDLE = Math.floor(GRID_SIZE / 2);
 
 var $board = $('.board');
+var $tileMask = $('.tile-hover-mask');
 
 function tileCoordToPixelCoord(x, y) {
     var xShift = (y * -TILE_WIDTH) + CANVAS_WIDTH / 2;
@@ -40,6 +41,11 @@ function drawBoardTiles() {
             $board.append('<div id="' + x + '-' + y + '" class="tile ' + cells[y][x].type + '" style="left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px"><div class="click-target" style="position: relative; left: 40px; top: 16px; height: 40px; width: 50px"></div></div>');
         }
     }
+
+    $('.click-target').hover(function() {
+        var $parent = $(this).parent();
+        $tileMask.css({left: $parent.offset().left - 32 + 'px', top: $parent.offset().top - 25 + 'px'});
+    });
 }
 
 var items = [
@@ -47,14 +53,6 @@ var items = [
     {type: 'tall-tree', coords: [5, 5]},
     {type: 'tall-tree', coords: [6, 5]}
 ];
-
-var carCoords = [0, 4];
-function updateCarCoords() {
-    carCoords[0] += 1;
-    if (carCoords[0] >= GRID_SIZE) {
-        carCoords[0] = 0;
-    }
-}
 
 function drawItems() {
     for (var i = 0; i < items.length; i++) {
@@ -73,7 +71,6 @@ function draw() {
     clearBoard();
     drawBoardTiles();
     drawItems();
-    updateCarCoords();
 
     //setTimeout(draw, 500);
 }
