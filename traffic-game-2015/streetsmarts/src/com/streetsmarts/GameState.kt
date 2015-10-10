@@ -1,14 +1,12 @@
 package com.streetsmarts
 
-data class GameState(var score : Score, var cars : Array<Car>, var trafficLights : Array<TrafficLightState>) {
+data class GameState(var score : Score, var cars : Array<Car>, var trafficLights : Array<TrafficLight>) {
 
     fun toString(level : Level) : String {
         var s = "";
         return s;
     }
 }
-
-class TrafficLightState(var point :Point, var rightOfWay: LightRightOfWay);
 
 
 enum class Direction {
@@ -27,7 +25,7 @@ data class Car(var id : String, var type : String, var direction : Direction, va
     }
 }
 
-data class TrafficLight(var type : String, var rightOfWay: LightRightOfWay, var nsDurationTicks : Int, var ewDurationTicks : Int){
+data class TrafficLight(var type : String, var rightOfWay: LightRightOfWay, var point : Point, var nsDurationTicks : Int, var ewDurationTicks : Int){
 
     var currentTick = 0;
     fun tick(){

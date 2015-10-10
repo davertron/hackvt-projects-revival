@@ -1,5 +1,7 @@
 package com.streetsmarts
 
+import java.util.*
+
 /**
  * Created by ddcbenc on 10/10/15.
  */
@@ -21,14 +23,24 @@ class MoveResolver {
         return false;
     }
 
-    fun pointBlockedByTrafficlight(car : Car?, lights : Map<Point, TrafficLight>, pt: Point): Boolean {
+    private fun findLightByPoint(lights: ArrayList<TrafficLight>, pt: Point): TrafficLight? {
+        for(light in lights){
+            if(light.point == pt){
+                return light;
+            }
+        }
+
+        return null;
+    }
+
+    fun pointBlockedByTrafficlight(car : Car?, lights : ArrayList<TrafficLight>, pt: Point): Boolean {
 
         //Hack: checking for a car to enter the grid, we don't have a car yet
         if(car == null){
             return false;
         }
 
-        var light = lights[pt];
+        var light = findLightByPoint(lights, pt);
         if(light == null){
             return false;
         }
@@ -48,6 +60,4 @@ class MoveResolver {
     fun pointBlockByStopSign(cars: List<Car>, pt: Point): Boolean {
         return false;
     }
-
-
 }

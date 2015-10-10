@@ -28,7 +28,7 @@ class Level1 : GameLevel(1) {
             cars.add(Car("red" + i, "red", Direction.E, Point(9, 4), Point(-1, -1), 0));
         }
         var sources = arrayOf(Source(Point(0, 4), cars));
-        var level = Level(1, grid, sources, HashMap<Point, TrafficLight>());
+        var level = Level(1, grid, sources, emptyArray());
 
         return level;
     }

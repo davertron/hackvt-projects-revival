@@ -5,7 +5,7 @@ import java.util.*
 class GameEngine {
 
     var carsOnGrid : HashMap<String, Car> = HashMap<String, Car>();
-    var lightsOnGrid : Map<Point, TrafficLight> = HashMap();
+    var lightsOnGrid : ArrayList<TrafficLight> = ArrayList();
 
     var score : Score = Score(0, 0, 0);;
 
@@ -53,8 +53,11 @@ class GameEngine {
         return gameStates;
     }
 
-    private fun initializeLights(level: Level): Map<Point, TrafficLight> {
-        return level.lights;
+    private fun initializeLights(level: Level): ArrayList<TrafficLight> {
+
+        var lights = ArrayList<TrafficLight>(level.lights.asList());
+
+        return lights;
     }
 
     fun initialize(level : Level) : Map<String, MutableList<Point>> {
@@ -172,7 +175,7 @@ class GameEngine {
         }
 
         //update traffic lights
-        for(light in lightsOnGrid.values()){
+        for(light in lightsOnGrid){
             light.tick()
         }
 
@@ -264,12 +267,7 @@ class GameEngine {
             gameStateCars.add(copyCar);
         }
 
-        var lights = ArrayList<TrafficLightState>()
-        for(entry in lightsOnGrid.entrySet()){
-            lights.add(TrafficLightState(entry.key, entry.value.rightOfWay))
-        }
-
-        var gameState = GameState(score.copy(), gameStateCars.toTypedArray(), lights.toTypedArray());
+        var gameState = GameState(score.copy(), gameStateCars.toTypedArray(), lightsOnGrid.toTypedArray());
 
         //println("GameState is " + gameState);
         return gameState;

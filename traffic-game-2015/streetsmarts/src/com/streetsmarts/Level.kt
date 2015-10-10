@@ -2,7 +2,7 @@ package com.streetsmarts
 
 import java.util.*
 
-data class Level(var n : Int, var grid : Grid, var sources : Array<Source>, var lights : Map<Point, TrafficLight>) {
+data class Level(var n : Int, var grid : Grid, var sources : Array<Source>, var lights : Array<TrafficLight>) {
     var sourcesBackup : ArrayList<Source> = ArrayList<Source>();
 
     fun backup() {
