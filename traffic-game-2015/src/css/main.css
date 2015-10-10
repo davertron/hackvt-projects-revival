@@ -2,6 +2,20 @@ body {
     background-color: #A7E7FF;
 }
 
+.hidden {
+    display: none;
+}
+
+#title {
+    color: white;
+    font-family: 'Sigmar One', cursive;
+    font-size: 32px;
+}
+
+#title sup {
+    font-size: 12px;
+}
+
 .board {
     width: 1200px;
     margin: auto;
@@ -3415,8 +3429,12 @@ body {
     font-size: 20px;
 }
 
-.mode-button {
+.game-controls {
     position: fixed;
+    top: 100px;
+}
+
+.mode-button {
     top: 10px;
     left: 10px;
     cursor: pointer;
@@ -3448,8 +3466,7 @@ body {
 }
 
 #level-select {
-    position: fixed;
-    top: 80px;
+    margin-top: 12px;
 }
 
 .traffic-light-EW {
