@@ -166,22 +166,24 @@ function updateScores(gameState) {
 
 var runStart;
 function run() {
-    if (!runStart) {
-        gameStates = ge.runGame(level).array;
-        runStart = (new Date()).getTime();
-    }
-    var now = (new Date()).getTime();
+    if (MODE === 'running') {
+        if (!runStart) {
+            gameStates = ge.runGame(level).array;
+            runStart = (new Date()).getTime();
+        }
+        var now = (new Date()).getTime();
 
-    var secondsIn = (now - runStart) / 1000;
-    var lastFrameIndex = Math.floor(secondsIn);
-    if (lastFrameIndex < gameStates.length - 1) {
-        var lastGameState = gameStates[lastFrameIndex];
-        var nextGameState = gameStates[lastFrameIndex + 1];
-        updateScores(lastGameState);
-        draw(lastGameState, nextGameState, secondsIn - lastFrameIndex);
-        requestAnimationFrame(run);
-    } else {
-        setMode('done');
+        var secondsIn = (now - runStart) / 1000;
+        var lastFrameIndex = Math.floor(secondsIn);
+        if (lastFrameIndex < gameStates.length - 1) {
+            var lastGameState = gameStates[lastFrameIndex];
+            var nextGameState = gameStates[lastFrameIndex + 1];
+            updateScores(lastGameState);
+            draw(lastGameState, nextGameState, secondsIn - lastFrameIndex);
+            requestAnimationFrame(run);
+        } else {
+            setMode('done');
+        }
     }
 }
 
@@ -192,17 +194,17 @@ function setMode(mode) {
         $scores.hide();
         $playButton.show();
         $levelSelect.show();
-        $retryButton.hide();
+        $retryButton.addClass('hidden');
         $editorTiles.show();
     } else if (MODE === 'running') {
         $scores.show();
         $playButton.hide();
         $levelSelect.hide();
-        $retryButton.hide();
+        $retryButton.removeClass('hidden');
         $editorTiles.hide();
     } else {
         runStart = null;
-        $retryButton.show();
+        $retryButton.removeClass('hidden');
     }
 }
 
@@ -242,6 +244,8 @@ $playButton.click(function() {
 });
 
 $retryButton.click(function() {
+    gameStates = null;
+    runStart = null;
     draw();
     setMode('editing');
 });
