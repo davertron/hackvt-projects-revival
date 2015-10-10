@@ -129,7 +129,7 @@
             }
           },
           tick_conqti$: function (level, carToPath) {
-            var tmp$0, tmp$1, tmp$2, tmp$3, tmp$4, tmp$5, tmp$6, tmp$7, tmp$8, tmp$9, tmp$10, tmp$11, tmp$12, tmp$13, tmp$14, tmp$15, tmp$16, tmp$17, tmp$18, tmp$19, tmp$20, tmp$21, tmp$22;
+            var tmp$0, tmp$1, tmp$2, tmp$3, tmp$4, tmp$5, tmp$6, tmp$7, tmp$8, tmp$9, tmp$10, tmp$11, tmp$12, tmp$13, tmp$14, tmp$15, tmp$16, tmp$17, tmp$18, tmp$19, tmp$20, tmp$21, tmp$22, tmp$23;
             tmp$0 = level.sources, tmp$1 = tmp$0.length;
             for (var tmp$2 = 0; tmp$2 !== tmp$1; ++tmp$2) {
               var source = tmp$0[tmp$2];
@@ -211,7 +211,13 @@
               var copyCar_0 = new _.com.streetsmarts.Car(car_4.id, car_4.type, car_4.direction, car_4.destination, new _.com.streetsmarts.Point(car_4.point.x, car_4.point.y), car_4.delay);
               gameStateCars.add_za3rmp$(copyCar_0);
             }
-            var gameState = new _.com.streetsmarts.GameState(this.score.copy_qt1dr2$(), Kotlin.copyToArray(gameStateCars), this.lightsOnGrid);
+            var lights = new Kotlin.ArrayList();
+            tmp$23 = this.lightsOnGrid.entrySet().iterator();
+            while (tmp$23.hasNext()) {
+              var entry = tmp$23.next();
+              lights.add_za3rmp$(new _.com.streetsmarts.TrafficLightState(Kotlin.modules['stdlib'].kotlin.get_key_mxmdx1$(entry), Kotlin.modules['stdlib'].kotlin.get_value_mxmdx1$(entry).rightOfWay));
+            }
+            var gameState = new _.com.streetsmarts.GameState(this.score.copy_qt1dr2$(), Kotlin.copyToArray(gameStateCars), Kotlin.copyToArray(lights));
             return gameState;
           },
           createCarRoute_91swgr$: function (source, destination, span) {
@@ -328,7 +334,7 @@
           component3: function () {
             return this.trafficLights;
           },
-          copy_963goy$: function (score, cars, trafficLights) {
+          copy_rirsau$: function (score, cars, trafficLights) {
             return new _.com.streetsmarts.GameState(score === void 0 ? this.score : score, cars === void 0 ? this.cars : cars, trafficLights === void 0 ? this.trafficLights : trafficLights);
           },
           toString: function () {
@@ -344,6 +350,10 @@
           equals_za3rmp$: function (other) {
             return this === other || (other !== null && (typeof other === 'object' && (Object.getPrototypeOf(this) === Object.getPrototypeOf(other) && (Kotlin.equals(this.score, other.score) && Kotlin.equals(this.cars, other.cars) && Kotlin.equals(this.trafficLights, other.trafficLights)))));
           }
+        }),
+        TrafficLightState: Kotlin.createClass(null, function (point, rightOfWay) {
+          this.point = point;
+          this.rightOfWay = rightOfWay;
         }),
         Direction: Kotlin.createEnumClass(function () {
           return [Kotlin.Enum];
@@ -361,14 +371,14 @@
             SW: new _.com.streetsmarts.Direction()
           };
         }),
-        Lights: Kotlin.createEnumClass(function () {
+        LightRightOfWay: Kotlin.createEnumClass(function () {
           return [Kotlin.Enum];
         }, function $fun() {
           $fun.baseInitializer.call(this);
         }, function () {
           return {
-            NS: new _.com.streetsmarts.Lights(),
-            EW: new _.com.streetsmarts.Lights()
+            NS: new _.com.streetsmarts.LightRightOfWay(),
+            EW: new _.com.streetsmarts.LightRightOfWay()
           };
         }),
         Score: Kotlin.createClass(null, function (emissions, totalCars, successCars) {
@@ -451,24 +461,24 @@
             return this === other || (other !== null && (typeof other === 'object' && (Object.getPrototypeOf(this) === Object.getPrototypeOf(other) && (Kotlin.equals(this.id, other.id) && Kotlin.equals(this.type, other.type) && Kotlin.equals(this.direction, other.direction) && Kotlin.equals(this.destination, other.destination) && Kotlin.equals(this.point, other.point) && Kotlin.equals(this.delay, other.delay)))));
           }
         }),
-        TrafficLight: Kotlin.createClass(null, function (type, lights, nsDurationTicks, ewDurationTicks) {
+        TrafficLight: Kotlin.createClass(null, function (type, rightOfWay, nsDurationTicks, ewDurationTicks) {
           this.type = type;
-          this.lights = lights;
+          this.rightOfWay = rightOfWay;
           this.nsDurationTicks = nsDurationTicks;
           this.ewDurationTicks = ewDurationTicks;
           this.currentTick = 0;
         }, /** @lends _.com.streetsmarts.TrafficLight.prototype */ {
           tick: function () {
             this.currentTick++;
-            if (this.lights === _.com.streetsmarts.Lights.object.NS) {
+            if (this.rightOfWay === _.com.streetsmarts.LightRightOfWay.object.NS) {
               if (this.currentTick > this.nsDurationTicks) {
-                this.lights = _.com.streetsmarts.Lights.object.EW;
+                this.rightOfWay = _.com.streetsmarts.LightRightOfWay.object.EW;
                 this.currentTick = 0;
               }
             }
              else {
               if (this.currentTick > this.ewDurationTicks) {
-                this.lights = _.com.streetsmarts.Lights.object.NS;
+                this.rightOfWay = _.com.streetsmarts.LightRightOfWay.object.NS;
                 this.currentTick = 0;
               }
             }
@@ -477,7 +487,7 @@
             return this.type;
           },
           component2: function () {
-            return this.lights;
+            return this.rightOfWay;
           },
           component3: function () {
             return this.nsDurationTicks;
@@ -485,22 +495,22 @@
           component4: function () {
             return this.ewDurationTicks;
           },
-          copy_u39tlp$: function (type, lights, nsDurationTicks, ewDurationTicks) {
-            return new _.com.streetsmarts.TrafficLight(type === void 0 ? this.type : type, lights === void 0 ? this.lights : lights, nsDurationTicks === void 0 ? this.nsDurationTicks : nsDurationTicks, ewDurationTicks === void 0 ? this.ewDurationTicks : ewDurationTicks);
+          copy_15sxmc$: function (type, rightOfWay, nsDurationTicks, ewDurationTicks) {
+            return new _.com.streetsmarts.TrafficLight(type === void 0 ? this.type : type, rightOfWay === void 0 ? this.rightOfWay : rightOfWay, nsDurationTicks === void 0 ? this.nsDurationTicks : nsDurationTicks, ewDurationTicks === void 0 ? this.ewDurationTicks : ewDurationTicks);
           },
           toString: function () {
-            return 'TrafficLight(type=' + Kotlin.toString(this.type) + (', lights=' + Kotlin.toString(this.lights)) + (', nsDurationTicks=' + Kotlin.toString(this.nsDurationTicks)) + (', ewDurationTicks=' + Kotlin.toString(this.ewDurationTicks)) + ')';
+            return 'TrafficLight(type=' + Kotlin.toString(this.type) + (', rightOfWay=' + Kotlin.toString(this.rightOfWay)) + (', nsDurationTicks=' + Kotlin.toString(this.nsDurationTicks)) + (', ewDurationTicks=' + Kotlin.toString(this.ewDurationTicks)) + ')';
           },
           hashCode: function () {
             var result = 0;
             result = result * 31 + Kotlin.hashCode(this.type) | 0;
-            result = result * 31 + Kotlin.hashCode(this.lights) | 0;
+            result = result * 31 + Kotlin.hashCode(this.rightOfWay) | 0;
             result = result * 31 + Kotlin.hashCode(this.nsDurationTicks) | 0;
             result = result * 31 + Kotlin.hashCode(this.ewDurationTicks) | 0;
             return result;
           },
           equals_za3rmp$: function (other) {
-            return this === other || (other !== null && (typeof other === 'object' && (Object.getPrototypeOf(this) === Object.getPrototypeOf(other) && (Kotlin.equals(this.type, other.type) && Kotlin.equals(this.lights, other.lights) && Kotlin.equals(this.nsDurationTicks, other.nsDurationTicks) && Kotlin.equals(this.ewDurationTicks, other.ewDurationTicks)))));
+            return this === other || (other !== null && (typeof other === 'object' && (Object.getPrototypeOf(this) === Object.getPrototypeOf(other) && (Kotlin.equals(this.type, other.type) && Kotlin.equals(this.rightOfWay, other.rightOfWay) && Kotlin.equals(this.nsDurationTicks, other.nsDurationTicks) && Kotlin.equals(this.ewDurationTicks, other.ewDurationTicks)))));
           }
         }),
         Graph: Kotlin.createClass(null, function () {
@@ -834,7 +844,7 @@
             var sourceA = new _.com.streetsmarts.Source(new _.com.streetsmarts.Point(0, 6), Kotlin.modules['stdlib'].kotlin.toArrayList_eg9ybj$([carA1, carA2, carA3]));
             var sourceB = new _.com.streetsmarts.Source(new _.com.streetsmarts.Point(3, 9), Kotlin.modules['stdlib'].kotlin.toArrayList_eg9ybj$([carB1, carB2, carB3, carB4, carB5]));
             var sources = [sourceA, sourceB];
-            var light1 = new _.com.streetsmarts.TrafficLight('', _.com.streetsmarts.Lights.object.EW, 10, 10);
+            var light1 = new _.com.streetsmarts.TrafficLight('', _.com.streetsmarts.LightRightOfWay.object.EW, 10, 10);
             var lights = new Kotlin.ComplexHashMap();
             lights.put_wn2jw4$(new _.com.streetsmarts.Point(5, 5), light1);
             var level = new _.com.streetsmarts.Level(2, grid, sources, lights);
@@ -864,10 +874,10 @@
             if (light == null) {
               return false;
             }
-            if (light.lights === _.com.streetsmarts.Lights.object.EW && pt.y === car.point.y) {
+            if (light.rightOfWay === _.com.streetsmarts.LightRightOfWay.object.EW && pt.y === car.point.y) {
               return true;
             }
-            if (light.lights === _.com.streetsmarts.Lights.object.NS && pt.x === car.point.x) {
+            if (light.rightOfWay === _.com.streetsmarts.LightRightOfWay.object.NS && pt.x === car.point.x) {
               return true;
             }
             return false;
@@ -909,21 +919,6 @@
             result = result * 31 + Kotlin.hashCode(this.x) | 0;
             result = result * 31 + Kotlin.hashCode(this.y) | 0;
             return result;
-          }
-        }),
-        Test: Kotlin.createClass(null, null, /** @lends _.com.streetsmarts.Test.prototype */ {
-          test: function () {
-            var tmp$0;
-            var engine = new _.com.streetsmarts.GameEngine();
-            var level = engine.getLevel(2);
-            tmp$0 = engine.runGame(level).iterator();
-            while (tmp$0.hasNext()) {
-              var state = tmp$0.next();
-              console.log(state);
-            }
-          },
-          main_kand9s$: function (args) {
-            Kotlin.println('Hello World!');
           }
         })
       })
