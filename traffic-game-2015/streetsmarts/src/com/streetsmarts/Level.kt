@@ -2,7 +2,7 @@ package com.streetsmarts
 
 import java.util.*
 
-data class Level(var n : Int, var grid : Grid, var sources : Array<Source>);
+data class Level(var n : Int, var grid : Grid, var sources : Array<Source>, var lights : Map<Point, TrafficLight>);
 
 data class Grid(var cells : Array<Array<GridCell>>);
 

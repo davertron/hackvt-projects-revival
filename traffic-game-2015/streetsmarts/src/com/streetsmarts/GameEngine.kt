@@ -6,47 +6,13 @@ class GameEngine {
 
     var carsOnGrid : HashMap<String, Car> = HashMap<String, Car>();
 
-    fun cell(s : String) : GridCell {
-        return GridCell(s);
-    }
-
-    fun row(vararg vr : GridCell) : Array<GridCell> {
-        val r = Array<GridCell>(vr.size(), {i -> vr.get(i)})
-        return r;
-    }
-
-    fun grid(vararg vg : Array<GridCell>) : Array<Array<GridCell>> {
-        val g = Array<Array<GridCell>>(vg.size(), {i -> vg.get(i)})
-        return g;
-    }
-
     @native
     fun getLevel(n : Int) : Level {
-        var cells = grid(
-                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
-                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
-                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
-                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
-                row(
-                        cell("road_straight_EW"),cell("road_straight_EW"),cell("road_straight_EW"),cell("road_straight_EW"),cell("road_straight_EW"),
-                        cell("road_straight_EW"),cell("road_straight_EW"),cell("road_straight_EW"),cell("road_straight_EW"),cell("road_straight_EW")
-                ),
-                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
-                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
-                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
-                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass")),
-                row(cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"),cell("grass"))
-        );
-
-        var grid = Grid(cells);
-
-        var cars = ArrayList<Car>();
-        for(i in 1..5) {
-            cars.add(Car("red" + i, "red", Direction.E, Point(9, 4), Point(-1, -1)));
+        if(n == 1) {
+            return Level1().get();
+        } else {
+            return Level2().get();
         }
-        var sources = arrayOf(Source(Point(0, 4), cars));
-        var level = Level(n, grid, sources);
-        return level;
     }
 
     fun carCount(level : Level) : Int {
