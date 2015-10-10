@@ -29,7 +29,12 @@ body {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -481px;
     width: 19;
     height: 27;
-	/*<SubTexture name="ambulance_N.png" x="812" y="481" width="19" height="27"/>*/
+}
+
+.ambulance-se {
+    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -37px top -151px;
+    width: 35px;
+    height: 35px;
 }
 
 .grass {

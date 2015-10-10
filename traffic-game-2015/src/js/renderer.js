@@ -38,16 +38,26 @@ function drawBoardTiles() {
     }
 }
 
+var carCoords = [0, 4];
+
+function updateCarCoords() {
+    carCoords[0] += 1;
+    if (carCoords[0] >= GRID_SIZE) {
+        carCoords[0] = 0;
+    }
+}
+
 function drawItems() {
     var carDiv = document.createElement('div');
-    var carPixelCoords = centeredOnTile(tileCoordToPixelCoord(MIDDLE, MIDDLE));
-    carDiv.className = 'tile ambulance-ne';
+    var carPixelCoords = centeredOnTile(tileCoordToPixelCoord(carCoords[0], carCoords[1]));
+    carDiv.className = 'tile ambulance-se';
     carDiv.setAttribute('style', 'left: ' + carPixelCoords[0] + 'px; top: ' + carPixelCoords[1] + 'px');
     board.appendChild(carDiv);
 }
 
 function draw() {
     clearBoard();
+    updateCarCoords();
     drawBoardTiles();
     drawItems();
 
