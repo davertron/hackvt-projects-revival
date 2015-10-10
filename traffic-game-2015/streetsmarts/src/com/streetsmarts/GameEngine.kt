@@ -63,9 +63,9 @@ class GameEngine {
 
         var carToPath = initialize(level);
         while(carCount(level) > 0) {
-            println("before tick");
+            //println("before tick");
             gameStates.add(tick(level, carToPath));
-            println("after tick");
+            //println("after tick");
         }
 
         return gameStates;
@@ -85,7 +85,7 @@ class GameEngine {
             for(car in source.cars){
 
                 var path = ArrayList<Point>(createCarRoute(source.point, car.destination, shortestpathAllNodes));
-                println("Assigning path of size " + path.size() + " to car " + car.type);
+                //println("Assigning path of size " + path.size() + " to car " + car.type);
                 carToPath[car.id] = path;
             }
         }
@@ -97,12 +97,82 @@ class GameEngine {
     fun pointBlocked(cars : List<Car>, pt : Point) : Boolean {
         for(car in cars) {
             if(pt.equals(car.point)) {
-                println("Point (" + pt.x + "," + pt.y + ") is blocked!");
+                //println("Point (" + pt.x + "," + pt.y + ") is blocked!");
                 return true;
             }
         }
-        println("Point (" + pt.x + "," + pt.y + ") is clear!");
+        //println("Point (" + pt.x + "," + pt.y + ") is clear!");
         return false;
+    }
+
+    fun getCarDirection(curDirection : Direction, prevPoint : Point, curPoint : Point, nextPoint : Point) : Direction {
+        if(curPoint.x > prevPoint.x) {
+            // heading EAST
+            if(nextPoint.x > curPoint.x) {
+                return Direction.E;
+            }
+            else if(nextPoint.y > curPoint.y) {
+                return Direction.SE;
+            }
+            else if(nextPoint.y < curPoint.y) {
+                return Direction.NE;
+            }
+            else {
+                return curDirection;
+            }
+        }
+
+        else if(curPoint.x < prevPoint.x) {
+            // heading WEST
+            if(nextPoint.x < curPoint.x) {
+                return Direction.W;
+            }
+            else if(nextPoint.y > curPoint.y) {
+                return Direction.SW;
+            }
+            else if(nextPoint.y < curPoint.y) {
+                return Direction.NW;
+            }
+            else {
+                return curDirection;
+            }
+        }
+
+        else if(curPoint.y > prevPoint.y) {
+            // heading SOUTH
+            if(nextPoint.y > curPoint.y) {
+                return Direction.S;
+            }
+            else if(nextPoint.x > curPoint.x) {
+                return Direction.SE;
+            }
+            else if(nextPoint.x < curPoint.x) {
+                return Direction.SW;
+            }
+            else {
+                return curDirection;
+            }
+        }
+
+        else if(curPoint.y < prevPoint.y) {
+            // heading NORTH
+            if(nextPoint.y < curPoint.y) {
+                return Direction.N;
+            }
+            else if(nextPoint.x > curPoint.x) {
+                return Direction.NE;
+            }
+            else if(nextPoint.x < curPoint.x) {
+                return Direction.NW;
+            }
+            else {
+                return curDirection;
+            }
+        }
+
+        else {
+            return curDirection;
+        }
     }
 
     fun tick(level : Level, carToPath : Map<String, MutableList<Point>>) : GameState {
@@ -112,7 +182,7 @@ class GameEngine {
         var moved = true;
 
         // loop through cars until all moved or none can move
-        println("Move");
+        //println("Move");
         while(carsCopy.size() > 0 && moved) {
             moved = false;
 
@@ -124,32 +194,31 @@ class GameEngine {
                 if((carToPath[car.id] as List<Point>).size() > 0) {
                     var pt = carToPath[car.id]?.get(0) as Point;
 
-                    println("Me again! I'm " + car.type + " at " + car.point + " and I'm trying to get to " + pt);
-                    println("My final destination is " + car.destination);
-
-                    // shouldn't be here, but check just in case
-                    if (car.destination.equals(car.point)) {
-                        println("Wha???");
-                        carsOnGrid.remove(car.id);
-                    }
-
-                    if (pt.equals(car.point)) {
-                        println("I'm already here??");
-                        carToPath[car.id]?.remove(0);
-                    }
+                    //println("Me again! I'm " + car.type + " at " + car.point + " and I'm trying to get to " + pt);
+                    //println("My final destination is " + car.destination);
 
                     if (!pointBlocked(carsOnGrid.values().toArrayList(), pt)) {
-                        println("I'm in!");
+
+                        var prevPt = car.point.copy();
+
+                        //println("I'm in!");
                         car.point = pt.copy();
                         moved = true;
                         carsCopy.remove(car);
                         carToPath[car.id]?.remove(0);
+
+                        var nextPt = car.point;
+                        if((carToPath[car.id] as List<Point>).size() > 0) {
+                            nextPt = carToPath[car.id]?.get(0) as Point;
+                        }
+                        car.direction = getCarDirection(car.direction,prevPt, car.point, nextPt);
                     }
+
                 } else {
                     println("Uh oh.. am I lost?");
                 }
 
-                println("Did I win? " + car.point);
+                //println("Did I win? " + car.point);
 
                 // check that you made it to your goal??
                 if(car.destination.equals(car.point)) {
@@ -163,21 +232,21 @@ class GameEngine {
             if(!pointBlocked(carsOnGrid.values().toArrayList(), source.point) && source.cars.size() > 0) {
                 var car = source.cars.remove(0);
 
-                println("Hi! I'm " + car.type + " at (" + source.point.x + "," + source.point.y +
-                        ") and trying to get to (" + car.destination.x + "," + car.destination.y + ")");
+                //println("Hi! I'm " + car.type + " at (" + source.point.x + "," + source.point.y +
+                //        ") and trying to get to (" + car.destination.x + "," + car.destination.y + ")");
 
                 if(carToPath.containsKey(car.id)) {
-                    println("copy point");
+                    //println("copy point");
                     car.point = source.point.copy();
-                    println("add car");
+                    //println("add car");
                     carsOnGrid.put(car.id, car);
                 } else {
-                    println("No path!  Get out of here!");
+                    //println("No path!  Get out of here!");
                 }
             }
         }
 
-        println("Return state");
+        //println("Return state");
 
         var gameStateCars = ArrayList<Car>();
         var gameStateLights = ArrayList<TrafficLight>();
@@ -188,7 +257,7 @@ class GameEngine {
 
         var gameState = GameState(gameStateCars.toTypedArray(), gameStateLights.toTypedArray());
 
-        println("GameState is " + gameState);
+        //println("GameState is " + gameState);
         return gameState;
     }
 
@@ -199,10 +268,10 @@ class GameEngine {
         println("Look for path from " + source + " to " + destination);
         if(span.containsKey(destination)){
             path.add(destination);
-            
+
             var currentPoint = destination
             while(!currentPoint.equals(source)){
-                println("Is " + currentPoint + " equal to " + source + "?");
+                //println("Is " + currentPoint + " equal to " + source + "?");
                 var nextPoint = span[currentPoint] as Point
                 path.add(nextPoint)
                 currentPoint = nextPoint
@@ -211,8 +280,12 @@ class GameEngine {
             println("No way to get from " + source + " to " + destination);
         }
 
+        // remove the source point (that is where the car comes out)
+        path.remove(path.size()-1);
+
         var reversePath = path.reversed();
-        println("Returning path of size " + reversePath.size());
+
+        //println("Returning path of size " + reversePath.size());
         return reversePath;
     }
 

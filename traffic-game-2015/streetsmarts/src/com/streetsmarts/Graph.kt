@@ -8,7 +8,6 @@ class Graph {
     constructor(grid : Grid) {
         for(y in 0..grid.cells.size()-1) {
             for(x in 0..grid.cells.get(y).size()-1) {
-                println("" + x + "," + y);
                 var row = y;
                 var col = x;
 
@@ -19,21 +18,21 @@ class Graph {
                 }
 
                 // this assumes 2 way roads only
-                println(c.type);
+                //println(c.type);
                 if(c.type.contains("N") && y > 0 && grid.cells[row-1][col].type.contains("S")) {
-                    println("has S");
+                    //println("has S");
                     addConnection(pt, Point(x, y-1));
                 }
                 if(c.type.contains("E") && x < grid.cells.get(y).size()-1 && grid.cells[row][col+1].type.contains("W")) {
-                    println("has E");
+                    //println("has E");
                     addConnection(pt, Point(x+1, y));
                 }
                 if(c.type.contains("S") && y < grid.cells.size()-1 && grid.cells[row+1][col].type.contains("N")) {
-                    println("has S");
+                    //println("has S");
                     addConnection(pt, Point(x, y+1));
                 }
                 if(c.type.contains("W") && x > 0 && grid.cells[row][col-1].type.contains("E")) {
-                    println("has W");
+                    //println("has W");
                     addConnection(pt, Point(x-1, y));
                 }
             }
