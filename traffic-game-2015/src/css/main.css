@@ -14,26 +14,9 @@ body {
     position: absolute;
 }
 
-/*
-.ambulance-e {
-    width: 33px;
-    height: 29px;
-    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -139px top -94px;
+.item {
+    position: absolute;
 }
-
-.ambulance-ne {
-    width: 35px;
-    height: 31px;
-    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left 0 top -296px;
-}
-
-.ambulance-n {
-    background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -812px top -481px;
-    width: 19;
-    height: 27;
-}
-*/
-
 
 .ambulance-e {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -139px top -94px;

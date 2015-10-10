@@ -93,6 +93,10 @@ function clearBoard() {
     document.querySelector('.board').innerHTML = '';
 }
 
+function clearItems() {
+    $('.item').remove();
+}
+
 function drawBoardTiles() {
     for (var y = 0; y < GRID_SIZE; y++) {
         for (var x = 0; x < GRID_SIZE; x++) {
@@ -126,15 +130,17 @@ function drawItems(lastGameState, nextGameState, percentOfNextFrame) {
             lastPixelCoords[1] + percentOfNextFrame * (nextPixelCoords[1] - lastPixelCoords[1]),
         ];
 
-        $board.append('<div class="tile ' + itemLastFrame.type + '" style="left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px"></div>');
+        $board.append('<div class="item ' + itemLastFrame.type + '" style="left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px"></div>');
     }
 }
 
 function draw(lastGameState, nextGameState, percentOfNextFrame) {
-    clearBoard();
-    drawBoardTiles();
     if (lastGameState && nextGameState) {
+        clearItems();
         drawItems(lastGameState, nextGameState, percentOfNextFrame);
+    } else {
+        clearBoard();
+        drawBoardTiles();
     }
 }
 
