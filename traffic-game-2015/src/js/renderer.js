@@ -19,58 +19,7 @@ var currentEditorTile;
 
 var MODE;
 
-var fakeGameStates = [
-    {
-        objects: [
-            {type: 'ambulance-se', coords: [0, 4]},
-        ]
-    },
-    {
-        objects: [
-            {type: 'ambulance-se', coords: [1, 4]},
-        ]
-    },
-    {
-        objects: [
-            {type: 'ambulance-se', coords: [2, 4]},
-        ]
-    },
-    {
-        objects: [
-            {type: 'ambulance-se', coords: [3, 4]},
-        ]
-    },
-    {
-        objects: [
-            {type: 'ambulance-se', coords: [4, 4]},
-        ]
-    },
-    {
-        objects: [
-            {type: 'ambulance-se', coords: [5, 4]},
-        ]
-    },
-    {
-        objects: [
-            {type: 'ambulance-se', coords: [6, 4]},
-        ]
-    },
-    {
-        objects: [
-            {type: 'ambulance-se', coords: [7, 4]},
-        ]
-    },
-    {
-        objects: [
-            {type: 'ambulance-se', coords: [8, 4]},
-        ]
-    },
-    {
-        objects: [
-            {type: 'ambulance-se', coords: [9, 4]},
-        ]
-    }
-];
+var gameStates;
 
 function tileCoordToPixelCoord(x, y) {
     var xShift = (y * -TILE_WIDTH) + CANVAS_WIDTH / 2;
@@ -118,26 +67,50 @@ function drawBoardTiles() {
     });
 }
 
-function drawItems(lastGameState, nextGameState, percentOfNextFrame) {
-    for (var i = 0; i < lastGameState.objects.length; i++) {
-        var itemLastFrame = lastGameState.objects[i];
-        var itemNextFrame = nextGameState.objects[i];
-        var lastPixelCoords = centeredOnTile(tileCoordToPixelCoord(itemLastFrame.coords[0], itemLastFrame.coords[1]));
-        var nextPixelCoords = centeredOnTile(tileCoordToPixelCoord(itemNextFrame.coords[0], itemNextFrame.coords[1]));
+function getCarDirection(carDirection) {
+    switch (carDirection.name$) {
+        case 'E':
+            return 'se';
+            break;
+        case 'N':
+            return 'ne';
+            break;
+        case 'S':
+            return 'sw';
+            break;
+        case 'W':
+            return 'nw';
+            break;
+    }
+}
 
-        var pixelCoords = [
-            lastPixelCoords[0] + percentOfNextFrame * (nextPixelCoords[0] - lastPixelCoords[0]),
-            lastPixelCoords[1] + percentOfNextFrame * (nextPixelCoords[1] - lastPixelCoords[1]),
-        ];
+function drawCars(lastGameState, nextGameState, percentOfNextFrame) {
+    for (var i = 0; i < lastGameState.cars.length; i++) {
+        var carLastFrame = lastGameState.cars[i];
+        var carNextFrame = nextGameState.cars[i];
 
-        $board.append('<div class="item ' + itemLastFrame.type + '" style="left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px"></div>');
+        if (carNextFrame) {
+            var lastPixelCoords = centeredOnTile(tileCoordToPixelCoord(carLastFrame.point.x, carLastFrame.point.y));
+            var nextPixelCoords = centeredOnTile(tileCoordToPixelCoord(carNextFrame.point.x, carNextFrame.point.y));
+
+            var pixelCoords = [
+                lastPixelCoords[0] + percentOfNextFrame * (nextPixelCoords[0] - lastPixelCoords[0]),
+                lastPixelCoords[1] + percentOfNextFrame * (nextPixelCoords[1] - lastPixelCoords[1]),
+            ];
+
+            var carDirection = getCarDirection(carLastFrame.direction);
+
+            var carClass = 'car' + carLastFrame.type + '1-' + carDirection;
+
+            $board.append('<div id="' + carLastFrame.id + '" class="item ' + carClass + '" style="left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px"></div>');
+        }
     }
 }
 
 function draw(lastGameState, nextGameState, percentOfNextFrame) {
     if (lastGameState && nextGameState) {
         clearItems();
-        drawItems(lastGameState, nextGameState, percentOfNextFrame);
+        drawCars(lastGameState, nextGameState, percentOfNextFrame);
     } else {
         clearBoard();
         drawBoardTiles();
@@ -147,15 +120,17 @@ function draw(lastGameState, nextGameState, percentOfNextFrame) {
 var runStart;
 function run() {
     if (!runStart) {
+        gameStates = ge.runGame(level).array;
+        console.log(gameStates);
         runStart = (new Date()).getTime();
     }
     var now = (new Date()).getTime();
 
     var secondsIn = (now - runStart) / 1000;
     var lastFrameIndex = Math.floor(secondsIn);
-    if (lastFrameIndex < fakeGameStates.length - 1) {
-        var lastGameState = fakeGameStates[lastFrameIndex];
-        var nextGameState = fakeGameStates[lastFrameIndex + 1];
+    if (lastFrameIndex < gameStates.length - 1) {
+        var lastGameState = gameStates[lastFrameIndex];
+        var nextGameState = gameStates[lastFrameIndex + 1];
         draw(lastGameState, nextGameState, secondsIn - lastFrameIndex);
         requestAnimationFrame(run);
     } else {

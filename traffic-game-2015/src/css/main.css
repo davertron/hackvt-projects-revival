@@ -1842,97 +1842,97 @@ body {
     height: 30px;
 }
 
-.carred1-000 {
+.carred1-nwd {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -336px top -114px;
     width: 32px;
     height: 22px;
 }
 
-.carred1-001 {
+.carred1-nwu {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -302px top -247px;
     width: 33px;
     height: 30px;
 }
 
-.carred1-002 {
+.carred1-nw {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -315px;
     width: 32px;
     height: 26px;
 }
 
-.carred1-003 {
+.carred1-n {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -813px top -138px;
     width: 18px;
     height: 24px;
 }
 
-.carred1-004 {
+.carred1-ne {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -559px top -188px;
     width: 32px;
     height: 27px;
 }
 
-.carred1-005 {
+.carred1-neu {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -106px top -56px;
     width: 33px;
     height: 30px;
 }
 
-.carred1-006 {
+.carred1-ned {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -529px top -0px;
     width: 32px;
     height: 22px;
 }
 
-.carred1-007 {
+.carred1-w {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -256px;
     width: 31px;
     height: 23px;
 }
 
-.carred1-008 {
+.carred1-sw {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -527px top -294px;
     width: 32px;
     height: 25px;
 }
 
-.carred1-009 {
+.carred1-se {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -137px top -325px;
     width: 33px;
     height: 26px;
 }
 
-.carred1-010 {
+.carred1-e {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -750px top -279px;
     width: 31px;
     height: 23px;
 }
 
-.carred1-011 {
+.carred1-swd {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -470px;
     width: 32px;
     height: 31px;
 }
 
-.carred1-012 {
+.carred1-swu {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -425px;
     width: 32px;
     height: 23px;
 }
 
-.carred1-013 {
+.carred1-s {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -882px top -486px;
     width: 17px;
     height: 24px;
 }
 
-.carred1-014 {
+.carred1-seu {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -137px top -488px;
     width: 33px;
     height: 22px;
 }
 
-.carred1-015 {
+.carred1-sed {
     background: url(../assets/isometricvehicles/Spritesheet/sheet_allCars.png) no-repeat left -495px top -180px;
     width: 32px;
     height: 31px;
@@ -3289,15 +3289,69 @@ body {
     height: 99px;
 }
 
-.road_straight_ew {
+.road_straight_EW {
     background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -397px top -1646px;
     width: 132px;
     height: 99px;
 }
 
-.road_straight_ns {
+.road_straight_NS {
     background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -662px top -99px;
     width: 132px;
+    height: 99px;
+}
+
+.road_elbow_NE {
+    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -397px top -1266px;
+    width: 132px;
+    height: 99px;
+}
+
+.road_elbow_NW {
+    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -265px top -1140px;
+    width: 133px;
+    height: 98px;
+}
+
+.road_elbow_SE {
+    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -265px top -198px;
+    width: 133px;
+    height: 99px;
+}
+
+.road_elbow_SW {
+    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -397px top -1365px;
+    width: 132px;
+    height: 99px;
+}
+
+.road_intersection_NSEW {
+    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -266px top 0px;
+    width: 133px;
+    height: 99px;
+}
+
+.road_intersection_NSE {
+    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -398px top -546px;
+    width: 133px;
+    height: 99px;
+}
+
+.road_intersection_NSW {
+    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -530px top -560px;
+    width: 133px;
+    height: 99px;
+}
+
+.road_intersection_NEW {
+    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -266px top -624px;
+    width: 133px;
+    height: 99px;
+}
+
+.road_intersection_SEW {
+    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -398px top -645px;
+    width: 133px;
     height: 99px;
 }
 
@@ -3330,6 +3384,7 @@ body {
     bottom: 0;
     right: 0;
     width: 200px;
+    overflow: auto;
 }
 
 .editor-tiles ul {
