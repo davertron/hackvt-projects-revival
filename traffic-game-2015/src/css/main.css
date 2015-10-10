@@ -5,6 +5,7 @@ body {
 .board {
     width: 1200px;
     margin: auto;
+    margin-top: 50px;
     position: relative;
     transform: scale(0.5);
 }
@@ -3373,4 +3374,26 @@ body {
 .editor-tiles .editor-tile-label {
     text-align: center;
     font-size: 20px;
+}
+
+.mode-button {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    cursor: pointer;
+    font-family: 'Sigmar One', cursive;
+    width: 150px;
+    text-align: center;
+    font-size: 24px;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.play-button {
+    background-color: #70DB70;
+}
+
+.retry-button {
+    background-color: #0099FF;
 }
