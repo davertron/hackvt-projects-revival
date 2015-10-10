@@ -3310,3 +3310,15 @@ body {
     width: 132px;
     height: 99px;
 }
+
+.road_straight_ew {
+    background: url(../assets/isometriclandscape/Spritesheet/landscapeTiles_sheet.png) no-repeat left -397px top -1646px;
+    width: 132px;
+    height: 99px;
+}
+
+.tall-tree {
+    background: url(../assets/isometrictiles/png/coniferTall.png) no-repeat left 0px top 0px;
+    width: 20px;
+    height: 48px;
+}
