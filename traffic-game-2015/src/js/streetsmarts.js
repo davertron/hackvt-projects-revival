@@ -6,9 +6,9 @@
         GameEngine: Kotlin.createClass(null, function () {
           this.carsOnGrid = new Kotlin.DefaultPrimitiveHashMap();
           this.lightsOnGrid = new Kotlin.ComplexHashMap();
+          this.score = new _.com.streetsmarts.Score(0, 0, 0);
         }, /** @lends _.com.streetsmarts.GameEngine.prototype */ {
           getLevel: function (n) {
-            this.carsOnGrid.clear();
             var level;
             if (n === 1) {
               level = (new _.com.streetsmarts.Level1()).get();
@@ -31,6 +31,10 @@
           },
           runGame: function (level) {
             level.reset();
+            this.carsOnGrid.clear();
+            this.score.emissions = 0;
+            this.score.totalCars = this.carCount_s88cs0$(level);
+            this.score.successCars = 0;
             var gameStates = new Kotlin.ArrayList();
             var carToPath = this.initialize_s88cs0$(level);
             this.lightsOnGrid = this.initializeLights(level);
@@ -61,7 +65,7 @@
           },
           pointBlocked_jczvwl$: function (cars, pt) {
             var resolver = new _.com.streetsmarts.moveResolver();
-            return resolver.pointBlocked_jczvwl$(cars, pt);
+            return resolver.pointBlockedByCar_jczvwl$(cars, pt);
           },
           getCarDirection_ayrkyr$: function (curDirection, prevPoint, curPoint, nextPoint) {
             if (curPoint.x > prevPoint.x) {
@@ -125,10 +129,15 @@
             }
           },
           tick_conqti$: function (level, carToPath) {
-            var tmp$0, tmp$1, tmp$2, tmp$3, tmp$4, tmp$5, tmp$6, tmp$7, tmp$8, tmp$9, tmp$10, tmp$11, tmp$12, tmp$13;
-            tmp$0 = this.lightsOnGrid.values().iterator();
+            var tmp$0, tmp$1, tmp$2, tmp$3, tmp$4, tmp$5, tmp$6, tmp$7, tmp$8, tmp$9, tmp$10, tmp$11, tmp$12, tmp$13, tmp$14, tmp$15, tmp$16, tmp$17, tmp$18;
+            tmp$0 = this.carsOnGrid.keySet().iterator();
             while (tmp$0.hasNext()) {
-              var light = tmp$0.next();
+              var car = tmp$0.next();
+              this.score.emissions = this.score.emissions + 10;
+            }
+            tmp$1 = this.lightsOnGrid.values().iterator();
+            while (tmp$1.hasNext()) {
+              var light = tmp$1.next();
               light.tick();
             }
             var carsCopy = Kotlin.modules['stdlib'].java.util.ArrayList_4fm7v2$(this.carsOnGrid.values());
@@ -136,61 +145,64 @@
             var moved = true;
             while (carsCopy.size() > 0 && moved) {
               moved = false;
-              tmp$1 = Kotlin.modules['stdlib'].java.util.ArrayList_4fm7v2$(carsCopy).iterator();
-              while (tmp$1.hasNext()) {
-                var car = tmp$1.next();
-                if (((tmp$2 = carToPath.get_za3rmp$(car.id)) != null ? tmp$2 : Kotlin.throwNPE()).size() > 0) {
-                  var pt = (tmp$4 = (tmp$3 = carToPath.get_za3rmp$(car.id)) != null ? tmp$3.get_za3lpa$(0) : null) != null ? tmp$4 : Kotlin.throwNPE();
+              tmp$2 = Kotlin.modules['stdlib'].java.util.ArrayList_4fm7v2$(carsCopy).iterator();
+              while (tmp$2.hasNext()) {
+                var car_0 = tmp$2.next();
+                if (((tmp$3 = carToPath.get_za3rmp$(car_0.id)) != null ? tmp$3 : Kotlin.throwNPE()).size() > 0) {
+                  var pt = (tmp$5 = (tmp$4 = carToPath.get_za3rmp$(car_0.id)) != null ? tmp$4.get_za3lpa$(0) : null) != null ? tmp$5 : Kotlin.throwNPE();
                   if (!this.pointBlocked_jczvwl$(Kotlin.modules['stdlib'].kotlin.toArrayList_4m3c68$(this.carsOnGrid.values()), pt)) {
-                    var prevPt = car.point.copy();
-                    car.point = pt.copy();
+                    var prevPt = car_0.point.copy();
+                    car_0.point = pt.copy();
                     moved = true;
-                    carsCopy.remove_za3rmp$(car);
-                    (tmp$5 = carToPath.get_za3rmp$(car.id)) != null ? tmp$5.remove_za3lpa$(0) : null;
-                    var nextPt = car.point;
-                    if (((tmp$6 = carToPath.get_za3rmp$(car.id)) != null ? tmp$6 : Kotlin.throwNPE()).size() > 0) {
-                      nextPt = (tmp$8 = (tmp$7 = carToPath.get_za3rmp$(car.id)) != null ? tmp$7.get_za3lpa$(0) : null) != null ? tmp$8 : Kotlin.throwNPE();
+                    carsCopy.remove_za3rmp$(car_0);
+                    (tmp$6 = carToPath.get_za3rmp$(car_0.id)) != null ? tmp$6.remove_za3lpa$(0) : null;
+                    var nextPt = car_0.point;
+                    if (((tmp$7 = carToPath.get_za3rmp$(car_0.id)) != null ? tmp$7 : Kotlin.throwNPE()).size() > 0) {
+                      nextPt = (tmp$9 = (tmp$8 = carToPath.get_za3rmp$(car_0.id)) != null ? tmp$8.get_za3lpa$(0) : null) != null ? tmp$9 : Kotlin.throwNPE();
                     }
-                    car.direction = this.getCarDirection_ayrkyr$(car.direction, prevPt, car.point, nextPt);
+                    car_0.direction = this.getCarDirection_ayrkyr$(car_0.direction, prevPt, car_0.point, nextPt);
                   }
                 }
                  else {
                   Kotlin.println('Uh oh.. am I lost?');
+                  throw new Kotlin.RuntimeException('bad state');
                 }
-                if (car.destination.equals_za3rmp$(car.point)) {
-                  this.carsOnGrid.remove_za3rmp$(car.id);
-                  goalCars.add_za3rmp$(car);
+                if (car_0.destination.equals_za3rmp$(car_0.point)) {
+                  this.carsOnGrid.remove_za3rmp$(car_0.id);
+                  goalCars.add_za3rmp$(car_0);
+                  tmp$10 = this.score, tmp$11 = tmp$10.successCars, tmp$12 = tmp$11, tmp$10.successCars = tmp$11 + 1, tmp$12;
                 }
               }
             }
-            tmp$9 = level.sources, tmp$10 = tmp$9.length;
-            for (var tmp$11 = 0; tmp$11 !== tmp$10; ++tmp$11) {
-              var source = tmp$9[tmp$11];
+            tmp$13 = level.sources, tmp$14 = tmp$13.length;
+            for (var tmp$15 = 0; tmp$15 !== tmp$14; ++tmp$15) {
+              var source = tmp$13[tmp$15];
               if (!this.pointBlocked_jczvwl$(Kotlin.modules['stdlib'].kotlin.toArrayList_4m3c68$(this.carsOnGrid.values()), source.point) && source.cars.size() > 0) {
-                var car_0 = source.cars.remove_za3lpa$(0);
-                if (carToPath.containsKey_za3rmp$(car_0.id)) {
-                  car_0.point = source.point.copy();
-                  this.carsOnGrid.put_wn2jw4$(car_0.id, car_0);
+                var car_1 = source.cars.remove_za3lpa$(0);
+                if (carToPath.containsKey_za3rmp$(car_1.id) && ((tmp$16 = carToPath.get_za3rmp$(car_1.id)) != null ? tmp$16 : Kotlin.throwNPE()).size() > 0) {
+                  car_1.point = source.point.copy();
+                  this.carsOnGrid.put_wn2jw4$(car_1.id, car_1);
                 }
                  else {
+                  Kotlin.println('No path!  Get out of here!');
                 }
               }
             }
             var gameStateCars = new Kotlin.ArrayList();
             var gameStateLights = new Kotlin.ArrayList();
-            tmp$12 = goalCars.iterator();
-            while (tmp$12.hasNext()) {
-              var car_1 = tmp$12.next();
-              var copyCar = new _.com.streetsmarts.Car(car_1.id, car_1.type, car_1.direction, car_1.destination, new _.com.streetsmarts.Point(car_1.point.x, car_1.point.y));
+            tmp$17 = goalCars.iterator();
+            while (tmp$17.hasNext()) {
+              var car_2 = tmp$17.next();
+              var copyCar = new _.com.streetsmarts.Car(car_2.id, car_2.type, car_2.direction, car_2.destination, new _.com.streetsmarts.Point(car_2.point.x, car_2.point.y));
               gameStateCars.add_za3rmp$(copyCar);
             }
-            tmp$13 = this.carsOnGrid.values().iterator();
-            while (tmp$13.hasNext()) {
-              var car_2 = tmp$13.next();
-              var copyCar_0 = new _.com.streetsmarts.Car(car_2.id, car_2.type, car_2.direction, car_2.destination, new _.com.streetsmarts.Point(car_2.point.x, car_2.point.y));
+            tmp$18 = this.carsOnGrid.values().iterator();
+            while (tmp$18.hasNext()) {
+              var car_3 = tmp$18.next();
+              var copyCar_0 = new _.com.streetsmarts.Car(car_3.id, car_3.type, car_3.direction, car_3.destination, new _.com.streetsmarts.Point(car_3.point.x, car_3.point.y));
               gameStateCars.add_za3rmp$(copyCar_0);
             }
-            var gameState = new _.com.streetsmarts.GameState(Kotlin.copyToArray(gameStateCars), this.lightsOnGrid);
+            var gameState = new _.com.streetsmarts.GameState(this.score.copy_qt1dr2$(), Kotlin.copyToArray(gameStateCars), this.lightsOnGrid);
             return gameState;
           },
           createCarRoute_91swgr$: function (source, destination, span) {
@@ -205,11 +217,11 @@
                 path.add_za3rmp$(nextPoint);
                 currentPoint = nextPoint;
               }
+              path.remove_za3lpa$(path.size() - 1);
             }
              else {
               Kotlin.println('No way to get from ' + source + ' to ' + destination);
             }
-            path.remove_za3lpa$(path.size() - 1);
             var reversePath = Kotlin.modules['stdlib'].kotlin.reversed_ir3nkc$(path);
             return reversePath;
           }
@@ -289,7 +301,8 @@
             };
           }
         }),
-        GameState: Kotlin.createClass(null, function (cars, trafficLights) {
+        GameState: Kotlin.createClass(null, function (score, cars, trafficLights) {
+          this.score = score;
           this.cars = cars;
           this.trafficLights = trafficLights;
         }, /** @lends _.com.streetsmarts.GameState.prototype */ {
@@ -298,25 +311,29 @@
             return s;
           },
           component1: function () {
-            return this.cars;
+            return this.score;
           },
           component2: function () {
+            return this.cars;
+          },
+          component3: function () {
             return this.trafficLights;
           },
-          copy_flzs4w$: function (cars, trafficLights) {
-            return new _.com.streetsmarts.GameState(cars === void 0 ? this.cars : cars, trafficLights === void 0 ? this.trafficLights : trafficLights);
+          copy_963goy$: function (score, cars, trafficLights) {
+            return new _.com.streetsmarts.GameState(score === void 0 ? this.score : score, cars === void 0 ? this.cars : cars, trafficLights === void 0 ? this.trafficLights : trafficLights);
           },
           toString: function () {
-            return 'GameState(cars=' + Kotlin.toString(this.cars) + (', trafficLights=' + Kotlin.toString(this.trafficLights)) + ')';
+            return 'GameState(score=' + Kotlin.toString(this.score) + (', cars=' + Kotlin.toString(this.cars)) + (', trafficLights=' + Kotlin.toString(this.trafficLights)) + ')';
           },
           hashCode: function () {
             var result = 0;
+            result = result * 31 + Kotlin.hashCode(this.score) | 0;
             result = result * 31 + Kotlin.hashCode(this.cars) | 0;
             result = result * 31 + Kotlin.hashCode(this.trafficLights) | 0;
             return result;
           },
           equals_za3rmp$: function (other) {
-            return this === other || (other !== null && (typeof other === 'object' && (Object.getPrototypeOf(this) === Object.getPrototypeOf(other) && (Kotlin.equals(this.cars, other.cars) && Kotlin.equals(this.trafficLights, other.trafficLights)))));
+            return this === other || (other !== null && (typeof other === 'object' && (Object.getPrototypeOf(this) === Object.getPrototypeOf(other) && (Kotlin.equals(this.score, other.score) && Kotlin.equals(this.cars, other.cars) && Kotlin.equals(this.trafficLights, other.trafficLights)))));
           }
         }),
         Direction: Kotlin.createEnumClass(function () {
@@ -344,6 +361,37 @@
             NS: new _.com.streetsmarts.Lights(),
             EW: new _.com.streetsmarts.Lights()
           };
+        }),
+        Score: Kotlin.createClass(null, function (emissions, totalCars, successCars) {
+          this.emissions = emissions;
+          this.totalCars = totalCars;
+          this.successCars = successCars;
+        }, /** @lends _.com.streetsmarts.Score.prototype */ {
+          component1: function () {
+            return this.emissions;
+          },
+          component2: function () {
+            return this.totalCars;
+          },
+          component3: function () {
+            return this.successCars;
+          },
+          copy_qt1dr2$: function (emissions, totalCars, successCars) {
+            return new _.com.streetsmarts.Score(emissions === void 0 ? this.emissions : emissions, totalCars === void 0 ? this.totalCars : totalCars, successCars === void 0 ? this.successCars : successCars);
+          },
+          toString: function () {
+            return 'Score(emissions=' + Kotlin.toString(this.emissions) + (', totalCars=' + Kotlin.toString(this.totalCars)) + (', successCars=' + Kotlin.toString(this.successCars)) + ')';
+          },
+          hashCode: function () {
+            var result = 0;
+            result = result * 31 + Kotlin.hashCode(this.emissions) | 0;
+            result = result * 31 + Kotlin.hashCode(this.totalCars) | 0;
+            result = result * 31 + Kotlin.hashCode(this.successCars) | 0;
+            return result;
+          },
+          equals_za3rmp$: function (other) {
+            return this === other || (other !== null && (typeof other === 'object' && (Object.getPrototypeOf(this) === Object.getPrototypeOf(other) && (Kotlin.equals(this.emissions, other.emissions) && Kotlin.equals(this.totalCars, other.totalCars) && Kotlin.equals(this.successCars, other.successCars)))));
+          }
         }),
         Car: Kotlin.createClass(null, function (id, type, direction, destination, point) {
           this.id = id;
@@ -737,7 +785,7 @@
         }, /** @lends _.com.streetsmarts.Level1.prototype */ {
           get: function () {
             var tmp$0;
-            var cells = this.grid_lvzpc2$([this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')])]);
+            var cells = this.grid_lvzpc2$([this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('road_straight_EW'), this.cell_61zpoe$('road_straight_EW')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')]), this.row_5b9632$([this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass'), this.cell_61zpoe$('grass')])]);
             var grid = new _.com.streetsmarts.Grid(cells);
             var cars = new Kotlin.ArrayList();
             tmp$0 = 5;

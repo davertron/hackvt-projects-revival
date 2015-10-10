@@ -1,6 +1,6 @@
 package com.streetsmarts
 
-data class GameState(var cars : Array<Car>, var trafficLights : Map<Point, TrafficLight>) {
+data class GameState(var score : Score, var cars : Array<Car>, var trafficLights : Map<Point, TrafficLight>) {
 
     fun toString(level : Level) : String {
         var s = "";
@@ -15,6 +15,8 @@ enum class Direction {
 enum class Lights {
     NS, EW
 }
+
+data class Score(var emissions : Int, var totalCars : Int, var successCars : Int);
 
 data class Car(var id : String, var type : String, var direction : Direction, var destination : Point, var point : Point);
 
