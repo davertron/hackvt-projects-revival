@@ -159,6 +159,11 @@ class GameEngine {
 
 
     fun tick(level : Level, carToPath : Map<String, MutableList<Point>>) : GameState {
+        for(source in level.sources) {
+            for(car in source.cars) {
+                car.tick();
+            }
+        }
         for(car in carsOnGrid.keySet()){
             score.emissions += 10;
         }
@@ -224,7 +229,8 @@ class GameEngine {
 
         // now enter new cars from sources
         for(source in level.sources) {
-            if(!pointBlocked(carsOnGrid.values().toArrayList(), source.point) && source.cars.size() > 0) {
+            if(!pointBlocked(carsOnGrid.values().toArrayList(), source.point) && source.cars.size() > 0
+                && (source.cars.get(0) as Car).delay <= 0) {
                 var car = source.cars.remove(0);
 
                 //println("Hi! I'm " + car.type + " at (" + source.point.x + "," + source.point.y +
@@ -247,11 +253,11 @@ class GameEngine {
         var gameStateLights = ArrayList<TrafficLight>();
 
         for(car in goalCars) {
-            var copyCar = Car(car.id, car.type, car.direction, car.destination, Point(car.point.x, car.point.y));
+            var copyCar = Car(car.id, car.type, car.direction, car.destination, Point(car.point.x, car.point.y), car.delay);
             gameStateCars.add(copyCar);
         }
         for(car in carsOnGrid.values()) {
-            var copyCar = Car(car.id, car.type, car.direction, car.destination, Point(car.point.x, car.point.y));
+            var copyCar = Car(car.id, car.type, car.direction, car.destination, Point(car.point.x, car.point.y), car.delay);
             gameStateCars.add(copyCar);
         }
 
