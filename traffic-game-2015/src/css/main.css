@@ -3369,6 +3369,12 @@ body {
     height: 99px;
 }
 
+.road_bikelane_straight_SEW {
+    background: url(../assets/isometriclandscape/PNG/landscapeTiles_bikelane.png) no-repeat;
+    width: 133px;
+    height: 99px;
+}
+
 .tall-tree {
     background: url(../assets/isometrictiles/png/coniferTall.png) no-repeat left 0px top 0px;
     width: 20px;
