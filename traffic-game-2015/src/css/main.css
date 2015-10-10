@@ -3435,3 +3435,8 @@ body {
 .retry-button {
     background-color: #0099FF;
 }
+
+#level-select {
+    position: relative;
+    top: 70px;
+}
