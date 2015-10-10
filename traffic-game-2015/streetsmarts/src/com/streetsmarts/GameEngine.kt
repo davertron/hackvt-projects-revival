@@ -49,7 +49,7 @@ class GameEngine {
         return gameStates;
     }
 
-    fun initilize(level : Level) {
+    fun initilize(level : Level) : Map<Car, List<Point>> {
 
         var graph = Graph(level.grid);
 
@@ -70,21 +70,20 @@ class GameEngine {
         return carToPath
     }
 
-    fun createCarRoute(source : Point, destination : Point, span : Map<Point, Point>){
+    fun createCarRoute(source : Point, destination : Point, span : Map<Point, Point>) : List<Point> {
 
         var path = ArrayList<Point>()
 
         if(span.containsKey(destination)){
             var currentPoint = destination
             while(!currentPoint.equals(source)){
-                var nextPoint = span[currentPoint]
+                var nextPoint = span[currentPoint] as Point
                 path.add(nextPoint)
-                currentPoint = nextPoint;
+                currentPoint = nextPoint
             }
-            path.reverse()
         }
 
-        return path
+        return path.reversed()
     }
 
 }

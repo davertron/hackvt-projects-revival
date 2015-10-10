@@ -1,6 +1,6 @@
 package com.streetsmarts
 
-data class GameState(cars : Array<Car>, trafficLights : Array<TrafficLight>);
+data class GameState(var cars : Array<Car>, var trafficLights : Array<TrafficLight>);
 
 enum class Direction {
     N, S, E, W
@@ -10,6 +10,6 @@ enum class Lights {
     NS, EW
 }
 
-data class Car(type : String, direction : Direction, destination : Point);
+data class Car(var type : String, var direction : Direction, var destination : Point);
 
-data class TrafficLight(type : String, lights : Lights);
+data class TrafficLight(var type : String, var lights : Lights);
