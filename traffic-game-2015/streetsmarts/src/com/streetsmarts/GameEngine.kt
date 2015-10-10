@@ -7,12 +7,25 @@ class GameEngine {
     @native
     fun getLevel(n : Int) : Level {
         var cells = HashMap<Point, GridCell>();
-        cells.put(Point(0, 0), GridCell("A"));
-        cells.put(Point(0, 1), GridCell("B"));
-        cells.put(Point(1, 0), GridCell("C"));
-        cells.put(Point(1, 1), GridCell("D"));
+
+        // create a 10x10 grid
+        for (x in 0..9) {
+            for (y in 0..9) {
+                if(x == 4) {
+                    cells.put(Point(x, y), GridCell("road_straight_ew"));
+                } else {
+                    cells.put(Point(x, y), GridCell("grass"));
+                }
+            }
+        }
+
         var grid = Grid(cells);
         var level = Level(n, grid);
         return level;
+    }
+
+    @native
+    fun runGame(level : Level) : List<GameState> {
+        return ArrayList<GameState>();
     }
 }
