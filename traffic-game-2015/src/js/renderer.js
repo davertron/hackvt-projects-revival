@@ -22,6 +22,10 @@ function centeredOnTile(coords) {
     return [coords[0] + 45, coords[1] + 10];
 }
 
+function randomOnTile(coords) {
+    return [coords[0] + Math.random() * 90, coords[1] + Math.random() * 40];
+}
+
 function clearBoard() {
     document.querySelector('.board').innerHTML = '';
 }
@@ -38,8 +42,12 @@ function drawBoardTiles() {
     }
 }
 
-var carCoords = [0, 4];
+var items = [
+    {type: 'tall-tree', coords: [5, 5]},
+    {type: 'tall-tree', coords: [6, 5]}
+];
 
+var carCoords = [0, 4];
 function updateCarCoords() {
     carCoords[0] += 1;
     if (carCoords[0] >= GRID_SIZE) {
@@ -53,6 +61,15 @@ function drawItems() {
     carDiv.className = 'tile ambulance-se';
     carDiv.setAttribute('style', 'left: ' + carPixelCoords[0] + 'px; top: ' + carPixelCoords[1] + 'px');
     board.appendChild(carDiv);
+
+    for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        var d = document.createElement('div');
+        var pixelCoords = centeredOnTile(tileCoordToPixelCoord(item.coords[0], item.coords[1]));
+        d.className = 'tile ' + item.type;
+        d.setAttribute('style', 'left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px');
+        board.appendChild(d);
+    }
 }
 
 function draw() {

@@ -48,3 +48,9 @@ body {
     width: 132px;
     height: 99px;
 }
+
+.tall-tree {
+    background: url(../assets/isometrictiles/png/coniferTall.png) no-repeat left 0px top 0px;
+    width: 20px;
+    height: 48px;
+}
