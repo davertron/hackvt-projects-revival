@@ -1,3 +1,6 @@
+var ge = new Kotlin.modules.streetsmarts.com.streetsmarts.GameEngine();
+var level = ge.getLevel(1);
+
 var board = document.querySelector('.board');
 var TILE_WIDTH = 65;
 var TILE_HEIGHT = 66;
@@ -12,12 +15,26 @@ function tileCoordToPixelCoord(x, y) {
     return [pixelX, pixelY];
 }
 
+function centeredOnTile(coords) {
+    return [coords[0] + 45, coords[1] + 10];
+}
+
 for (var y = 0; y < 10; y++) {
     for (var x = 0; x < 10; x++) {
         var div = document.createElement('div');
         var pixelCoords = tileCoordToPixelCoord(x, y);
-        div.className = 'tile grass';
+        if (x == 5 && y == 5) {
+            div.className = 'tile road';
+        } else {
+            div.className = 'tile grass';
+        }
         div.setAttribute('style', 'left: ' + pixelCoords[0] + 'px; top: ' + pixelCoords[1] + 'px');
         board.appendChild(div);
     }
 }
+
+var carDiv = document.createElement('div');
+var carPixelCoords = centeredOnTile(tileCoordToPixelCoord(5, 5));
+div.className = 'tile ambulance-ne';
+div.setAttribute('style', 'left: ' + carPixelCoords[0] + 'px; top: ' + carPixelCoords[1] + 'px');
+board.appendChild(carDiv);
