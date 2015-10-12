@@ -105,7 +105,7 @@ function loadLevel(l) {
 }
 
 function tileCoordToPixelCoord(x, y) {
-    var xShift = (y * -TILE_WIDTH) + CANVAS_WIDTH / 2;
+    var xShift = (y * -TILE_WIDTH) + CANVAS_WIDTH / 3;
     var yShift = ((TILE_HEIGHT / 2) * x) + (y * -33);
     var pixelX = ((x * TILE_WIDTH) + xShift);
     var pixelY = ((y * TILE_HEIGHT) + yShift);
