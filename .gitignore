@@ -1,0 +1,5 @@
+# Original .git folders, kept locally as a backup. They contain old credentials, so never commit them.
+/.original-git/
+node_modules/
+.DS_Store
+Thumbs.db
