@@ -6,23 +6,24 @@
         <title>Street Smarts</title>
     </head>
     <body>
-        <h1 id="title">StreetSmarts<sup>TM</sup></h1>
-        <div class="game-controls">
-            <div class="mode-button play-button">Play!</div>
-            <select id="level-select">
-                <option value="1">Level 1</option>
-                <option value="2">Level 2</option>
-                <option value="3">Level 3</option>
-            </select>
-            <div class="mode-button retry-button hidden">Retry</div>
+        <div id="game-info">
+            <h1 id="title">StreetSmarts<sup>TM</sup></h1>
+            <div class="game-controls">
+                <div class="mode-button play-button">Play!</div>
+                <select id="level-select">
+                    <option value="1">Level 1</option>
+                    <option value="2">Level 2</option>
+                    <option value="3">Level 3</option>
+                </select>
+                <div class="mode-button retry-button hidden">Retry</div>
+            </div>
+            <div id="scores">
+                <div>Emissions: <span id="emission-score"></span></div>
+                <div>Cars: <span id="success-cars"></span> / <span id="total-cars"></span></div>
+            </div>
         </div>
-        <div id="scores">
-            <div>Emissions: <span id="emission-score"></span></div>
-            <div>Cars: <span id="success-cars"></span> / <span id="total-cars"></span></div>
-        </div>
-        <div class="board"></div>
-        <div class="tile-hover-mask"></div>
-        <div class="editor-tiles">
+        <canvas id="board"></canvas>
+        <div class="editor-tiles" style="display: none">
             <ul>
                 <li><div class="grass"></div><div class="editor-tile-label">Grass</div></li>
                 <li><div class="road_straight_EW"></div><div class="editor-tile-label">East/West Road</div></li>
@@ -53,11 +54,8 @@
             <button id="light-modal-update">Update</button>
             <button id="light-modal-cancel">Cancel</button>
         </div>
-        <script src="js/lib/jquery.min.js"></script>
-        <script src="js/lib/ramda.min.js"></script>
-        <script src="js/lib/TweenMax.min.js"></script>
         <script src="js/kotlin.js"></script>
         <script src="js/streetsmarts.js"></script>
-        <script type="text/javascript" src="js/renderer.js"></script>
+        <script src="js/bundle.js"></script>
     </body>
 </html>

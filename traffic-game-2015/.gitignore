@@ -2,3 +2,9 @@
 *.iml
 .idea/
 streetsmarts/out/
+
+# Full three.js r72 checkout (230 MB). Only the parts needed are committed.
+/src/js/lib/threejs/*
+!/src/js/lib/threejs/build/
+!/src/js/lib/threejs/LICENSE
+!/src/js/lib/threejs/package.json

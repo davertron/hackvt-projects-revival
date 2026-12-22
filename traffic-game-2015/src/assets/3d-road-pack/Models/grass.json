@@ -1,0 +1,33 @@
+{
+    "vertices": [3,0.55,-3,3,0,-3,0,0,-3,0,0.55,-3,3,0,0,3,0.55,0,0,0,0,0,0.55,0],
+    "materials": [{
+        "DbgColor": 15658734,
+        "depthWrite": true,
+        "specularCoef": 48,
+        "DbgIndex": 0,
+        "colorDiffuse": [0.346353,0.454274,0.183216],
+        "wireframe": false,
+        "transparent": true,
+        "visible": true,
+        "blending": "NormalBlending",
+        "DbgName": "Grass.075",
+        "opacity": 1,
+        "colorSpecular": [0.165,0.165,0.165],
+        "depthTest": true,
+        "colorAmbient": [0.346353,0.454274,0.183216],
+        "colorEmissive": [0,0,0],
+        "shading": "phong"
+    }],
+    "normals": [0.577349,0.577349,-0.577349,0.577349,-0.577349,-0.577349,-0.577349,-0.577349,-0.577349,-0.577349,0.577349,-0.577349,0.577349,0.577349,0.577349,0.577349,-0.577349,0.577349,-0.577349,-0.577349,0.577349,-0.577349,0.577349,0.577349],
+    "metadata": {
+        "vertices": 8,
+        "materials": 1,
+        "version": 3,
+        "normals": 8,
+        "generator": "io_three",
+        "faces": 6,
+        "type": "Geometry"
+    },
+    "name": "Mesh1_Group1_Model.169Geometry.1",
+    "faces": [35,0,1,2,3,0,0,1,2,3,35,0,5,4,1,0,0,4,5,1,35,4,6,2,1,0,5,6,2,1,35,7,6,4,5,0,7,6,5,4,35,2,6,7,3,0,2,6,7,3,35,5,0,3,7,0,4,0,3,7]
+}
