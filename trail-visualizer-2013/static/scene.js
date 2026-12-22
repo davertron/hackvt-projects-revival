@@ -37,7 +37,7 @@ const TERRAIN_VERTEX = `
 const TERRAIN_FRAGMENT = `
     uniform sampler2D shading;
     uniform vec3 sky;
-    uniform float haze;
+    uniform float haze, hazeStart;
     varying float vHeight, vEdge, vAway;
     varying vec2 vUv;
     varying vec3 vPlace;
@@ -53,7 +53,7 @@ const TERRAIN_FRAGMENT = `
         color *= mix(vec3(.30, .37, .50), vec3(1.42, 1.36, 1.22), pow(s.r, 1.25));
         color *= mix(.62, 1.22, smoothstep(.2, .8, s.g));
         if (vEdge > .5) color = mix(vec3(.40, .37, .34), vec3(.45, .42, .385), step(.5, fract(vPlace.y * 3.2)));
-        color = mix(color, sky, smoothstep(4.5, 12., vAway) * haze * .92);
+        color = mix(color, sky, smoothstep(hazeStart, hazeStart + 7.5, vAway) * haze * .92);
         gl_FragColor = vec4(color, 1.);
     }`;
 
@@ -232,6 +232,7 @@ export class Scene {
         this.goal = {}; // values that are gliding: angle, distance, bearing
 
         this.haze = { value: 0 };
+        this.hazeStart = { value: 0 };
         this.halfScreen = { value: new THREE.Vector2(1, 1) };
         this.walked = { value: 0 };
         this.bySteepness = { value: 0 };
@@ -252,7 +253,7 @@ export class Scene {
                 vertexShader: TERRAIN_VERTEX,
                 fragmentShader: TERRAIN_FRAGMENT,
                 side: THREE.DoubleSide,
-                uniforms: { shading: { value: shading }, sky: { value: new THREE.Color(SKY) }, haze: this.haze },
+                uniforms: { shading: { value: shading }, sky: { value: new THREE.Color(SKY) }, haze: this.haze, hazeStart: this.hazeStart },
             }));
             this.world.add(this.ground);
             this.mountain = mountain;
@@ -562,7 +563,8 @@ export class Scene {
             this.stale = true;
         }
 
-        const haze = this.hiking ? 1 : 0;
+        // Haze gives depth up close on the trail, and clears as you zoom out to see the mountain
+        const haze = this.hiking ? clamp(1 - (this.distance - HIKE_DISTANCE) / 5, 0, 1) : 0;
         if (this.haze.value !== haze) {
             const left = haze - this.haze.value;
             this.haze.value = Math.abs(left) < 0.01 ? haze : this.haze.value + left * slow;
@@ -596,6 +598,7 @@ export class Scene {
     draw() {
         this.stale = false;
         this.walked.value = this.position;
+        this.hazeStart.value = this.distance + 0.4; // always behind the hiker
         this.slide(this.camera, this.shift);
         this.aim(this.camera, this.target, this.bearing, this.angle, this.distance);
         this.renderer.render(this.world, this.camera);
