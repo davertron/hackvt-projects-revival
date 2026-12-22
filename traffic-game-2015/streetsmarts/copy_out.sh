@@ -1,0 +1,1 @@
+cp out/production/streetsmarts/*.js ../src/js

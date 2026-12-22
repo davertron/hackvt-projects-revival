@@ -1,0 +1,14 @@
+<html>
+<body>
+<script src="out/production/streetsmarts/lib/kotlin.js"></script>
+<script src="out/production/streetsmarts/streetsmarts.js"></script>
+<script>
+
+	var ge = new Kotlin.modules.streetsmarts.com.streetsmarts.GameEngine();
+	var level = ge.getLevel(1);
+	var states = ge.runGame(level);
+	console.log(states);
+</script>
+
+</body>
+</html>
