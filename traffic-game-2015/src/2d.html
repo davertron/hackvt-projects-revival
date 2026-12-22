@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="css/main-2d.css" />
+        <link href='https://fonts.googleapis.com/css?family=Sigmar+One' rel='stylesheet' type='text/css'>
+        <title>Street Smarts</title>
+    </head>
+    <body>
+        <h1 id="title">StreetSmarts<sup>TM</sup></h1>
+        <div class="game-controls">
+            <div class="mode-button play-button">Play!</div>
+            <select id="level-select">
+                <option value="1">Level 1</option>
+                <option value="2">Level 2</option>
+                <option value="3">Level 3</option>
+            </select>
+            <div class="mode-button retry-button hidden">Retry</div>
+        </div>
+        <div id="scores">
+            <div>Emissions: <span id="emission-score"></span></div>
+            <div>Cars: <span id="success-cars"></span> / <span id="total-cars"></span></div>
+        </div>
+        <div class="board"></div>
+        <div class="tile-hover-mask"></div>
+        <div class="editor-tiles">
+            <ul>
+                <li><div class="grass"></div><div class="editor-tile-label">Grass</div></li>
+                <li><div class="road_straight_EW"></div><div class="editor-tile-label">East/West Road</div></li>
+                <li><div class="road_straight_NS"></div><div class="editor-tile-label">North/South Road</div></li>
+                <li><div class="road_intersection_NSEW"></div><div class="editor-tile-label">4-way Intersection</div></li>
+                <li><div class="road_elbow_SE"></div><div class="editor-tile-label">Southeast Elbow</div></li>
+                <li><div class="road_elbow_NW"></div><div class="editor-tile-label">Northwest Elbow</div></li>
+                <li><div class="road_elbow_NE"></div><div class="editor-tile-label">Northeast Elbow</div></li>
+                <li><div class="road_elbow_SW"></div><div class="editor-tile-label">Southwest Elbow</div></li>
+                <li><div class="road_intersection_NSE"></div><div class="editor-tile-label">North/South/East Intersection</div></li>
+                <li><div class="road_intersection_NSW"></div><div class="editor-tile-label">North/South/West Intersection</div></li>
+                <li><div class="road_intersection_NEW"></div><div class="editor-tile-label">North/East/West Intersection</div></li>
+                <li><div class="road_intersection_SEW"></div><div class="editor-tile-label">South/East/West Intersection</div></li>
+                <li><div class="road_bikelane_straight_SEW"></div><div class="editor-tile-label">Bike Lane</div></li>
+
+
+
+            </ul>
+        </div>
+        <div id="light-modal">
+            <h2>Update Light Durations</h2>
+            <input id="light-modal-coords" type="hidden" />
+            <label>North/South Duration</label>
+            <input id="light-modal-ns" type="number" /><br/><br/>
+            <label>East/West Duration</label>
+            <input id="light-modal-ew" type="number" /><br/><br/>
+
+            <button id="light-modal-update">Update</button>
+            <button id="light-modal-cancel">Cancel</button>
+        </div>
+        <script src="js/lib/jquery.min.js"></script>
+        <script src="js/lib/ramda.min.js"></script>
+        <script src="js/lib/TweenMax.min.js"></script>
+        <script src="js/kotlin.js"></script>
+        <script src="js/streetsmarts.js"></script>
+        <script type="text/javascript" src="js/renderer-2d.js"></script>
+    </body>
+</html>
