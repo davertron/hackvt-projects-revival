@@ -13,7 +13,7 @@ The original page from 2013 is still at http://localhost:8080/2013.
 
 - `static/index.html`, `app.css`, `app.js`: the page, its menu and the panel at the bottom
 - `static/scene.js`: the mountain, the trail line and the camera
-- `static/trail.js`: distances, climbing, steepness and the elevation profile
+- `static/trail-math.js`: distances, climbing, steepness and the elevation profile
 - `static/terrain/`: ready-made heights, shading and trail points
 - `static/vendor/`: three.js r128 (MIT) and the National Park typeface (SIL Open Font License)
 

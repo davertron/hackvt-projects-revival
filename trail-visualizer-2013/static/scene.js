@@ -1,7 +1,7 @@
 // The 3D mountain with the trail on it. World units are kilometers: x is east, y is up, z is south,
 // and the middle of the terrain is at 0, 0.
 
-import { BANDS } from './trail.js';
+import { BANDS } from './trail-math.js';
 
 const THREE = window.THREE;
 const KM = 0.001;
@@ -10,6 +10,7 @@ const LIFT = 0.012; // keeps the trail just above the ground
 const SKY = '#d9e1e4'; // same as --sky in app.css
 const HIKE_DISTANCE = 4.1;
 const HIKE_ANGLE = 0.5;
+const LABEL = 60; // pixels a label takes above its spot, with some air
 const SECONDS_PER_KM = 9.4;
 
 const clamp = (value, low, high) => Math.min(Math.max(value, low), high);
@@ -379,11 +380,12 @@ export class Scene {
     fit(places, target, share) {
         const camera = this.camera.clone(), seen = new THREE.Vector3();
         this.slide(camera, this.room / 2);
+        const top = 1 - 2 * (this.room + LABEL / this.height); // a label has to fit under the menu
         const inside = (distance) => {
             this.aim(camera, target, this.mountain.bearing, this.mountain.angle, distance);
             return places.every((place) => {
                 seen.copy(place).project(camera);
-                return seen.z < 1 && Math.abs(seen.x) < share && Math.abs(seen.y + this.room) < share * (1 - this.room);
+                return seen.z < 1 && Math.abs(seen.x) < share && Math.abs(seen.y + this.room) < share * (1 - this.room) && seen.y < top;
             });
         };
         let low = 1, high = 150;

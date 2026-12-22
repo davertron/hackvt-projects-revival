@@ -1,4 +1,4 @@
-import { BANDS, FEET, Trail } from './trail.js';
+import { BANDS, FEET, Trail } from './trail-math.js';
 import { Scene, loadMountain } from './scene.js';
 
 const $ = (id) => document.getElementById(id);

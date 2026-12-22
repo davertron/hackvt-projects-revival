@@ -142,3 +142,17 @@ dd b { font-size: 36px; font-weight: 800; }
     dd b { font-size: 21px; }
     #legend { gap: 4px 12px; font-size: 13px; }
 }
+
+/* Low windows: slimmer menu and panel, so that the trail and its labels fit */
+@media (max-height: 640px) and (min-width: 701px) {
+    header { gap: 8px 16px; padding: 12px; }
+    #title, .hiking #title { display: flex; gap: 14px; align-items: baseline; padding: 8px 14px; }
+    h1, .hiking h1 { font-size: 24px; }
+    #summary { margin: 0; max-width: none; }
+    #controls { right: 12px; bottom: 12px; gap: 8px; }
+    #panel { min-height: 0; padding: 12px 16px 14px; }
+    #profile { height: 100px; }
+    .hiking #profile { height: 48px; }
+    #progress { gap: 8px; }
+    dd b { font-size: 24px; }
+}
