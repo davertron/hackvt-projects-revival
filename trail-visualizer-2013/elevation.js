@@ -6,7 +6,7 @@ var request = require('request'),
     async = require('async')
     _ = require('underscore');
 
-var pointsFile = 'mount_mansfield_points.json';
+var pointsFile = 'missing_mansfield_points.json';
 var pointText = fs.readFileSync(pointsFile);
 var points = JSON.parse(pointText);
 
@@ -31,9 +31,11 @@ requestUrls.push(currentRequestUrl.slice(0, -1));
 var failedRequests = [],
     getElevationData = function(url, callback){
         sleep.sleep(1);
+        console.log(url);
         request(url, function(error, response, body){
             if(!error && response.statusCode === 200){
                 var responseBody = JSON.parse(body);
+                console.log(body);
                 if(responseBody && 
                    responseBody.results && 
                    responseBody.results.length){
