@@ -264,7 +264,7 @@ var trailServices = angular.module('trailServices', ['ngResource']);
 trailServices.factory('trailService', ['$resource',
     function($resource){
         // radius, lat, lng
-        return $resource('trails/', {}, {
+        return $resource('/trails/', {}, {
             query: {method: 'GET', params: {}, isArray: true}
         });
     }]);
