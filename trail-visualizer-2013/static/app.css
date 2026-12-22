@@ -1,0 +1,158 @@
+@font-face {
+    font-family: "National Park";
+    src: url("vendor/national-park.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+:root {
+    --ink: #18231f;
+    --sky: #d9e1e4; /* also the haze color, see SKY in scene.js */
+    --trail: #b83208;
+    --soft: #e6ecee;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--sky);
+    color: var(--ink);
+    font-family: "National Park", "Trebuchet MS", sans-serif;
+}
+
+button, select { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #1b5fa8; outline-offset: 2px; }
+svg { display: block; }
+.hidden-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The mountain */
+#view { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#scene:active { cursor: grabbing; }
+#scene:focus-visible { outline-offset: -3px; }
+#message { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; padding: 10px 16px; border-radius: 8px; background: #fff; font-size: 18px; }
+
+.pin, #hiker { position: absolute; left: 0; top: 0; pointer-events: none; }
+.pin span { position: absolute; bottom: 26px; transform: translateX(-50%); padding: 5px 10px; border-radius: 4px; background: #fff; font-size: 14px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.pin b { font-weight: 400; }
+.pin::after { content: ""; position: absolute; bottom: 0; left: -1px; width: 2px; height: 26px; background: var(--ink); }
+.pin.top span { background: var(--ink); color: #fff; }
+#hiker { width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 6px solid var(--ink); border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, .45); }
+
+header { position: absolute; inset: 0 0 auto; padding: 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+#title { padding: 18px 22px 16px; border-radius: 8px; background: #fff; }
+#title:has(h1:empty) { display: none; }
+h1 { margin: 0; font-size: 56px; font-weight: 800; line-height: .95; letter-spacing: -.01em; }
+#summary { margin: 8px 0 0; font-size: 18px; font-weight: 500; line-height: 1.4; }
+nav { display: flex; gap: 4px; padding: 4px; border-radius: 8px; background: #fff; pointer-events: auto; max-width: 100%; }
+nav select { min-height: 44px; padding: 0 8px; border: 0; border-radius: 5px; background: var(--soft); font-size: 16px; font-weight: 600; }
+#trails { display: flex; gap: 4px; overflow-x: auto; }
+#trails button { flex: none; min-height: 44px; padding: 0 10px; border: 0; border-radius: 5px; background: none; font-size: 16px; font-weight: 600; }
+#trails button:focus-visible { outline-offset: -3px; }
+#trails button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+#controls { position: absolute; right: 40px; bottom: 28px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+#compass { width: 44px; height: 44px; padding: 4px; border-radius: 50%; background: #fff; }
+#compass path, #compass text { fill: var(--ink); }
+#compass text { font-size: 13px; font-weight: 700; }
+.buttons { display: flex; flex-direction: column; gap: 1px; border-radius: 8px; overflow: hidden; background: #c3cdd1; }
+.buttons button { width: 44px; height: 44px; padding: 12px; border: 0; background: #fff; }
+.buttons button:focus-visible { outline-offset: -3px; }
+.buttons path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The panel under it */
+#panel { display: flex; gap: 16px 36px; align-items: center; min-height: 212px; padding: 20px 40px 24px; background: #fff; }
+#actions { flex: none; width: 220px; display: flex; flex-direction: column; gap: 10px; }
+#actions button { min-height: 44px; border: 0; border-radius: 8px; background: var(--soft); font-size: 16px; font-weight: 600; }
+#actions #hike { min-height: 48px; display: flex; gap: 10px; align-items: center; justify-content: center; background: var(--trail); color: #fff; font-size: 17px; font-weight: 700; }
+#hike svg { width: 20px; height: 20px; fill: currentColor; }
+#hike .pause, .playing #hike .play { display: none; }
+.playing #hike .pause { display: inline; }
+#actions button:disabled { opacity: .5; cursor: default; }
+
+#progress { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+#numbers { display: none; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: flex-end; }
+dl { margin: 0; display: flex; flex-wrap: wrap; gap: 12px 44px; font-variant-numeric: tabular-nums; }
+dt { font-size: 15px; color: #4c5a55; }
+dd { margin: 2px 0 0; font-size: 17px; font-weight: 500; line-height: 1; white-space: nowrap; }
+dd b { font-size: 36px; font-weight: 800; }
+#legend { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; font-size: 15px; }
+#legend li { display: flex; gap: 7px; align-items: center; }
+#legend i { width: 18px; height: 10px; border-radius: 2px; }
+
+#profile { position: relative; height: 140px; border-radius: 4px; }
+#profile:has(:focus-visible) { outline: 3px solid #1b5fa8; outline-offset: 2px; }
+#profile svg { width: 100%; height: 100%; }
+#profile .line { fill: none; stroke: var(--trail); stroke-width: 3; vector-effect: non-scaling-stroke; }
+#profile .area { fill: #d5dfd2; }
+#ahead { position: absolute; inset: 0; margin-left: -1px; border-left: 2px solid var(--ink); pointer-events: none; }
+#profile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+
+.hiking h1 { font-size: 30px; }
+.hiking #title { padding: 11px 16px; }
+.hiking #summary { display: none; }
+.hiking #numbers { display: flex; }
+.hiking #profile { height: 84px; }
+.hiking #ahead { background: rgba(255, 255, 255, .55); }
+
+/* Smaller title, so that the menu still fits next to it */
+@media (max-width: 1460px) {
+    header { padding: 24px; }
+    h1 { font-size: 36px; }
+    #summary { max-width: 270px; font-size: 16px; }
+    #controls { right: 24px; bottom: 24px; }
+    #panel { padding: 20px 24px 24px; }
+}
+
+@media (max-width: 1100px) {
+    header { flex-direction: column; gap: 10px; padding: 20px; }
+    #summary { max-width: none; }
+    #controls { right: 20px; bottom: 20px; }
+    #panel { padding: 16px 20px 20px; }
+    #actions { width: 180px; }
+    dl { gap: 10px 28px; }
+    dd b { font-size: 28px; }
+}
+
+@media (max-width: 700px) {
+    header { padding: 12px; }
+    #title { padding: 12px 14px 10px; }
+    h1 { font-size: 28px; }
+    .hiking h1 { font-size: 22px; }
+    #summary { margin-top: 4px; font-size: 15px; }
+    nav select { max-width: 44%; }
+    #controls { right: 12px; bottom: 12px; }
+    #zoom-in, #zoom-out { display: none; } /* pinch instead */
+    #panel { flex-direction: column; align-items: stretch; gap: 14px; min-height: 0; padding: 14px 12px 16px; }
+    #actions { width: auto; flex-direction: row; }
+    #actions button { flex: 1 1 0; padding: 0 8px; }
+    #progress { flex: none; }
+    #profile { height: 84px; }
+    .hiking #profile { height: 56px; }
+    dl { width: 100%; gap: 8px 12px; justify-content: space-between; }
+    dt { font-size: 13px; }
+    dd { font-size: 13px; }
+    dd b { font-size: 21px; }
+    #legend { gap: 4px 12px; font-size: 13px; }
+}
+
+/* Low windows: slimmer menu and panel, so that the trail and its labels fit */
+@media (max-height: 640px) and (min-width: 701px) {
+    header { gap: 8px 16px; padding: 12px; }
+    #title, .hiking #title { display: flex; gap: 14px; align-items: baseline; padding: 8px 14px; }
+    h1, .hiking h1 { font-size: 24px; }
+    #summary { margin: 0; max-width: none; }
+    #controls { right: 12px; bottom: 12px; gap: 8px; }
+    #panel { min-height: 0; padding: 12px 16px 14px; }
+    #profile { height: 100px; }
+    .hiking #profile { height: 48px; }
+    #progress { gap: 8px; }
+    dd b { font-size: 24px; }
+}

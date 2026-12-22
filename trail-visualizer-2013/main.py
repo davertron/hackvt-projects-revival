@@ -3,9 +3,10 @@
 
     python main.py [port]      then open http://localhost:8080/
 
-The Google Maps key is read from the GOOGLE_MAPS_API_KEY environment variable,
-or from local_config.json (see local_config.example.json). Without a key the
-page shows a plain list of trails in place of the map.
+The 3D page needs no key. The original page from 2013 is still at /2013. It
+shows a Google map if there is a key in the GOOGLE_MAPS_API_KEY environment
+variable or in local_config.json (see local_config.example.json), and a plain
+list of trails if there isn't.
 """
 
 import html
@@ -34,17 +35,19 @@ def google_maps_key():
 		return ""
 
 
-def index_page():
-	with open(os.path.join(ROOT, "static", "index.html"), encoding="utf-8") as page:
-		content = page.read()
+def page(name):
+	with open(os.path.join(ROOT, "static", name), encoding="utf-8") as file:
+		return file.read()
 
+
+def page_2013():
 	key = google_maps_key()
 	script = ""
 	if key:
 		src = "https://maps.googleapis.com/maps/api/js?key=" + quote(key, safe="")
 		script = '<script type="text/javascript" src="%s"></script>' % html.escape(src)
 
-	return content.replace(MAPS_PLACEHOLDER, script)
+	return page("2013.html").replace(MAPS_PLACEHOLDER, script)
 
 
 def hiking_time(length, difficulty):
@@ -82,6 +85,10 @@ class Handler(SimpleHTTPRequestHandler):
 		".js": "text/javascript",
 		".css": "text/css",
 		".png": "image/png",
+		".jpg": "image/jpeg",
+		".json": "application/json",
+		".heights": "application/octet-stream",
+		".woff2": "font/woff2",
 	}
 
 	def __init__(self, *args, **kwargs):
@@ -92,7 +99,9 @@ class Handler(SimpleHTTPRequestHandler):
 		qr = re.fullmatch(r"/qr/([^/]+)/([^/]+)/", url.path)
 
 		if url.path == "/":
-			self.reply(index_page(), "text/html; charset=utf-8")
+			self.reply(page("index.html"), "text/html; charset=utf-8")
+		elif url.path in ("/2013", "/2013/"):
+			self.reply(page_2013(), "text/html; charset=utf-8")
 		elif url.path in ("/trails", "/trails/"):
 			self.get_trails(parse_qs(url.query))
 		elif qr:
