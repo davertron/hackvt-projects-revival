@@ -1,0 +1,11 @@
+{
+    "name": "elevation-getter",
+    "description": "Gets elevation data",
+    "version": "0.0.1",
+    "dependencies": {
+        "async": "0.2.9",
+        "request": "2.27.0",
+        "sleep": "1.1.2",
+        "underscore": "1.5.2"
+    }
+}
