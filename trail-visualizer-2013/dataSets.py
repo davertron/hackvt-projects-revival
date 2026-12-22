@@ -33,7 +33,8 @@ def distance_between_coordiantes(lat1, long1, lat2, long2):
 
 	cos = (math.sin(phi1)*math.sin(phi2)*math.cos(theta1 - theta2) +
 	       math.cos(phi1)*math.cos(phi2))
-	arc = math.acos( cos )
+	# rounding can push cos just past 1 when both points are the same
+	arc = math.acos( max(-1.0, min(1.0, cos)) )
 
 	# Remember to multiply arc by the radius of the earth
 	# in your favorite set of units to get length.
@@ -57,7 +58,7 @@ def trail_path_and_hegith(trail_id):
 
 	file = trail_files.get(trail_id)
 	if file:
-		with open(file, 'rb') as csvfile:
+		with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), file), newline='') as csvfile:
 			reader = csv.reader(csvfile)
 			for row in reader:
 				path.append([float(point) for point in row])

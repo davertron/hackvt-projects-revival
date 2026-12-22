@@ -6,7 +6,7 @@
         <script type="text/javascript" charset="utf-8" src="/static/bower_components/angular-resource/angular-resource.min.js"></script>
         <script type="text/javascript" charset="utf-8" src="/static/bower_components/threejs/build/three.min.js"></script>
         <script type="text/javascript" src="/static/bower_components/underscore/underscore-min.js"></script>
-        <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=REMOVED_GOOGLE_MAPS_KEY&sensor=false"></script>
+        <!-- GOOGLE_MAPS_SCRIPT -->
         <script type="text/javascript" charset="utf-8" src="/static/main.js"></script>
         <style>
             body, html {
@@ -67,6 +67,20 @@
 
             #map.loaded {
                 border-bottom: 1px solid #cacaca;
+            }
+
+            #trail-list {
+                padding: 10px 10px 10px 110px;
+            }
+
+            #trail-list button {
+                font-size: 16px;
+                padding: 8px 12px;
+                margin: 0 6px 6px 0;
+            }
+
+            #trail-list button.current {
+                font-weight: bold;
             }
 
             #help {
@@ -179,7 +193,11 @@
     <img id="take-a-hike" src="/static/take-a-hike.png" />
     <body ng-app="trailApp">
         <div class="container" ng-controller="TrailsController">
-            <div id="map" map></div>
+            <div id="map" map ng-show="mapAvailable"></div>
+            <div id="trail-list" ng-show="!mapAvailable && trails.length > 0">
+                <p>The map isn't available, so pick a trail here.</p>
+                <button ng-repeat="trail in trails" ng-click="selectTrail(trail.id)" ng-class="{current: trail.id == currentTrailId}">{{trail.name}}</button>
+            </div>
             <div id="loading-location" ng-show="!currentTrailId && trails.length <= 0">
                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1" x="0px" y="0px" width="100.0px" height="100px" viewBox="0 0 140 140" enable-background="new 0 0 140 140" xml:space="preserve">
                 <polygon points="125.424,84.605 122.785,64.463 99.018,39.83 88.055,61.689 79.425,40.013 63.959,26.84 45.269,64.111   32.078,46.977 3.464,104.064 6.146,105.41 33.087,51.688 33.041,67.502 41.384,79.018 33.451,89.368 56.942,112.084 47.181,83.151   51.875,72.681 47.302,66.748 64.331,32.791 61.289,51.872 67.87,62.471 65.556,80.579 78.953,66.461 89.54,65.419 99.993,44.576   103.716,74.605 89.86,81.181 83.751,112.084 109.362,91.281 134.522,102.367 "/>
@@ -268,7 +286,7 @@
                 <polygon points="587.611,-48.18 601.389,-34.403 601.389,-11.118 573.569,-11.118 573.569,-35.118 "/>
                 <path d="M572.443-84.089c-10.694,0-19.364,8.765-19.364,19.577c0,10.812,8.67,19.576,19.364,19.576s19.364-8.765,19.364-19.576  C591.808-75.324,583.138-84.089,572.443-84.089z M563.522-66.901c-1.471,0-2.662-1.191-2.662-2.662c0-1.47,1.191-2.661,2.662-2.661  c1.47,0,2.661,1.191,2.661,2.661C566.184-68.093,564.992-66.901,563.522-66.901z M566.587-57.114h11.712  C572.205-51.666,566.587-57.114,566.587-57.114z M581.107-66.901c-1.471,0-2.662-1.191-2.662-2.662c0-1.47,1.191-2.661,2.662-2.661  c1.47,0,2.661,1.191,2.661,2.661C583.769-68.093,582.577-66.901,581.107-66.901z"/>
                 </svg><br/>
-                Click a Marker
+                {{mapAvailable && 'Click a Marker' || 'Choose a Trail'}}
             </div>
             <ul id="trails">
                 <li ng-repeat="trail in trails" class="trail-info" ng-class="{current: trail.id == currentTrailId}">

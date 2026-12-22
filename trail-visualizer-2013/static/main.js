@@ -280,7 +280,7 @@ var trailApp = angular.module('trailApp', ['trailServices'])
     .directive('map', function(){
         return function(scope, element, attrs){
             scope.$watch('trails', function(trails){
-                if(trails.length > 0){
+                if(trails.length > 0 && scope.mapAvailable){
                     var mapOptions = {
                       center: new google.maps.LatLng(trails[0].lat, trails[0].long),
                       zoom: 8,
@@ -324,15 +324,47 @@ trailApp.controller('TrailsController', function TrailsController($scope, trailS
     $scope.currentLocation = null;
     $scope.searchRadius = null;
 
-    navigator.geolocation.getCurrentPosition(function(result){
-        setTimeout(function(){
-            $scope.currentLocation = result.coords;
-            $scope.searchRadius = 25.0;
-            $scope.trails = trailService.query({long: $scope.currentLocation.longitude, lat: $scope.currentLocation.latitude, radius: $scope.searchRadius});
+    // No Google Maps key, or Google couldn't be reached
+    $scope.mapAvailable = !!(window.google && window.google.maps);
+
+    // Google calls this when it rejects the key
+    window.gm_authFailure = function(){
+        $scope.$apply(function(){
+            $scope.mapAvailable = false;
+        });
+    };
+
+    $scope.selectTrail = function(id){
+        $scope.currentTrailId = id;
+    };
+
+    // Used when the browser won't share a location, or nothing is nearby
+    var mountMansfield = {latitude: 44.548798, longitude: -72.794587};
+
+    function loadTrails(coords){
+        $scope.currentLocation = coords;
+        $scope.searchRadius = 25.0;
+        trailService.query({long: coords.longitude, lat: coords.latitude, radius: $scope.searchRadius}, function(trails){
+            if(trails.length === 0 && coords !== mountMansfield){
+                loadTrails(mountMansfield);
+                return;
+            }
+            $scope.trails = trails;
             setTimeout(function(){
                 $('#map').addClass('loaded');
             }, 1000);
-        }, 1000);
-    });
-});
+        });
+    }
 
+    function locationFailed(){
+        $scope.$apply(function(){
+            loadTrails(mountMansfield);
+        });
+    }
+
+    navigator.geolocation.getCurrentPosition(function(result){
+        $scope.$apply(function(){
+            loadTrails(result.coords);
+        });
+    }, locationFailed, {timeout: 10000});
+});

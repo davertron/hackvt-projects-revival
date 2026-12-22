@@ -1,3 +1,5 @@
 web/*.pyc
 *.pyc
 .DS_Store
+local_config.json
+__pycache__/
